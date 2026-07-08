@@ -1,0 +1,63 @@
+# Aliev-Panfilov train/val/test dataset generation.
+# Each run in each split samples its own tissue (homogeneous or ischemic, with
+# randomized patch location/size/conductivity) so the model sees a spread of
+# propagation-fidelity / conduction-block conditions, not one fixed geometry.
+#
+# Usage: python generate_dataset.py --config configs/dataset_ap.yaml
+
+seed: 0 # top-level RNG seed (currently only used to seed numpy/torch globally)
+
+grid:
+  nx: 128
+  ny: 128
+  dx: 0.15
+
+time:
+  # dx=0.15, D_max=1.0 -> stability limit dt <= dx^2/(4*D_max) = 0.005625; 0.005 leaves margin.
+  dt: 0.005
+  t_total: 250.0
+  save_every: 25 # frame every 0.125 time units -> 2001 frames/run
+
+model_params:
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+diffusion:
+  D_healthy: 1.0
+  p_ischemic: 0.5 # fraction of runs that get an ischemic patch vs. homogeneous
+  # Conduction block is a sharp threshold, empirically ~D<0.0035 blocks vs.
+  # ~D>=0.004 doesn't (at patch_size 0.15-0.35, this grid/dt) -- this range is
+  # log-uniform sampled (see generate_dataset.sample_diffusion) and straddles
+  # that threshold so ~35-40% of ischemic runs actually block, not 0%.
+  D_ischemic_range: [0.001, 0.03]
+  patch_size_range: [0.15, 0.35] # fractional side length of the (square) patch
+  patch_center_range: [0.25, 0.75] # fractional domain range for the patch center
+
+metrics:
+  activation_threshold: 0.5 # normalized V crossing that marks local activation
+  min_activated_near_stim: 0.5 # fraction of the stimulus strip that must activate for a block verdict to be meaningful
+  min_blocked_fraction: 0.01 # fraction of tissue that must stay unactivated to call it a block
+
+splits:
+  train:
+    n_runs: 40
+    seed: 1
+  validation:
+    n_runs: 8
+    seed: 2
+  test:
+    n_runs: 8
+    seed: 3
+
+output:
+  save_dir: data/generated

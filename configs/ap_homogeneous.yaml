@@ -1,0 +1,9 @@
+# Homogeneous tissue baseline: uniform conductivity, single planar wave from
+# the left edge. Ground truth for propagation-fidelity comparisons.
+defaults: base.yaml
+
+diffusion:
+  tissue_type: homogeneous
+
+output:
+  name: ap_homogeneous

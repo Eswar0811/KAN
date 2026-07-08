@@ -1,0 +1,9 @@
+torch>=2.0
+numpy
+scipy
+matplotlib
+pyyaml
+pytest
+tifffile   # Stage 10A: optical-mapping TIFF I/O
+h5py       # Stage 11: EDGAR/ECGI .mat v7.3 / HDF5 activation maps
+meshio     # Stage 11: EDGAR/ECGI VTK/VTU/STL/OBJ mesh I/O

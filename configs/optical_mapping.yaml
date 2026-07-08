@@ -1,0 +1,60 @@
+# Stage 10A: Sham (Healthy) 2Hz optical mapping ingestion + preprocessing.
+# Read by src/data/optical_preprocessing.py (PreprocessingConfig.from_yaml)
+# and scripts/run_optical_mapping_pipeline.py.
+
+dataset:
+  condition: sham
+  pacing_hz: 2
+  source_dir: data/optical_mapping/sham/2Hz
+  pattern: "*2Hz*.tif"
+
+# Camera metadata reports spatial-calibration-units: pixel with a 1:1 scale
+# (i.e. the raw TIFFs carry no mm-per-pixel calibration), so distances stay in
+# pixel units and conduction velocity is reported as pixels/second rather than
+# mm/s. Set this once a calibration becomes available.
+pixel_size_mm: null
+
+# --- Preprocessing (PreprocessingConfig fields) ---
+# MetaSeries streaming acquisitions here have a spurious first frame (shutter/
+# readout transient far outside the normal trace range); drop it before any
+# statistic is computed from the movie.
+drop_first_n_frames: 2
+
+normalize: true
+normalize_method: per_pixel_minmax # per_pixel_minmax | global_minmax | percentile
+
+background_subtraction: true
+background_method: rolling_baseline # rolling_baseline | temporal_percentile | first_n_frames
+background_percentile: 10.0
+background_n_frames: 30
+# ~1 pacing period (2 Hz -> 500ms) at the dataset's 2ms/frame exposure; removes
+# the slow illumination/photobleaching drift while keeping per-beat fluorescence
+# transients intact.
+background_rolling_window: 501
+
+temporal_filter: median # none | median | mean
+temporal_filter_size: 11
+
+gaussian_smoothing: true
+# Single-pixel EMCCD traces here are noise-dominated at sigma=1 (activation
+# maps come out as salt-and-pepper speckle rather than a coherent front);
+# sigma=2 with the temporal_filter_size above trades spatial resolution for
+# an activation map that actually resolves spatial structure.
+gaussian_sigma: 2.0
+
+roi_masking: true
+roi_threshold_method: otsu # otsu | percentile
+roi_percentile: 50.0
+
+intensity_scaling: percentile # none | minmax | percentile
+intensity_scaling_low: 1.0
+intensity_scaling_high: 99.0
+
+# --- Activation-time extraction (src/diagnostics/cardiac_metrics.py) ---
+# Threshold on the normalized/scaled [0,1] movie (post-preprocessing).
+activation_threshold: 0.5
+
+# --- Output ---
+save_png: true
+save_animation: true
+export_numpy: true

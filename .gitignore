@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Large data and results (tracked via artifact registry, not git)
+/data/
+/results/
+/paper/
+!/paper/.gitkeep
+
+# Checkpoints (large binaries; tracked via hash in artifact_registry.json)
+*.pt
+*.pth
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Python envs
+.venv/
+venv/
+*.egg-info/

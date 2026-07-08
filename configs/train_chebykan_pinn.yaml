@@ -1,0 +1,71 @@
+# ChebyKAN-PINN training config -- identical to configs/train_mlp_pinn.yaml
+# (same instance selection, physics params, loss weights, sampling, trainer)
+# except for `model`, so any L2/CV/loss/runtime difference reflects the
+# backbone swap, not a confounded setup.
+# Dataset must exist first: python generate_dataset.py --config configs/dataset_ap.yaml
+
+seed: 0
+
+dataset:
+  data_dir: data/generated
+  train:
+    split: train
+    tissue_type: homogeneous # first train-split run matching this filter; use `index: N` for an exact pick
+  test:
+    split: test # final held-out check after training; omit this block (or set to null) to skip
+    tissue_type: homogeneous
+
+model:
+  type: chebykan
+  # NOT the same shape as train_mlp_pinn.yaml's [128,128,128,128] -- a ChebyKAN
+  # edge holds (degree+1) coefficients vs. an MLP edge's 1 weight, so matching
+  # widths gives ~9x the params and ~20x the wall-clock per step (measured:
+  # 128x128x4 @ degree=8 -> 448K params, ~700ms/step, ~11hrs for the same
+  # 20000+2000-step budget the MLP finishes in ~35min). [32,32] keeps a
+  # same-epoch-budget comparison tractable on CPU.
+  hidden_dims: [32, 32]
+  degree: 8 # the "grid" parameter G -- see configs/dataset_ap.yaml comments; sweep values: 5, 8, 12, 20, 32, 48
+
+model_params:
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+loss_weights:
+  physics: 1.0
+  ic: 10.0 # upweighted: a violated IC (nonzero V,W at t=0) can otherwise be "cheated" by staying near-zero everywhere
+  bc: 1.0
+  data: 1.0
+
+sampling:
+  n_interior: 4096
+  n_ic: 512
+  n_bc: 512
+  n_data: 1024
+
+trainer:
+  # Matched to train_mlp_pinn.yaml for a fair same-budget comparison; sized to
+  # ChebyKAN's slower per-step cost (measured ~76ms/Adam-step, ~2s/LBFGS-step
+  # at [32,32]@degree=8 -> ~3.8min Adam + ~4.9min LBFGS here).
+  max_epochs_adam: 3000
+  max_iters_lbfgs: 150
+  lr_adam: 1.0e-3
+  log_every: 100
+  val_every: 500
+  checkpoint_every: 1000
+  checkpoint_dir: results/checkpoints
+  resume_from: null
+  mixed_precision: false
+  device: cpu
+  use_wandb: false
+  wandb_project: clm-kan-cardiac
+  run_name: chebykan_pinn_ap_homogeneous_g8

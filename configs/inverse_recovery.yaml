@@ -1,0 +1,19 @@
+# Inverse-problem config: recover model_params (and/or the diffusion field)
+# from observed V(x,y,t) using the KAN-PINN. Not consumed by the FD solver
+# directly -- placeholder for src/training/* once that stage is implemented.
+defaults: base.yaml
+
+inverse:
+  target_run: ap_ischemic # which generated dataset to fit against
+  recover_params: [a, k, eps0, D_field]
+  param_bounds:
+    a: [0.05, 0.3]
+    k: [4.0, 12.0]
+    eps0: [0.001, 0.01]
+  observation_noise: 0.0
+  optimizer: adam
+  lr: 1.0e-3
+  n_epochs: 20000
+
+output:
+  name: inverse_recovery

@@ -1,0 +1,62 @@
+# Baseline MLP-PINN training config.
+# Dataset must exist first: python generate_dataset.py --config configs/dataset_ap.yaml
+
+seed: 0
+
+dataset:
+  data_dir: data/generated
+  train:
+    split: train
+    tissue_type: homogeneous # first train-split run matching this filter; use `index: N` for an exact pick
+  test:
+    split: test # final held-out check after training; omit this block (or set to null) to skip
+    tissue_type: homogeneous
+
+model:
+  type: mlp # see configs/train_chebykan_pinn.yaml for the KAN backbone -- everything else here is unchanged
+  hidden_dims: [128, 128, 128, 128]
+
+model_params:
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+loss_weights:
+  physics: 1.0
+  ic: 10.0 # upweighted: a violated IC (nonzero V,W at t=0) can otherwise be "cheated" by staying near-zero everywhere
+  bc: 1.0
+  data: 1.0
+
+sampling:
+  n_interior: 4096
+  n_ic: 512
+  n_bc: 512
+  n_data: 1024
+
+trainer:
+  # Matched to train_chebykan_pinn.yaml's budget for a fair same-budget
+  # comparison -- the MLP alone is fast enough to go much higher (these 3000
+  # Adam + 150 LBFGS steps take under 5min for the MLP; it's ChebyKAN's
+  # slower per-step cost that caps this shared budget).
+  max_epochs_adam: 3000
+  max_iters_lbfgs: 150
+  lr_adam: 1.0e-3
+  log_every: 100
+  val_every: 500
+  checkpoint_every: 1000
+  checkpoint_dir: results/checkpoints
+  resume_from: null
+  mixed_precision: false
+  device: cpu
+  use_wandb: false
+  wandb_project: clm-kan-cardiac
+  run_name: mlp_pinn_ap_homogeneous

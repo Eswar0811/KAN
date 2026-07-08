@@ -1,0 +1,10 @@
+# Stage 11: EDGAR/ECGI case preprocessing. Read by scripts/preprocess_edgar.py.
+
+# center + rescale the 2D-projected heart mesh -- see
+# ecgi_geometry.normalize_coordinates for the method options.
+coordinate_normalization: center_unit_sphere # center_unit_sphere | center_bbox | none
+
+signal_preprocessing:
+  normalize: true
+  normalize_method: zscore # zscore | minmax | none
+  clip_percentile: null # e.g. [1.0, 99.0] to clip outliers before normalizing

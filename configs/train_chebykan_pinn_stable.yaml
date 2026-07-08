@@ -1,0 +1,67 @@
+# Stage 10C: identical to configs/train_chebykan_pinn.yaml in every way that
+# defines the training instance/architecture -- only `trainer.run_name`
+# differs, pointing model-loading code (src/evaluation/optical_evaluator.py's
+# load_trained_model, scripts/reproduce_comparison.py) at the checkpoints
+# produced by scripts/retrain_chebykan_stable.py
+# (chebykan_pinn_ap_homogeneous_g8_stable_{latest,final}.pt) instead of the
+# original run's (chebykan_pinn_ap_homogeneous_g8_{latest,final}.pt, whose
+# _final.pt contains NaN parameters -- see results/stability/nan_report.md).
+# Not used for training itself; scripts/retrain_chebykan_stable.py sets
+# STABLE_RUN_NAME directly.
+
+seed: 0
+
+dataset:
+  data_dir: data/generated
+  train:
+    split: train
+    tissue_type: homogeneous
+  test:
+    split: test
+    tissue_type: homogeneous
+
+model:
+  type: chebykan
+  hidden_dims: [32, 32]
+  degree: 8
+
+model_params:
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+loss_weights:
+  physics: 1.0
+  ic: 10.0
+  bc: 1.0
+  data: 1.0
+
+sampling:
+  n_interior: 4096
+  n_ic: 512
+  n_bc: 512
+  n_data: 1024
+
+trainer:
+  max_epochs_adam: 3000
+  max_iters_lbfgs: 150
+  lr_adam: 1.0e-3
+  log_every: 100
+  val_every: 500
+  checkpoint_every: 1000
+  checkpoint_dir: results/checkpoints
+  resume_from: null
+  mixed_precision: false
+  device: cpu
+  use_wandb: false
+  wandb_project: clm-kan-cardiac
+  run_name: chebykan_pinn_ap_homogeneous_g8_stable

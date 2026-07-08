@@ -1,0 +1,32 @@
+# Stage 10C, Part 8: repeat Stage 10B's MLP vs ChebyKAN evaluation and
+# statistical comparison using the new *stable* ChebyKAN checkpoint
+# (chebykan_pinn_ap_homogeneous_g8_stable_final.pt, produced by
+# scripts/retrain_chebykan_stable.py) instead of the original checkpoint
+# (whose _final.pt has NaN parameters -- see results/stability/nan_report.md).
+# Identical to configs/optical_evaluation.yaml except `models` and
+# `output.evaluation_dir` (written to a separate directory so Stage 10B's
+# original, fallback-checkpoint evaluation is preserved for comparison).
+
+dataset:
+  processed_dir: data/processed/optical_mapping/sham/2Hz
+
+checkpoint_dir: results/checkpoints
+device: cpu
+
+models:
+  - name: MLP-PINN
+    config: configs/train_mlp_pinn.yaml
+  - name: ChebyKAN
+    config: configs/train_chebykan_pinn_stable.yaml
+
+evaluation:
+  n_eval_frames: 40
+  activation_threshold_frac: 0.5
+  n_correlation_points: 100
+  correlation_seed: 0
+  correlation_n_bins: 15
+  correlation_method: threshold
+  correlation_batch_size: 32
+
+output:
+  evaluation_dir: results/optical_mapping/evaluation_stable

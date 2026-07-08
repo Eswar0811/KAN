@@ -1,0 +1,40 @@
+# Shared defaults for all Aliev-Panfilov FD runs.
+# Specific configs (ap_homogeneous.yaml, ap_ischemic.yaml, ...) set `defaults: base.yaml`
+# and override only what they need.
+
+seed: 0
+
+grid:
+  nx: 200
+  ny: 200
+  dx: 0.1 # spatial step (model length units)
+
+time:
+  # dx=0.1, D_max=1.0 -> stability limit dt <= dx^2/(4*D_max) = 0.0025; 0.002 leaves margin.
+  dt: 0.002 # must satisfy dt <= dx^2 / (4 * D_max) for explicit stability
+  t_total: 400.0
+  save_every: 100 # save a frame every N steps (same 0.2-time-unit cadence as before)
+
+model_params: # Aliev-Panfilov reaction kinetics (1996 canine ventricular set)
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+diffusion:
+  D_healthy: 1.0
+  tissue_type: homogeneous # homogeneous | ischemic
+  D_ischemic: 0.1
+  patch_bounds: [0.4, 0.6, 0.4, 0.6] # x0,x1,y0,y1 as fraction of domain; used if ischemic
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+output:
+  name: base_run
+  save_dir: data/generated

@@ -1,0 +1,81 @@
+# Stage 9 frozen reference configuration for the Fenton-Karma ChebyKAN runs --
+# the Fenton-Karma analogue of configs/reference/chebykan_reference.yaml.
+#
+# Per Stage 9's constraints, everything methodological is reused unchanged
+# from the validated Stage 8.8 Aliev-Panfilov reference config: model
+# architecture (ChebyKAN, hidden_dims [32, 32]), init scheme, output bound,
+# optimizer (Adam-only, same lr/grad_clip), and training schedule (500 Adam
+# steps, same interior/IC/BC/data sample counts). Only three things are
+# genuinely new because the PDE itself is different:
+#   1. model_params: Fenton-Karma reaction kinetics (FentonKarmaParams),
+#      not Aliev-Panfilov's (k, a, eps0, mu1, mu2).
+#   2. stimulus.t_off = 0.3, not 2.0: Fenton-Karma's fast-inward current has
+#      much less restoring nonlinearity above u=1 than Aliev-Panfilov's cubic
+#      reaction term once v has inactivated, so the same amplitude=1.0
+#      forcing needs a shorter pulse to avoid a large, slowly-decaying
+#      overshoot above the resting range (see src/solvers/fenton_karma_fd.py
+#      and the Stage 9 solver-validation notes for the numerical check this
+#      was based on -- amplitude and width_frac are unchanged).
+#   3. certificate.k = 4.0 = 1 / tau_d: Fenton-Karma has no single scalar
+#      analogous to Aliev-Panfilov's k, so the front-width formula
+#      w = sqrt(D / k) (src/diagnostics/certificate.py, unmodified) uses the
+#      fast-inward time constant's inverse, which plays the same role
+#      (setting the reaction's fast timescale / upstroke steepness) as
+#      Aliev-Panfilov's k does in its cubic reaction term.
+#
+# Stage 9 trains only degree in {12, 48} (Part 3: "no full grid sweep
+# necessary") -- `model.degree` below is a placeholder default, overridden
+# per-run by scripts/run_grid_sweep_fk.py's DEGREES list.
+
+seed_list: [0, 1, 2]
+
+model:
+  type: chebykan
+  hidden_dims: [32, 32]
+  degree: 12
+  init_scheme: small
+  output_bound: [1.2, -0.1]
+
+optimizer:
+  type: adam_only
+  lr: 1.0e-3
+  grad_clip: 5.0
+
+training_schedule:
+  n_adam_steps: 500
+  n_lbfgs_steps: 0
+  n_interior: 512
+  n_ic: 64
+  n_bc: 64
+  n_data: 128
+
+model_params: # Fenton-Karma reaction kinetics (Fenton & Karma, Chaos 1998, "parameter set 1")
+  tau_d: 0.25
+  tau_r: 33.0
+  tau_si: 29.0
+  tau_o: 12.5
+  tau_v_plus: 3.33
+  tau_v1_minus: 1000.0
+  tau_v2_minus: 19.2
+  tau_w_plus: 667.0
+  tau_w_minus: 11.0
+  u_c: 0.13
+  u_v: 0.055
+  u_csi: 0.85
+  k: 10.0
+  gate_smoothing: 0.01
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 0.3
+  repeat_every: null
+
+dataset:
+  data_dir: data/generated_fk
+  split: train
+  select: { tissue_type: ischemic, block_present: true }
+
+certificate:
+  k: 4.0 # = 1 / tau_d, the Fenton-Karma analogue of Aliev-Panfilov's model_params.k

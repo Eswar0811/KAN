@@ -1,0 +1,75 @@
+# Stage 6 frozen reference configuration for the ChebyKAN grid sweep.
+#
+# Derived directly from the Stage 5 stability investigation
+# (results/stability_report.md, scripts/investigate_chebykan_stability.py),
+# not chosen a priori. Two things had to change from that report's own
+# "recommended" config, based on what was actually observed:
+#
+#   1. Adam -> L-BFGS was dropped in favor of Adam-only. The investigation's
+#      combined mitigation (init=small, output_bound, grad_clip=5.0) survived
+#      the full 1500-step Adam phase cleanly but still diverged 14 steps into
+#      L-BFGS (results/stability_report.md, "Recommended default
+#      configuration" section) -- L-BFGS's aggressive curvature updates are
+#      specifically what's unstable, not Adam. Re-validated Adam-only at
+#      2000 steps with the same mitigations: stable throughout, converged to
+#      loss=0.0031 (see the confirmatory run logged for this stage).
+#   2. Everything else (init_scheme, output_bound, grad_clip, lr, hidden_dims)
+#      is unchanged from that investigation's recommended combination.
+#
+# Only `degree` varies across the Stage 6 grid sweep; every other field here
+# is identical for every run.
+
+seed_list: [0, 1, 2] # repeated across all degrees; report mean +/- std, not single runs
+
+model:
+  type: chebykan
+  hidden_dims: [32, 32]
+  degree: 8 # default / baseline point in the sweep; swept over [3, 5, 8, 12, 20, 32, 48]
+  init_scheme: small # ChebyKANLayer's default (xavier-like) std, divided by 5 -- see stability_probe.apply_init_scheme
+  output_bound: [1.2, -0.1] # sigmoid(raw) * scale + shift -- keeps V away from the AP kinetics' V=-mu2 singularity
+
+optimizer:
+  type: adam_only # NOT adam_lbfgs -- see header note; L-BFGS diverged at this config's mitigation level
+  lr: 1.0e-3
+  grad_clip: 5.0 # torch.nn.utils.clip_grad_norm_ max_norm
+
+training_schedule:
+  # 500, not the 2000-step stability confirmation budget: per-step cost scales
+  # with degree (measured 82ms/step @ degree=8 -> 312ms/step @ degree=48), so
+  # at 2000 steps the 7-degree x 3-seed sweep would take ~2hrs; 500 keeps the
+  # full sweep to ~25-30min while still giving real (if not fully converged)
+  # training signal. See results/grid_sweep/report.md for actual wall times.
+  n_adam_steps: 500
+  n_lbfgs_steps: 0
+  n_interior: 512
+  n_ic: 64
+  n_bc: 64
+  n_data: 128
+
+model_params: # Aliev-Panfilov reaction kinetics -- must match the dataset's generation params
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+dataset:
+  data_dir: data/generated
+  # Ischemic + actually-blocked run (not homogeneous): Block IoU and
+  # False-block rate are only meaningful metrics when the reference instance
+  # has a real block to compare against. Resolved to a specific run_seed by
+  # the grid sweep script at load time (first train-split run matching
+  # tissue_type=ischemic, block_present=True) and recorded in
+  # results/grid_sweep/logs/ for reproducibility.
+  split: train
+  select: { tissue_type: ischemic, block_present: true }
+
+certificate:
+  k: 8.0 # same as model_params.k, used for front_width = sqrt(D / k)

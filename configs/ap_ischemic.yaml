@@ -1,0 +1,15 @@
+# Ischemic patch case: a low-conductivity rectangular region intended to induce
+# conduction slowing / block. This is the stress test that ties KAN grid
+# resolution to propagation fidelity.
+defaults: base.yaml
+
+diffusion:
+  tissue_type: ischemic
+  D_healthy: 1.0
+  # Empirically, block requires D_ischemic below ~0.002-0.005 at this grid/dt
+  # (0.08 never blocks -- it just slows the wavefront). 0.001 gives margin.
+  D_ischemic: 0.001
+  patch_bounds: [0.35, 0.65, 0.3, 0.7]
+
+output:
+  name: ap_ischemic

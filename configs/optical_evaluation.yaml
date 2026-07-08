@@ -1,0 +1,35 @@
+# Stage 10B: evaluate the trained MLP-PINN / ChebyKAN checkpoints against the
+# Stage 10A processed optical-mapping recordings. Read by
+# scripts/run_optical_evaluation.py.
+
+dataset:
+  processed_dir: data/processed/optical_mapping/sham/2Hz
+
+checkpoint_dir: results/checkpoints
+device: cpu
+
+models:
+  - name: MLP-PINN
+    config: configs/train_mlp_pinn.yaml
+  - name: ChebyKAN
+    config: configs/train_chebykan_pinn.yaml
+
+evaluation:
+  # Frames sampled evenly across each recording for forward voltage
+  # prediction -- the full 3000-frame movie is unnecessary for an accuracy
+  # summary and would make ChebyKAN's correlation-length analysis (a
+  # per-point autograd pass) the wrong place to spend budget.
+  n_eval_frames: 40
+  # Fraction of the *predicted* sequence's own [min, max] range used as the
+  # activation threshold (see optical_evaluator.predicted_activation_and_cv)
+  # -- robust to an under-trained checkpoint whose output isn't in the
+  # canonical ~[0,1] range.
+  activation_threshold_frac: 0.5
+  n_correlation_points: 100
+  correlation_seed: 0
+  correlation_n_bins: 15
+  correlation_method: threshold
+  correlation_batch_size: 32
+
+output:
+  evaluation_dir: results/optical_mapping/evaluation
