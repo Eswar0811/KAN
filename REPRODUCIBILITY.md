@@ -46,6 +46,38 @@ code that ran.
   given the same checkpoint, config, and dataset (deterministic seeding via
   `set_seed`; no stochastic augmentation anywhere in the evaluation path).
 
+## Running from a fresh clone
+
+`data/`, `results/`, and `paper/` are gitignored (large binaries/generated
+content) -- a fresh `git clone` has only the directory skeleton
+(`.gitkeep` placeholders, e.g. `data/miccai/raw/`), no datasets, and no
+checkpoints. Verified behavior of `python benchmark_all.py` in this state:
+
+- **`synthetic_generation`** is `regenerable: true` with no prior output, so
+  it will genuinely attempt to regenerate the full synthetic Aliev-Panfilov
+  and Fenton-Karma reference datasets from scratch -- this is correct per
+  its manifest entry, but can take a long time (many FD-solver simulation
+  runs). If you just want to check the suite runs, use
+  `--only <stage>` to target a single stage instead of waiting on this one.
+- **`aliev_panfilov`, `fenton_karma`** (`regenerable: false`) report
+  `frozen_incomplete` immediately (no attempt to retrain) -- expected, since
+  their results require the 21-run degree/seed sweep, out of scope for this
+  suite.
+- **`optical_mapping`, `edgar`, `miccai`** (`regenerable: true`, pure
+  inference) will run their discovery/preprocessing steps -- MICCAI's own
+  discovery genuinely finds and preprocesses a real dataset if one is
+  present at any configured search path (including `~/Downloads`) -- but
+  fail once they reach the checkpoint-loading step, since
+  `results/checkpoints/*.pt` are gitignored binaries not present in a fresh
+  clone. This is expected: `benchmark_all.py` itself does **not** crash --
+  each stage's subprocess failure is caught, logged (`status: "failed"`,
+  full stderr in `results/benchmark/run_summary.json`), and the run
+  continues to aggregation/validation, which cleanly reports every missing
+  checkpoint/dataset by name in `results/benchmark/validation_report.json`
+  (exit code 1, not an uncaught exception).
+- To actually reproduce results, place `results/checkpoints/*.pt` and the
+  relevant `data/` contents as described in INSTALL.md, then rerun.
+
 ## Reproducing a specific number
 
 1. Check `results/benchmark/run_summary.json` for the git commit + package
