@@ -40,11 +40,21 @@ code that ran.
   results are frozen as already computed; `benchmark_all.py` verifies they're
   present (`regenerable: false` in `benchmark/manifest.yaml`) rather than
   regenerating them from scratch.
-- **optical_mapping, edgar, miccai**: pure forward-inference against the
-  existing checkpoints (`results/checkpoints/*_stable_final.pt` /
-  `mlp_pinn_ap_homogeneous_final.pt`) -- fully reproducible byte-for-byte
-  given the same checkpoint, config, and dataset (deterministic seeding via
-  `set_seed`; no stochastic augmentation anywhere in the evaluation path).
+- **optical_mapping, edgar, miccai, certificate_auroc**: pure forward-
+  inference/analysis against the existing checkpoints
+  (`results/checkpoints/*_stable_final.pt` / `mlp_pinn_ap_homogeneous_final.pt`)
+  -- fully reproducible byte-for-byte given the same checkpoint, config, and
+  dataset (deterministic seeding via `set_seed`; no stochastic augmentation
+  anywhere in the evaluation path).
+- **inverse_recovery**: the one stage that genuinely trains a model from
+  scratch (a new, independent architecture -- `src/models/inverse_pinn.py`
+  -- never the Stable MLP-PINN/ChebyKAN). "Reproducible" here means
+  deterministic given the same seed/config (`set_seed` fixes model init,
+  electrode sampling, and collocation sampling), not "byte-identical to a
+  frozen checkpoint" -- rerunning with `--force` retrains from scratch and
+  should converge to numerically close (not necessarily bit-identical, since
+  CPU floating-point reduction order isn't guaranteed deterministic across
+  runs) results.
 
 ## Running from a fresh clone
 

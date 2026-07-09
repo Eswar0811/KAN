@@ -1,19 +1,90 @@
-# Inverse-problem config: recover model_params (and/or the diffusion field)
-# from observed V(x,y,t) using the KAN-PINN. Not consumed by the FD solver
-# directly -- placeholder for src/training/* once that stage is implemented.
-defaults: base.yaml
+# Stage 14 (Experiment C): inverse conductivity D(x,y) recovery from sparse
+# observations. Read by scripts/run_inverse_recovery.py.
+#
+# A completely new, independently-trained model (src/models/inverse_pinn.py)
+# -- never touches the Stable MLP-PINN / Stable ChebyKAN checkpoints in
+# results/checkpoints/, and is trained from scratch here for the first time
+# in this repository's benchmark suite (every other stage is frozen-
+# checkpoint inference only).
 
-inverse:
-  target_run: ap_ischemic # which generated dataset to fit against
-  recover_params: [a, k, eps0, D_field]
-  param_bounds:
-    a: [0.05, 0.3]
-    k: [4.0, 12.0]
-    eps0: [0.001, 0.01]
-  observation_noise: 0.0
-  optimizer: adam
-  lr: 1.0e-3
-  n_epochs: 20000
+seed: 0
+
+dataset:
+  data_dir: data/generated
+  # Each target is (split, index) into that split's manifest -- one
+  # representative case per regime (see data/generated/train_manifest.npz):
+  # a "propagates" ischemic instance (block_present=False) and a "blocks"
+  # instance (block_present=True). Extend this list to cover more instances
+  # if a fuller sweep is wanted later; kept to two for a tractable runtime
+  # while still demonstrating both regimes distinctly.
+  # Labels are used directly in output filenames (results/inverse_recovery/
+  # figures/case_<label>.{png,pdf,svg}) -- kept dot-free (Path.with_suffix
+  # treats a literal "." as a suffix separator and would truncate the name).
+  targets:
+    - {split: train, index: 1, label: propagates_D0p015}
+    - {split: train, index: 4, label: blocks_D0p0002}
+
+model:
+  state_hidden_dims: [64, 64, 64]
+  d_hidden_dims: [32, 32]
+  D_min: 1.0e-4
+  D_max: 1.2
+  # (scale, shift): V,W = sigmoid(raw)*scale + shift -- this repo's own
+  # validated ChebyKAN stability mitigation (results/stability_report.md),
+  # reused here (src/diagnostics/stability_probe.py::BoundedOutputWrapper)
+  # since a freshly-initialized state network is exactly as prone to the
+  # same reaction-kinetics blowup during early training.
+  state_output_bound: [1.2, -0.1]
+
+model_params: # AlievPanfilovParams -- shared reaction kinetics, identical across all instances (only D varies)
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+  repeat_every: null
+
+loss_weights:
+  physics: 1.0
+  data: 10.0 # upweighted: sparse supervision needs a stronger pull than dense physics sampling
+  smooth: 1.0e-3
+  ic: 1.0
+  bc: 1.0
+
+sampling:
+  n_interior: 2048
+  n_ic: 256
+  n_bc: 256
+  # 60, not 25: a quick diagnostic sweep (see results/inverse_recovery/report.md's
+  # "training diagnostics" section) found 25 fixed electrodes only landed
+  # ~3 points inside the ischemic patch (its true area is ~9% of the domain),
+  # too few to localize it reliably; 60 gave a materially better IoU at
+  # negligible extra cost (~50s/case on CPU).
+  n_electrodes: 60 # fixed sparse "electrode" locations, sampled once per case
+  n_time_per_step: 20 # random time samples per electrode, per training step (data batch = n_electrodes * n_time_per_step)
+  electrode_seed: 0
+
+trainer:
+  max_epochs_adam: 6000 # Adam-only (no L-BFGS): joint two-network optimization is exactly the kind of compound setup this repo's stability investigation found L-BFGS unstable for
+  lr_adam: 1.0e-3
+  log_every: 1000
+  val_every: 2000
+  checkpoint_every: 2000
+  checkpoint_dir: results/inverse_recovery/checkpoints
+  device: cpu
+  use_wandb: false
+
+evaluation:
+  ischemic_threshold_frac: 0.5 # D < D_min + ischemic_threshold_frac*(D_healthy-D_min) => "ischemic" for IoU/patch localization
+  activation_threshold: 0.5
+  grid_resolution: 128 # matches the FD dataset's own grid (NX=128)
 
 output:
   name: inverse_recovery
+  results_dir: results/inverse_recovery

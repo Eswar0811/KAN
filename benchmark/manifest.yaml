@@ -1,17 +1,24 @@
 # Task 9: the single manifest `benchmark_runner.py` / `benchmark_all.py` read
 # to know every experiment stage, its datasets/configs/checkpoints, how to
 # (re)run it, and where its output lives. Stage order below is also the
-# execution order (Task 15's pipeline: synthetic -> Fenton-Karma -> optical
-# mapping -> EDGAR -> MICCAI -> statistics -> figures -> tables -> master
-# report; "statistics/figures/tables/master report" are produced by
-# report_aggregator.py after every stage below has run, not listed as their
-# own stage here).
+# execution order: synthetic -> Fenton-Karma -> optical mapping -> EDGAR ->
+# MICCAI -> inverse recovery (Stage 14) -> certificate AUROC (Stage 15) ->
+# statistics -> figures -> tables -> master report ("statistics/figures/
+# tables/master report" are produced by report_aggregator.py after every
+# stage below has run, not listed as their own stage here).
 #
 # `regenerable: false` marks a stage whose full reproduction would require
 # retraining models (e.g. scripts/run_grid_sweep.py's 21-run degree sweep) --
 # out of scope per this project's "do not retrain" constraint. Those stages'
 # already-completed outputs are reused/aggregated as-is, never rerun; the
 # runner only verifies their completion markers exist.
+#
+# `inverse_recovery` (Stage 14) is the one exception to "do not retrain": it
+# trains a new, independent model from scratch (never touches the Stable
+# MLP-PINN/ChebyKAN checkpoints) -- see its own `note` below. Like every
+# other `regenerable: true` stage, it is skipped automatically on repeat
+# `benchmark_all.py` runs once its completion markers exist, so it only
+# actually retrains when its output is genuinely missing.
 
 stages:
   synthetic_generation:
@@ -123,3 +130,35 @@ stages:
     regenerable: true
     allow_skip_if_no_dataset: true
     note: "Pure inference against existing checkpoints -- safe to rerun (no training). Validated against a real MICCAI Left Atrium case (Testing Set case 23G5K6IOGZGUOK7SJEUM, discovered automatically under ~/Downloads per configs/miccai_preprocessing.yaml's search_paths -- see results/miccai/loader_validation.md for every compatibility fix this required). data/miccai/raw remains the portable, repo-relative location documented in INSTALL.md for placing a dataset directly; scripts honestly report 'not found' and exit 0 if neither location has usable data."
+
+  inverse_recovery:
+    description: "Stage 14 (Experiment C): trains a new, independent inverse PINN to recover the spatial conductivity field D(x,y) from sparse voltage observations on synthetic ischemic Aliev-Panfilov instances with known ground-truth D."
+    datasets:
+      - data/generated
+    configs:
+      - configs/inverse_recovery.yaml
+    scripts:
+      - scripts/run_inverse_recovery.py
+    completion_markers:
+      - results/inverse_recovery/report.md
+    output_dir: results/inverse_recovery
+    regenerable: true
+    note: "The only stage in this suite that trains anything (~100s CPU, Adam-only, 2 cases) -- a brand-new model (src/models/inverse_pinn.py), never the Stable MLP-PINN/ChebyKAN checkpoints. Skipped automatically once results/inverse_recovery/report.md exists, exactly like every other regenerable stage -- it does not retrain on every benchmark_all.py run."
+
+  certificate_auroc:
+    description: "Stage 15 (Experiment D / P3): does (ell_c < w) predict propagation failure? Evaluates the existing Stable MLP-PINN/ChebyKAN checkpoints' certificate against every labeled synthetic AP instance (AUROC/ROC), plus reuses existing AP+Fenton-Karma grid-sweep logs for a degree-trend comparison."
+    datasets:
+      - data/generated
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/train_mlp_pinn.yaml
+      - configs/train_chebykan_pinn_stable.yaml
+    scripts:
+      - scripts/run_certificate_auroc.py
+    completion_markers:
+      - results/certificate_auroc/report.md
+    output_dir: results/certificate_auroc
+    regenerable: true
+    note: "Pure inference/analysis against existing checkpoints (no retraining) plus pure reuse of existing results/{grid_sweep,fenton_karma/grid_sweep} logs -- safe to rerun."

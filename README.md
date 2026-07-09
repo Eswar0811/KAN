@@ -5,12 +5,15 @@ A framework comparing a coordinate-network MLP-PINN and a ChebyKAN
 electrophysiology solvers (Aliev-Panfilov, Fenton-Karma), with a gradient
 correlation-length diagnostic and a physical propagation-scale certificate,
 validated against synthetic data and three real datasets: optical-mapping
-recordings, an EDGAR/ECGI heart+torso case, and (this stage) a MICCAI Left
-Atrium 3D mesh.
+recordings (Sham 2Hz and 4Hz), an EDGAR/ECGI heart+torso case, and a real
+MICCAI Left Atrium 3D mesh.
 
-No model in this repository is retrained by anything described below --
-every validation stage forward-evaluates the checkpoints already in
-`results/checkpoints/`.
+The Stable MLP-PINN and Stable ChebyKAN checkpoints (`results/checkpoints/`)
+are never retrained by any validation stage -- every one of them (optical
+mapping, EDGAR, MICCAI, certificate AUROC) forward-evaluates those same
+frozen checkpoints. The sole exception is **Stage 14** (inverse conductivity
+recovery), which trains a brand-new, independent model from scratch for a
+genuinely different task -- see below.
 
 ## Repository layout
 
@@ -70,11 +73,48 @@ assumptions" and "Limitations" sections before treating any number in
 space via a PCA projection whose discarded-variance ratio is reported
 explicitly for exactly this reason.
 
-## Constraints honored by this stage
+## Stage 14 -- inverse conductivity recovery (Experiment C)
+
+Trains a new, independent model (`src/models/inverse_pinn.py`) to recover
+the spatial conductivity field `D(x,y)` from sparse "electrode" voltage
+observations, on synthetic ischemic instances where the true `D(x,y)` is
+known. Never touches the Stable MLP-PINN/ChebyKAN checkpoints.
+
+```bash
+python scripts/run_inverse_recovery.py
+```
+
+Outputs: `results/inverse_recovery/{metrics.csv, summary.json, report.md,
+figures/, checkpoints/}`. Read the report's "Discussion"/"Limitations"
+sections -- recovery quality is regime-dependent (a severe, propagation-
+blocking patch localizes far better than a mild one) and recovers patch
+*location* more reliably than its exact magnitude.
+
+## Stage 15 -- certificate predictiveness / AUROC (Experiment D, P3)
+
+Tests whether the certificate's `ell_c < w` rule predicts propagation
+failure: evaluates the existing Stable MLP-PINN/ChebyKAN checkpoints'
+correlation length against every labeled synthetic instance (ROC/AUROC),
+plus reuses existing grid-sweep logs for a degree-trend comparison. No
+retraining.
+
+```bash
+python scripts/run_certificate_auroc.py
+```
+
+Outputs: `results/certificate_auroc/{metrics.csv, summary.json, report.md,
+figures/}`. The honest finding: ChebyKAN's certificate is *anti-predictive*
+in this experiment (AUROC below chance) and MLP-PINN's `ell_c` never
+converges (AUROC exactly at chance by construction) -- see the report for
+why, and don't take either as a limitation of this analysis rather than a
+genuine property of the certificate as currently formulated.
+
+## Constraints honored
 
 Not modified: `src/solvers/`, `src/models/mlp_pinn.py`, `src/models/chebykan.py`
 (+ `chebykan_layer.py`), `src/diagnostics/{gradient_engine,correlation_length,
 certificate}.py`, `src/training/`, or any existing stable-training/checkpoint
-code. No model was retrained. All new work is additive under `src/data/`,
-`src/evaluation/`, `src/utils/`, `scripts/`, `configs/`, `benchmark/`, `paper/`,
-plus this file and the three other root-level docs.
+code. The Stable MLP-PINN/ChebyKAN were never retrained. All new work
+(including Stage 14's new model) is additive under `src/data/`,
+`src/evaluation/`, `src/models/`, `src/utils/`, `scripts/`, `configs/`,
+`benchmark/`, `paper/`, plus the root-level docs.
