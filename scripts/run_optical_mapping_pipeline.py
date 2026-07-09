@@ -52,8 +52,13 @@ from src.data.optical_preprocessing import PreprocessingConfig, preprocess_movie
 from src.diagnostics.cardiac_metrics import activation_time_map, conduction_velocity, conduction_velocity_map
 
 CONFIG_PATH = REPO_ROOT / "configs" / "optical_mapping.yaml"
-PROCESSING_DIR = REPO_ROOT / "results" / "optical_mapping" / "processing"
-REPORT_PATH = REPO_ROOT / "results" / "optical_mapping" / "report.md"
+# Defaults preserve Stage 10A's exact original Sham 2Hz paths -- overridable
+# via an optional `output.processing_dir` / `output.report_path` config key
+# (see configs/optical_mapping_4hz.yaml for Stage 10D's Sham 4Hz override),
+# so `python scripts/run_optical_mapping_pipeline.py` with the default config
+# behaves exactly as before.
+DEFAULT_PROCESSING_DIR = REPO_ROOT / "results" / "optical_mapping" / "processing"
+DEFAULT_REPORT_PATH = REPO_ROOT / "results" / "optical_mapping" / "report.md"
 PROCESSED_ROOT = REPO_ROOT / "data" / "processed" / "optical_mapping"
 
 
@@ -139,7 +144,7 @@ def _save_map_png(data: np.ndarray, title: str, cbar_label: str, cmap: str, out_
 # Per-recording pipeline
 # ---------------------------------------------------------------------------
 
-def process_recording(path: Path, pipeline_cfg: dict, preproc_cfg: PreprocessingConfig) -> dict:
+def process_recording(path: Path, pipeline_cfg: dict, preproc_cfg: PreprocessingConfig, processing_dir: Path = DEFAULT_PROCESSING_DIR) -> dict:
     rid = recording_id(path)
     t_start = time.time()
 
@@ -176,8 +181,8 @@ def process_recording(path: Path, pipeline_cfg: dict, preproc_cfg: Preprocessing
     expected_n_frames = meta.n_frames - preproc_cfg.drop_first_n_frames
     validation = validate_recording(rid, processed, activation_map, cv_map, mask, meta_dict, expected_n_frames)
 
-    # Task 9/10 PNGs -> results/optical_mapping/processing/<rid>/
-    fig_dir = PROCESSING_DIR / rid
+    # Task 9/10 PNGs -> <processing_dir>/<rid>/
+    fig_dir = processing_dir / rid
     fig_dir.mkdir(parents=True, exist_ok=True)
     if pipeline_cfg.get("save_png", True):
         _save_map_png(activation_map, f"{rid} -- activation time", "activation time (s)", "viridis", fig_dir / "activation_map.png")
@@ -241,7 +246,7 @@ def process_recording(path: Path, pipeline_cfg: dict, preproc_cfg: Preprocessing
 # Task 14: report
 # ---------------------------------------------------------------------------
 
-def write_report(rows: list[dict], pipeline_cfg: dict, preproc_cfg: PreprocessingConfig, total_time_s: float) -> None:
+def write_report(rows: list[dict], pipeline_cfg: dict, preproc_cfg: PreprocessingConfig, total_time_s: float, report_path: Path = DEFAULT_REPORT_PATH) -> None:
     n = len(rows)
     total_frames = sum(r["meta"]["n_frames"] for r in rows)
     mean_cvs = [r["cv_stats"]["mean_cv"] for r in rows if np.isfinite(r["cv_stats"]["mean_cv"])]
@@ -289,8 +294,8 @@ def write_report(rows: list[dict], pipeline_cfg: dict, preproc_cfg: Preprocessin
             f"{r['processing_time_s']:.1f} | {'OK' if r['validation_ok'] else 'FAILED: ' + '; '.join(r['validation_issues'])} |"
         )
 
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text("\n".join(str(l) for l in lines if l != "") + "\n")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(str(l) for l in lines if l != "") + "\n")
 
 
 def main() -> int:
@@ -300,6 +305,9 @@ def main() -> int:
 
     pipeline_cfg = yaml.safe_load(args.config.read_text())
     preproc_cfg = PreprocessingConfig.from_yaml(args.config)
+    output_cfg = pipeline_cfg.get("output", {})
+    processing_dir = REPO_ROOT / output_cfg["processing_dir"] if output_cfg.get("processing_dir") else DEFAULT_PROCESSING_DIR
+    report_path = REPO_ROOT / output_cfg["report_path"] if output_cfg.get("report_path") else DEFAULT_REPORT_PATH
 
     source_dir = REPO_ROOT / pipeline_cfg["dataset"]["source_dir"]
     pattern = pipeline_cfg["dataset"]["pattern"]
@@ -311,11 +319,11 @@ def main() -> int:
 
     print(f"Processing {len(paths)} recording(s) from {source_dir}")
     t_start = time.time()
-    rows = [process_recording(p, pipeline_cfg, preproc_cfg) for p in paths]
+    rows = [process_recording(p, pipeline_cfg, preproc_cfg, processing_dir) for p in paths]
     total_time_s = time.time() - t_start
 
-    write_report(rows, pipeline_cfg, preproc_cfg, total_time_s)
-    print(f"Report written to {REPORT_PATH}")
+    write_report(rows, pipeline_cfg, preproc_cfg, total_time_s, report_path)
+    print(f"Report written to {report_path}")
 
     n_failed = sum(1 for r in rows if not r["validation_ok"])
     if n_failed:

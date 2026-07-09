@@ -1,0 +1,61 @@
+# Stage 10D: Sham 4Hz optical mapping ingestion + preprocessing.
+# Identical to configs/optical_mapping.yaml (Stage 10A's validated Sham 2Hz
+# settings) in every field that defines the methodology -- only `dataset`
+# (source location, pacing_hz, glob pattern) and the new `output` overrides
+# differ, so this stage validates generalization of the *same* pipeline to a
+# higher pacing frequency, not a re-tuned one. Read by
+# src/data/optical_preprocessing.py (PreprocessingConfig.from_yaml, unmodified)
+# and scripts/run_optical_mapping_pipeline.py (unmodified logic; only its
+# output-path plumbing was made config-overridable for this stage).
+
+dataset:
+  condition: sham
+  pacing_hz: 4
+  source_dir: data/optical_mapping/sham/4Hz
+  pattern: "*4Hz*.tif"
+
+# Same as Stage 10A: no mm-per-pixel calibration in the raw TIFFs.
+pixel_size_mm: null
+
+# --- Preprocessing (PreprocessingConfig fields) -- unchanged from Stage 10A ---
+drop_first_n_frames: 2
+
+normalize: true
+normalize_method: per_pixel_minmax
+
+background_subtraction: true
+background_method: rolling_baseline
+background_percentile: 10.0
+background_n_frames: 30
+background_rolling_window: 501
+
+temporal_filter: median
+temporal_filter_size: 11
+
+gaussian_smoothing: true
+gaussian_sigma: 2.0
+
+roi_masking: true
+roi_threshold_method: otsu
+roi_percentile: 50.0
+
+intensity_scaling: percentile
+intensity_scaling_low: 1.0
+intensity_scaling_high: 99.0
+
+# --- Activation-time extraction -- unchanged from Stage 10A ---
+activation_threshold: 0.5
+
+# --- Output ---
+save_png: true
+save_animation: true
+export_numpy: true
+
+# New in Stage 10D: redirect this run's processing figures/report away from
+# Stage 10A's Sham 2Hz results (results/optical_mapping/{processing,report.md})
+# so the two frequencies never collide. `data.processed.*` export path is
+# already fully derived from `dataset.condition`/`dataset.pacing_hz` and needs
+# no override (-> data/processed/optical_mapping/sham/4Hz/<recording>/).
+output:
+  processing_dir: results/optical_mapping/4Hz/processing
+  report_path: results/optical_mapping/4Hz/preprocessing_report.md

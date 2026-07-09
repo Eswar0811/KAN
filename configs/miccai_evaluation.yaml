@@ -1,0 +1,25 @@
+# MICCAI Left Atrium (LA) model evaluation. Read by
+# scripts/run_miccai_validation.py. Mirrors configs/optical_evaluation_stable.yaml's
+# `models:` list pattern -- the same stable checkpoints, no retraining.
+
+checkpoint_dir: results/checkpoints
+device: cpu
+
+models:
+  - name: MLP-PINN
+    config: configs/train_mlp_pinn.yaml
+  - name: ChebyKAN
+    config: configs/train_chebykan_pinn_stable.yaml
+
+evaluation:
+  n_eval_frames: 40
+  activation_threshold_frac: 0.5
+  n_correlation_points: 100
+  correlation_seed: 0
+  correlation_n_bins: 15
+  correlation_method: threshold
+  correlation_batch_size: 32
+  cv_rasterization_resolution: 64
+
+output:
+  evaluation_dir: results/miccai

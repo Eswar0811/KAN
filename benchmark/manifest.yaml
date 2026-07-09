@@ -1,0 +1,125 @@
+# Task 9: the single manifest `benchmark_runner.py` / `benchmark_all.py` read
+# to know every experiment stage, its datasets/configs/checkpoints, how to
+# (re)run it, and where its output lives. Stage order below is also the
+# execution order (Task 15's pipeline: synthetic -> Fenton-Karma -> optical
+# mapping -> EDGAR -> MICCAI -> statistics -> figures -> tables -> master
+# report; "statistics/figures/tables/master report" are produced by
+# report_aggregator.py after every stage below has run, not listed as their
+# own stage here).
+#
+# `regenerable: false` marks a stage whose full reproduction would require
+# retraining models (e.g. scripts/run_grid_sweep.py's 21-run degree sweep) --
+# out of scope per this project's "do not retrain" constraint. Those stages'
+# already-completed outputs are reused/aggregated as-is, never rerun; the
+# runner only verifies their completion markers exist.
+
+stages:
+  synthetic_generation:
+    description: "Synthetic Aliev-Panfilov + Fenton-Karma reference datasets (FD solver ground truth used to train/evaluate every downstream model)."
+    datasets:
+      - data/generated
+      - data/generated_fk
+    configs:
+      - configs/dataset_ap.yaml
+    scripts:
+      - generate_dataset_v2.py
+      - generate_dataset_fk.py
+    completion_markers:
+      - data/generated/train_manifest.npz
+      - data/generated_fk/train_manifest.npz
+    output_dir: data/generated
+    regenerable: true
+    note: "Already generated (large, slow to regenerate) -- only rerun if a completion marker is missing."
+
+  aliev_panfilov:
+    description: "Aliev-Panfilov degree-sweep + flagship experiments (Stages 6, 8): MLP-PINN vs ChebyKAN accuracy/efficiency/correlation-length/certificate."
+    datasets:
+      - data/generated
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/train_mlp_pinn.yaml
+      - configs/train_chebykan_pinn_stable.yaml
+      - configs/reference/chebykan_reference.yaml
+    completion_markers:
+      - results/grid_sweep/report.md
+      - results/flagship/experiment_a/results.json
+    output_dir: results/grid_sweep
+    extra_output_dirs:
+      - results/flagship
+    regenerable: false
+    note: "scripts/run_grid_sweep.py trains 21 models (degree x seed sweep) -- retraining is out of scope. Existing results are verified present and aggregated, not regenerated."
+
+  fenton_karma:
+    description: "Fenton-Karma degree-sweep + flagship experiments (Stage 9): independent cardiac-model generalization check."
+    datasets:
+      - data/generated_fk
+    configs:
+      - configs/reference/fk_reference.yaml
+    completion_markers:
+      - results/fenton_karma/grid_sweep/report.md
+      - results/fenton_karma/flagship/report.md
+    output_dir: results/fenton_karma
+    regenerable: false
+    note: "scripts/run_grid_sweep_fk.py trains models -- same retraining constraint as aliev_panfilov. Existing results reused as-is."
+
+  optical_mapping:
+    description: "Real optical-mapping recordings (Stage 10B, stable-checkpoint evaluation): forward-evaluate MLP-PINN/ChebyKAN, no retraining."
+    datasets:
+      - data/processed/optical_mapping/sham
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/optical_evaluation_stable.yaml
+    script: scripts/run_optical_evaluation.py
+    args: ["--config", "configs/optical_evaluation_stable.yaml"]
+    completion_markers:
+      - results/optical_mapping/evaluation_stable/report.md
+    output_dir: results/optical_mapping/evaluation_stable
+    regenerable: true
+    note: "Pure inference against existing checkpoints -- safe to rerun (no training)."
+
+  edgar:
+    description: "Real EDGAR/ECGI case (Stage 11): forward-evaluate MLP-PINN/ChebyKAN against a real 3D heart/torso geometry."
+    datasets:
+      - data/processed/edgar/Charles_PSTOV-12-07-29
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/train_mlp_pinn.yaml
+      - configs/train_chebykan_pinn_stable.yaml
+    script: scripts/run_edgar_validation.py
+    args: ["--case-name", "Charles_PSTOV-12-07-29"]
+    completion_markers:
+      - results/edgar/report.md
+    output_dir: results/edgar
+    regenerable: true
+    note: "Pure inference against existing checkpoints -- safe to rerun (no training)."
+
+  miccai:
+    description: "Stage 12A: real MICCAI Left Atrium Segmentation Challenge case (2018 UTAH MICCAI download) -- forward-evaluate MLP-PINN/ChebyKAN against a real patient-specific LA geometry, converted from its native volumetric segmentation via Marching Cubes (no mesh ships with this dataset)."
+    datasets:
+      - data/miccai/raw
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/miccai_preprocessing.yaml
+      - configs/miccai_evaluation.yaml
+      - configs/train_mlp_pinn.yaml
+      - configs/train_chebykan_pinn_stable.yaml
+    scripts:
+      - scripts/inspect_miccai_dataset.py
+      - scripts/preprocess_miccai.py
+      - scripts/run_miccai_validation.py
+      - scripts/write_miccai_loader_validation.py
+    completion_markers:
+      - results/miccai/report.md
+      - results/miccai/loader_validation.md
+    output_dir: results/miccai
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Pure inference against existing checkpoints -- safe to rerun (no training). Validated against a real MICCAI Left Atrium case (Testing Set case 23G5K6IOGZGUOK7SJEUM, discovered automatically under ~/Downloads per configs/miccai_preprocessing.yaml's search_paths -- see results/miccai/loader_validation.md for every compatibility fix this required). data/miccai/raw remains the portable, repo-relative location documented in INSTALL.md for placing a dataset directly; scripts honestly report 'not found' and exit 0 if neither location has usable data."

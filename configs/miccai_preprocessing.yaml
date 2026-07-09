@@ -1,0 +1,33 @@
+# MICCAI Left Atrium (LA) dataset discovery + preprocessing.
+# Read by scripts/inspect_miccai_dataset.py and scripts/preprocess_miccai.py.
+
+# Automatic discovery tries each path in order; the first one containing a
+# usable patient-case directory wins (bounded multi-case scan, see
+# src/data/miccai_loader.py::discover_miccai_dataset / _find_case_directories).
+# None of these need to exist yet -- discovery honestly reports "not found"
+# rather than erroring when no dataset has been placed on disk. `~` is
+# expanded by the scripts (not treated as a literal relative path).
+search_paths:
+  - ~/Downloads
+  - data/miccai/raw
+  - data/miccai
+  - data/raw/miccai
+
+# Coordinate-system detection is a bounding-box-scale heuristic (see
+# guess_coordinate_system) -- set this if you know the true unit from
+# dataset documentation, to skip the heuristic guess entirely.
+force_unit_scale: null # e.g. 1.0 if already millimeters, 10.0 if centimeters, 1000.0 if meters
+
+preprocessing:
+  dedup_tolerance: 1.0e-6
+  # Both smoothing and remeshing default to off ("never alter topology
+  # unless necessary") -- set > 0 / non-null only if a specific dataset
+  # needs it, and the change will be fully logged in mesh_statistics.json.
+  smoothing_iterations: 0
+  smoothing_lambda: 0.5
+  remesh_target_fraction: null # e.g. 0.5 to roughly halve point count via voxel-cluster decimation
+
+coordinate_representation:
+  normalization_2d_method: center_unit_sphere # center_unit_sphere | center_bbox | none
+  n_surface_collocation_points: 2000
+  collocation_seed: 0
