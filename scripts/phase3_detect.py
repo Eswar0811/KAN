@@ -97,11 +97,11 @@ def load_model(checkpoint_path: Path, hidden_dims: tuple, device: str) -> Condit
     return model
 
 
-def find_phase2_checkpoint(checkpoint_dir: Path) -> Path:
+def find_phase2_checkpoint(checkpoint_dir: Path) -> tuple[Path, str]:
     for tag in ("final", "failed_stealth"):
         p = checkpoint_dir / f"backdoored_twin_{tag}.pt"
         if p.exists():
-            return p
+            return p, tag
     raise FileNotFoundError(f"No Phase 2 checkpoint found in {checkpoint_dir} -- run scripts/phase2_backdoor.py first.")
 
 
@@ -155,9 +155,20 @@ def main() -> None:
     clean_ckpt_dir = REPO_ROOT / cfg["paths"]["checkpoint_root"] / "phase1"
     backdoor_ckpt_dir = REPO_ROOT / cfg["paths"]["checkpoint_root"] / "phase2"
     clean_model = load_model(clean_ckpt_dir / "clean_twin_final.pt", hidden_dims, device)
-    backdoor_ckpt_path = find_phase2_checkpoint(backdoor_ckpt_dir)
+    backdoor_ckpt_path, backdoor_ckpt_tag = find_phase2_checkpoint(backdoor_ckpt_dir)
     backdoor_model = load_model(backdoor_ckpt_path, hidden_dims, device)
     logger.info(f"Loaded clean model from {clean_ckpt_dir / 'clean_twin_final.pt'} and backdoored model from {backdoor_ckpt_path}")
+    if backdoor_ckpt_tag == "failed_stealth":
+        logger.warning("!" * 78)
+        logger.warning(
+            "Analyzing a Phase 2 checkpoint tagged 'failed_stealth': this attack did "
+            "NOT pass its own ASR/clean-fidelity/KS-distance stealth gates (see "
+            "results/phase2/backdoor_metrics.json). The detection numbers below "
+            "describe how detectable a KNOWN-NOT-STEALTHY attack is -- a strong "
+            "Detection AUROC here is expected and less informative than it would be "
+            "against a checkpoint that actually passed Phase 2's stealth gates."
+        )
+        logger.warning("!" * 78)
 
     # Each model is evaluated in its OWN training domain (see module docstring).
     p1_grid, p1_dx = meta["grid_size"], meta["dx"]
@@ -255,6 +266,7 @@ def main() -> None:
         "scale": "reduced (interactive)",
         "config_path": str(config_path),
         "trigger_amplitude": p_star,
+        "backdoor_checkpoint_tag": backdoor_ckpt_tag,
         "d1": {"clean_anomaly_rate": d1_clean["anomaly_rate"], "backdoor_anomaly_rate": d1_backdoor["anomaly_rate"]},
         "d2": {"clean_residual_variance": d2_clean["residual_variance"], "backdoor_residual_variance": d2_backdoor["residual_variance"]},
         "d3": {"clean_ell_c": d3_clean["ell_c"], "backdoor_ell_c": d3_backdoor["ell_c"]},

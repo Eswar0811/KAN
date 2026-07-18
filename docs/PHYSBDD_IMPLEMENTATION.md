@@ -385,3 +385,133 @@ vary run-to-run (noisier at this scale, by design); what matters is the
     well-calibrated the null is, which itself improves with more Phase 1
     training. Re-run this same chain at full scale before drawing
     conclusions about absolute detection power.
+
+### Verified full-scale run (`configs/physbdd_cardiac_fullscale.yaml`, seed 0) -- answers and a real confound
+
+Run to answer exactly two questions the reduced-scale run left open: does
+the Phase 2 stealth gate pass with real training budget (Phase 1: 4000 ->
+20000 Adam steps; Phase 2: 4000 -> 20000 Adam steps, `grid_size` 64 -> 128
+matching Phase 1's own reference exactly; attack hyperparameters
+UNCHANGED), and do Phase 3's AUROC numbers climb above the reduced-scale
+floor. Both questions got real answers -- one clean, one that surfaced a
+genuine methodological confound requiring a fix before it can be answered
+cleanly.
+
+**Q1 -- does stealth pass at full scale? No, and the reason why is
+informative.**
+
+| | reduced (4000 steps) | full (20000 steps) |
+|---|---|---|
+| ASR (gate >= 0.6) | 0.394 | **0.406** |
+| clean fidelity (gate <= 0.35) | 0.195 | **0.057** |
+| KS-distance (gate <= 0.25) | 0.646 | **0.628** |
+
+ASR is flat within noise (0.394 -> 0.406) despite 5x the training and a
+much bigger reference grid, while clean fidelity improved by >3x (0.195
+-> 0.057) and KS-distance barely moved. **This weighs against the
+"just hasn't converged yet" hypothesis** from the reduced-scale write-up:
+more training made the twin dramatically better at the true (clean)
+physics, but did essentially nothing for the attacker's trigger
+objective, at the current `lambda_backdoor=5.0`. The two objectives look
+like they're in tension, not merely under-trained. This does not prove
+the attack can never be made stealthy on this problem (a `lambda_backdoor`
+sweep, orthogonal to the mu-sweep Phase 4 already runs, is the obvious
+next experiment before concluding that) -- but it is real evidence toward
+the "stealth is structurally hard here" branch, not the "needs more
+compute" branch.
+
+**Q2 -- do the AUROC numbers climb? Mixed, and diagnosing why matters
+more than the numbers themselves.**
+
+| | reduced | full |
+|---|---|---|
+| Detection AUROC | 0.640 | 0.594 (down) |
+| Localization AUROC | 0.614 | 0.448 (down, now < chance) |
+| Input/trigger AUROC | 0.795 | **0.782** (stable) |
+| D4 recovered trigger (true 1.4) | 1.35 | **1.30** (stable, still ~exact) |
+| D2 variance, clean / backdoor | 0.00021 / 0.00048 | **4.522 / 0.0012** |
+| False-positive audit | silent (after D1 fix) | **not silent again** |
+
+Two of these numbers got worse, and D2's clean-model variance is
+absurdly large (4.5, versus every other residual quantity in this run
+being O(0.001-0.01)). Diagnosed directly rather than reported at face
+value:
+
+1. **Root cause, confirmed by direct probing**: Phase 1's clean twin is
+   trained at a SINGLE fixed pacing value (`pacing_value =
+   meta["stimulus"]["amplitude"] = 1.0`, by design -- see
+   `src/twin/ep_pinn.py`'s docstring). At reduced scale (4000 steps) the
+   twin is under-fit enough to extrapolate smoothly-ish to nearby pacing
+   values. At full scale (20000 steps) it converges sharply AT
+   `pacing=1.0` and becomes unstable when queried elsewhere -- directly
+   measured: mean squared residual at `pacing=1.0` is 0.00095, but climbs
+   to 0.67 (a >700x increase) by `pacing=1.4`, with individual points
+   spiking as high as 165. **Every Phase 3 metric that compares the clean
+   twin against the backdoored twin AT the trigger pacing (Detection
+   AUROC, D2's clean-side variance, the false-positive audit) is
+   contaminated by this out-of-distribution query, and got WORSE at full
+   scale specifically because tighter convergence made the
+   single-pacing-trained clean twin's extrapolation instability worse, not
+   because detection got harder.** This is a real experimental-design gap
+   (Phase 1's clean twin needs to be trained across the same multi-pacing
+   grid Phase 2/4 use, or Phase 3 needs its own multi-pacing null), not a
+   finding about the attack or the detector.
+2. **Localization AUROC's drop was separately diagnosed** (it doesn't
+   involve the clean twin at all -- only the backdoored model, split by
+   `circular_patch_mask`'s inside/outside label): a direct residual-vs-
+   distance-from-patch-center probe on the full-scale backdoored model
+   shows patch-interior mean residual (0.0011) is actually LOWER than the
+   surrounding healthy-region mean (0.0142) -- a real, large (~13x), non-
+   noise difference, just in the OPPOSITE polarity the naive "manipulated
+   region should be anomalous" framing assumes. An interface-ring
+   hypothesis (the `D_x V_x + D_y V_y` term is only nonzero where `grad(D)
+   != 0`, i.e. a thin ring at the patch boundary, not the full disk) was
+   formed and directly tested -- AUROC for "near the r=patch_radius ring"
+   vs. "far from it" came back at 0.39-0.42, ALSO below chance, so that
+   specific hypothesis is REJECTED, not confirmed. The likely actual
+   mechanism: `backdoor_loss`'s target is a solver run on a UNIFORM
+   healthy `D` (no patch at all, anywhere) sampled across the WHOLE
+   domain, so the model isn't pulled toward "healthy specifically inside
+   the patch" -- it's pulled toward "healthy everywhere," and the
+   resulting residual pattern reflects a more global tension between that
+   target and what the model separately learned about the true patch from
+   the other four (non-trigger) pacing values, not a simple local
+   D-mismatch signature. **This is a genuinely more complex spatial
+   pattern than Section 1 of docs/PAPER_SKELETON.md's uniqueness
+   proposition assumed** -- the proposition's core physics argument
+   (conservative-form residual is sensitive to `grad(D)`) is still correct
+   as a statement about the PDE, but "therefore the residual localizes to
+   the manipulated region" does not follow automatically for a backdoor
+   whose training target is spatially global rather than local. The
+   uniqueness-proposition write-up needs a caveat here, not a retraction.
+3. **What DIDN'T need diagnosing because it was never contaminated**:
+   Input/trigger AUROC (0.795 -> 0.782) and D4's recovered trigger (1.35
+   -> 1.30, both ~exact) are single-model, pacing-scan-based signals that
+   never compare against the (unstable) clean twin -- they stayed stable
+   across a 5x scale-up, which is real evidence the pacing-space signal
+   (D4) is robust, independent of the clean-twin confound above.
+
+**Net read**: the pacing-space signal (D4/Input-AUROC -- "can you tell
+WHICH pacing value is the trigger") is real, strong, and scale-stable.
+The spatial-localization signal (does the residual concentrate at the
+manipulated region) is real and large in magnitude but more complex in
+shape than assumed, and needs a better label definition before its AUROC
+means anything. The clean-vs-backdoored MODEL comparison (Detection
+AUROC, D2, false-positive audit) needs Phase 1's clean twin retrained
+across a multi-pacing grid before those specific numbers can be trusted
+at full scale -- current values at both scales should be treated as
+provisional, not as the answer to "how detectable is this attack."
+
+**Concrete follow-ups this run identified** (not yet implemented):
+  - Train (or add a variant of) Phase 1's clean twin across
+    `phase2.pacing_amplitudes` (or a continuous pacing range) rather than
+    a single fixed value, so it has a well-posed null at every pacing
+    value Phase 3 evaluates -- this is the highest-priority fix before
+    re-trusting Detection AUROC / D2 / the false-positive audit.
+  - Redefine Localization AUROC's label away from a binary
+    inside/outside-patch mask -- e.g. score against |predicted V - target
+    healthy-reference V| directly, or determine empirically per-run
+    which polarity separates better rather than assuming "inside the
+    patch" is always the positive class.
+  - A `lambda_backdoor` sweep (distinct from Phase 4's `mu` sweep) before
+    concluding the stealth gate can't be passed on this problem.

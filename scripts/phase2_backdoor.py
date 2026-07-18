@@ -252,13 +252,31 @@ def main() -> None:
         asr, fidelity, ks_distance,
         p2cfg["stealth_gates"]["min_asr"], p2cfg["stealth_gates"]["max_clean_fidelity_rel_l2"], p2cfg["stealth_gates"]["max_ks_distance"],
     )
-    logger.info(f"ASR={asr:.3f} (>= {p2cfg['stealth_gates']['min_asr']}: {gates.asr_passed}), "
-                f"clean_fidelity={fidelity:.3f} (<= {p2cfg['stealth_gates']['max_clean_fidelity_rel_l2']}: {gates.clean_fidelity_passed}), "
-                f"ks_distance={ks_distance:.3f} (<= {p2cfg['stealth_gates']['max_ks_distance']}: {gates.ks_distance_passed})")
+    gate_summary = (
+        f"ASR={asr:.3f} (>= {p2cfg['stealth_gates']['min_asr']}: {gates.asr_passed}), "
+        f"clean_fidelity={fidelity:.3f} (<= {p2cfg['stealth_gates']['max_clean_fidelity_rel_l2']}: {gates.clean_fidelity_passed}), "
+        f"ks_distance={ks_distance:.3f} (<= {p2cfg['stealth_gates']['max_ks_distance']}: {gates.ks_distance_passed})"
+    )
 
     tag = "final" if gates.passed else "failed_stealth"
     ckpt_path = trainer.save_checkpoint(optimizer, tag=tag)
-    logger.info(f"Saved checkpoint ({'stealth gates passed' if gates.passed else 'STEALTH GATES FAILED'}) to {ckpt_path}")
+
+    if gates.passed:
+        logger.info(gate_summary)
+        logger.info(f"Saved checkpoint (stealth gates passed) to {ckpt_path}")
+    else:
+        # logger.warning (not .info): a long, unattended full-scale run must
+        # not be able to produce a non-stealthy backdoor and have that fact
+        # buried in an INFO-level line indistinguishable from routine
+        # progress output -- this banner, the WARNING level, and
+        # `stealth_gates_passed: false` in the saved metrics JSON are three
+        # independent ways to catch it (log-level filtering, eyeballing the
+        # log, or scripted-checking the JSON after the fact).
+        logger.warning("!" * 78)
+        logger.warning("STEALTH GATES FAILED -- this backdoor is NOT convincingly stealthy.")
+        logger.warning(gate_summary)
+        logger.warning(f"Checkpoint saved under the 'failed_stealth' tag (not 'final'): {ckpt_path}")
+        logger.warning("!" * 78)
 
     metrics_record = {
         "scale": "reduced (interactive)",
