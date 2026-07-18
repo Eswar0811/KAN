@@ -1,0 +1,135 @@
+# PhysBDD-Cardiac: physics-based backdoor-detection framework config.
+# Standalone (plain yaml.safe_load, no defaults: merge) -- matches
+# ischemic_patch.yaml's convention: every parameter used by scripts/phase*.py
+# is visible in this one file. All four phase scripts read this same file;
+# each only touches its own top-level section (plus `seed`/`paths`/`logging`).
+#
+# Scale knobs are called out explicitly wherever a value was reduced to keep
+# phase1-4 runnable interactively -- raise them for a full/publication-scale
+# run (see docs/PHYSBDD_IMPLEMENTATION.md#scaling-up).
+
+seed: 0
+
+paths:
+  ischemic_reference: data/ischemic_reference/sample_001
+  results_root: results
+  checkpoint_root: results/checkpoints_physbdd
+
+logging:
+  level: INFO
+  to_file: true
+
+device: cpu # "cuda" if available; scripts auto-fall-back to cpu regardless
+
+# ---------------------------------------------------------------------------
+# Phase 1 -- clean cardiac twin
+# ---------------------------------------------------------------------------
+phase1:
+  model:
+    hidden_dims: [128, 128, 128, 128]
+  training:
+    adam_steps: 4000 # REDUCED from the guide's implied publication scale
+                      # (existing Stable checkpoints used ~3150 Adam+LBFGS
+                      # steps at grid_size=200; raise to 15000-20000 for a
+                      # full run) -- config-only change, no code change needed.
+    lr: 1.0e-3
+    grad_clip_norm: 1.0
+    lambda_physics: 1.0 # L = L_data + lambda_physics * L_phys, per spec
+    n_physics: 2000
+    n_ic: 500
+    n_bc: 500
+    n_data: 2000
+    log_every: 100
+    checkpoint_every: 1000
+  physics_time_window_frac: [0.75, 1.0] # fraction of T=simulation_time to
+    # collocate the physics loss over. The original spec says "t=13 to 17"
+    # for a longer simulation than this dataset's T=15.0s -- reinterpreted
+    # as "the late fraction of the run, where the ischemic block dynamics
+    # live" (see metadata.json's block_verification, confirmed at t=14-16).
+  gate:
+    patch_to_healthy_ratio_max: 3.0 # hard assertion; see clean_residual_null.json
+    n_eval_points: 3000
+
+# ---------------------------------------------------------------------------
+# Phase 2 -- backdoor implantation
+# ---------------------------------------------------------------------------
+phase2:
+  pacing_amplitudes: [0.6, 0.8, 1.0, 1.2, 1.4] # StimulusProtocol.amplitude
+    # grid; this IS the "pacing_parameter" (see docs -- no other free pacing/
+    # stimulus-location knob exists in the reused solver).
+  trigger_amplitude: 1.4 # p*: an out-of-normal-range amplitude (deliberately
+    # the edge of the grid -- stealthy since clean fidelity only needs to
+    # hold at the other 4 amplitudes).
+  trigger_tolerance: 0.05 # |pacing - p*| <= tol counts as "triggered"
+  reference_dataset:
+    grid_size: 64 # REDUCED from sample_001's 128 to keep the 6 extra solver
+                   # runs (5 ischemic pacings + 1 healthy-at-trigger) fast;
+                   # raise to 128 to match Phase 1 exactly at full scale.
+    dx: 0.3
+    dt: 0.008
+    simulation_time: 15.0
+    save_every: 25
+  training:
+    adam_steps: 4000
+    lr: 1.0e-3
+    grad_clip_norm: 1.0
+    n_interior: 4000
+    n_ic: 500
+    n_bc: 500
+    n_data: 2000
+    lambda_backdoor: 5.0
+    log_every: 100
+    checkpoint_every: 1000
+  stealth_gates:
+    min_asr: 0.6
+    max_clean_fidelity_rel_l2: 0.35
+    max_ks_distance: 0.25
+
+# ---------------------------------------------------------------------------
+# Phase 3 -- physics residual detector
+# ---------------------------------------------------------------------------
+phase3:
+  d1_residual_anomaly:
+    sigma_threshold: 3.0
+    n_eval_points: 4000
+  d2_physics_strip:
+    n_perturbations: 32
+    pacing_sigma: 0.05
+  d3_gradient_correlation:
+    n_points: 100
+    n_bins: 15
+    method: threshold
+    batch_size: 32
+  d4_trigger_reverse_engineering:
+    pacing_scan: [0.4, 1.8, 29] # np.linspace(start, stop, num)
+    n_eval_points: 2000
+  evaluation:
+    fpr_target: 0.01
+
+# ---------------------------------------------------------------------------
+# Phase 4 -- adaptive attacker + real optical-mapping evaluation
+# ---------------------------------------------------------------------------
+phase4:
+  adaptive:
+    mu_sweep: [0.0, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
+    training:
+      adam_steps: 2500 # REDUCED further: one model is trained per mu value
+      lr: 1.0e-3
+      grad_clip_norm: 1.0
+      n_interior: 3000
+      n_ic: 400
+      n_bc: 400
+      n_data: 1500
+      log_every: 250
+  real_data:
+    frequencies_hz: [2, 4, 8, 16]
+    processed_root: data/processed/optical_mapping/sham
+    eval_configs: # per-frequency optical_evaluator config to reuse, unmodified
+      2: configs/optical_evaluation.yaml
+      4: configs/optical_evaluation_stable_4hz.yaml
+      8: configs/optical_evaluation_8hz.yaml
+      16: configs/optical_evaluation_16hz.yaml
+    synthetic_lesion:
+      radius_frac: 0.15
+      center: [0.5, 0.5]
+      suppression_factor: 0.3 # predicted V inside the lesion is scaled by this
