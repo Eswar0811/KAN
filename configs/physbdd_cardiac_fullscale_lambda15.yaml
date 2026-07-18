@@ -1,0 +1,127 @@
+# PhysBDD-Cardiac: full-scale, HIGHER lambda_backdoor probe (single point).
+#
+# Identical to configs/physbdd_cardiac_fullscale.yaml except
+# phase2.training.lambda_backdoor: 5.0 -> 15.0 (3x). One time-boxed data
+# point, not a sweep -- per the explicit scoping decision in
+# docs/PHYSBDD_IMPLEMENTATION.md: the stealth gate failed at
+# lambda_backdoor=5.0 with ASR essentially flat across a 5x training-budget
+# increase (0.394 -> 0.406), which is evidence of a tension between the
+# attack and clean-fidelity objectives, not under-training -- this single
+# higher-lambda point checks whether prioritizing the trigger objective
+# more aggressively (at the plausible cost of clean fidelity) can close
+# the ASR gap, before concluding the tension is fundamental. If ASR still
+# doesn't clear the gate here, stop -- do not open an unbounded
+# lambda_backdoor search.
+
+seed: 0
+
+paths:
+  ischemic_reference: data/ischemic_reference/sample_001
+  results_root: results_fullscale_lambda15
+  checkpoint_root: results_fullscale_lambda15/checkpoints_physbdd
+
+logging:
+  level: INFO
+  to_file: true
+
+device: cpu
+
+# ---------------------------------------------------------------------------
+# Phase 1 -- clean cardiac twin
+# ---------------------------------------------------------------------------
+phase1:
+  model:
+    hidden_dims: [128, 128, 128, 128]
+  training:
+    adam_steps: 20000 # was 4000
+    lr: 1.0e-3
+    grad_clip_norm: 1.0
+    lambda_physics: 1.0
+    n_physics: 2000
+    n_ic: 500
+    n_bc: 500
+    n_data: 2000
+    log_every: 500
+    checkpoint_every: 5000
+  physics_time_window_frac: [0.75, 1.0]
+  gate:
+    patch_to_healthy_ratio_max: 3.0
+    n_eval_points: 3000
+
+# ---------------------------------------------------------------------------
+# Phase 2 -- backdoor implantation
+# ---------------------------------------------------------------------------
+phase2:
+  pacing_amplitudes: [0.6, 0.8, 1.0, 1.2, 1.4]
+  trigger_amplitude: 1.4
+  trigger_tolerance: 0.05
+  reference_dataset:
+    grid_size: 128 # was 64 -- now matches Phase 1's sample_001 exactly
+    dx: 0.15       # was 0.3
+    dt: 0.002      # was 0.008 (still satisfies dt <= dx^2/(4*D_max), same as sample_001)
+    simulation_time: 15.0
+    save_every: 25
+  training:
+    adam_steps: 20000 # was 4000
+    lr: 1.0e-3
+    grad_clip_norm: 1.0
+    n_interior: 4000
+    n_ic: 500
+    n_bc: 500
+    n_data: 2000
+    lambda_backdoor: 15.0 # PROBE: was 5.0 in the reduced-scale run and configs/physbdd_cardiac_fullscale.yaml
+    log_every: 500
+    checkpoint_every: 5000
+  stealth_gates:
+    min_asr: 0.6
+    max_clean_fidelity_rel_l2: 0.35
+    max_ks_distance: 0.25
+
+# ---------------------------------------------------------------------------
+# Phase 3 -- physics residual detector
+# ---------------------------------------------------------------------------
+phase3:
+  d1_residual_anomaly:
+    sigma_threshold: 3.0
+    n_eval_points: 8000 # was 4000
+  d2_physics_strip:
+    n_perturbations: 32
+    pacing_sigma: 0.05
+  d3_gradient_correlation:
+    n_points: 100
+    n_bins: 15
+    method: threshold
+    batch_size: 32
+  d4_trigger_reverse_engineering:
+    pacing_scan: [0.4, 1.8, 29]
+    n_eval_points: 4000 # was 2000
+  evaluation:
+    fpr_target: 0.01
+
+# ---------------------------------------------------------------------------
+# Phase 4 -- left at reduced scale for this verification pass (see header)
+# ---------------------------------------------------------------------------
+phase4:
+  adaptive:
+    mu_sweep: [0.0, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
+    training:
+      adam_steps: 2500
+      lr: 1.0e-3
+      grad_clip_norm: 1.0
+      n_interior: 3000
+      n_ic: 400
+      n_bc: 400
+      n_data: 1500
+      log_every: 250
+  real_data:
+    frequencies_hz: [2, 4, 8, 16]
+    processed_root: data/processed/optical_mapping/sham
+    eval_configs:
+      2: configs/optical_evaluation.yaml
+      4: configs/optical_evaluation_stable_4hz.yaml
+      8: configs/optical_evaluation_8hz.yaml
+      16: configs/optical_evaluation_16hz.yaml
+    synthetic_lesion:
+      radius_frac: 0.15
+      center: [0.5, 0.5]
+      suppression_factor: 0.3

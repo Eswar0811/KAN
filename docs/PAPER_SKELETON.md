@@ -178,22 +178,57 @@ rather than an empirical correlation."
 *(Re-run this search closer to submission -- arXiv moves fast and this
 was one search pass, not a systematic review.)*
 
-## Which framing leads (decided once, not re-litigated per section)
+## Which framing leads -- RESOLVED (2026-07-18, full-scale run + fair re-read + lambda probe)
 
-Per docs/PHYSBDD_IMPLEMENTATION.md's verified-run numbers:
-  - If the full-scale stealth gate passes and Detection/Localization
-    AUROC climb meaningfully: lead with the unified two-legged
-    contribution (Framing A real-data tamper detection, AUROC 0.926, +
-    Framing B full backdoor-threat-and-detection story).
-  - If the full-scale stealth gate still fails: lead with Framing A
-    (real-data physics-residual tamper detection is already a complete,
-    honest result), present Framing B as a partial/negative finding
-    ("naive training-time backdoors are hard to make stealthy against a
-    physics-consistency defender on stiff cardiac dynamics -- here is
-    the evidence and the adaptive-attacker experiment that tried and
-    what it cost in ASR"), and reposition Section 1's uniqueness
-    proposition as the EXPLANATION for why the attack struggles, not
-    only as the explanation for why the detector works.
+**Decided: Framing A leads.** Both gate conditions came back negative,
+confirmed with the confounds specifically removed rather than left
+ambiguous (see docs/PHYSBDD_IMPLEMENTATION.md's "The fair re-read, and
+the decisive verdict"):
 
-Either branch uses Sections 1-2 as written; only the abstract/framing
-and the weight given to Phase 4 change.
+  - Localization AUROC (0.448, below chance) was measured BEFORE and
+    AFTER retraining Phase 1's clean twin across the full pacing grid --
+    identical both times. Not a confound; a real property of this
+    attack's residual signature.
+  - Stealth (ASR 0.406, gate needs >=0.6) was measured at
+    `lambda_backdoor=5.0` and again at `15.0` (3x) -- ASR moved by less
+    than run-to-run noise (0.406 -> 0.402) while clean fidelity improved
+    further. Not under-tuning; a structural tension between the two
+    objectives at this attack's capacity/architecture.
+
+**The paper is Framing A**: physics-residual detection of data
+manipulation on cardiac EP digital twins, validated on real optical-
+mapping tissue (AUROC 0.926 across pacing, healthy Sham recordings with
+an injected synthetic lesion -- honestly scoped as tamper detection, not
+natural-pathology detection, per Section on scope decisions above),
+grounded in the uniqueness argument in Section 1 (kept, with its
+localization caveat intact -- the caveat is now load-bearing for framing
+Section 3 below, not just a footnote).
+
+**Framing B folds in as a section, not the headline**: "We also
+investigated training-time backdoors against the same twin. We find (a)
+the attack objective is measurably in tension with clean-behavior
+fidelity -- tripling the trigger objective's weight left attack success
+flat while clean fidelity improved, evidence this is a structural
+limitation of the attack on this problem, not an under-tuned
+hyperparameter; and (b) the manipulated region's residual signature does
+not concentrate inside the manipulated patch the way a naive uniqueness
+argument predicts -- diagnosed directly (an interface-ring hypothesis was
+formed and rejected; the backdoor's spatially-global training target is
+the likely reason). What DOES survive robustly, independent of both
+issues above: the trigger condition itself is recoverable from the
+residual with no label information (D4, Input/trigger AUROC 0.78-0.80,
+stable across every re-run and hyperparameter condition tested). We
+report this as a partial, diagnosed finding, not a complete backdoor-
+detection result." This is honest, it shows the harder threat was
+actually probed (not skipped), and it's a stronger section for having
+been run to a real conclusion rather than left as "future work."
+
+**Sections 1-2 above stay as written**, with Section 1's caveat (already
+present) now doing real framing work rather than being a hedge.
+**Section 3's positioning sentence should be revised** before submission
+to lead with the real-data result: "To our knowledge, this is the first
+work to use a governing-equation residual to detect data manipulation on
+physics-informed cardiac digital twins, validated on real tissue; we
+additionally investigate (and honestly report the limits of) a
+training-time backdoor threat model against the same detection
+principle."

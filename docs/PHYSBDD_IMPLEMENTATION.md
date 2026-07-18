@@ -502,16 +502,88 @@ across a multi-pacing grid before those specific numbers can be trusted
 at full scale -- current values at both scales should be treated as
 provisional, not as the answer to "how detectable is this attack."
 
-**Concrete follow-ups this run identified** (not yet implemented):
-  - Train (or add a variant of) Phase 1's clean twin across
-    `phase2.pacing_amplitudes` (or a continuous pacing range) rather than
-    a single fixed value, so it has a well-posed null at every pacing
-    value Phase 3 evaluates -- this is the highest-priority fix before
-    re-trusting Detection AUROC / D2 / the false-positive audit.
+**Concrete follow-ups this run identified** (status after the fair
+re-read below: first two DONE, third DONE and closed):
+  - ~~Train Phase 1's clean twin across `phase2.pacing_amplitudes`~~ --
+    DONE, see below.
   - Redefine Localization AUROC's label away from a binary
-    inside/outside-patch mask -- e.g. score against |predicted V - target
-    healthy-reference V| directly, or determine empirically per-run
-    which polarity separates better rather than assuming "inside the
-    patch" is always the positive class.
-  - A `lambda_backdoor` sweep (distinct from Phase 4's `mu` sweep) before
-    concluding the stealth gate can't be passed on this problem.
+    inside/outside-patch mask -- still open; the fair re-read below shows
+    this wasn't the confound, so it remains a real methodology gap, just
+    a lower-priority one now that Framing B is closed (see below).
+  - ~~A `lambda_backdoor` sweep~~ -- DONE (one point, 3x, per explicit
+    scoping), see below. Stop here; do not open a wider search.
+
+### The fair re-read, and the decisive verdict
+
+Both follow-ups above were run for real, specifically to answer: is the
+confounded evidence above actually a confound, or is it the real
+answer wearing a confound's clothes?
+
+**1. Retrained Phase 1's clean twin across the full
+`phase2.pacing_amplitudes` grid** (not a single fixed pacing value; see
+`scripts/phase1_clean_twin.py`'s rewritten module docstring for the fix
+itself). Gate re-evaluated AT the trigger amplitude (1.4, where it
+matters): **ratio = 0.575** (well under the 3.0 threshold, and far more
+stable than the single-pacing twin's behavior there -- no more 700x
+blowups; residual at `pacing=1.4` is now finite and well-behaved by
+construction, since the twin was actually trained there).
+
+**2. Re-ran Phase 3 with this fixed clean twin against the SAME
+(unchanged) full-scale backdoored checkpoint**, for a fair comparison:
+
+| | contaminated (single-pacing clean twin) | fair (multi-pacing clean twin) |
+|---|---|---|
+| D1 anomaly rate, clean / backdoor | 4.7% / 4.3% (wrong order) | **0.1% / 6.2%** (correct order, well-calibrated) |
+| Detection AUROC | 0.594 | 0.417 |
+| Localization AUROC | 0.448 | **0.448 (identical)** |
+| Input/trigger AUROC | 0.782 | 0.782 (identical, as expected -- D4 never touches the clean twin) |
+| False-positive audit | not silent | **silent = True** |
+
+Fixing the clean twin fixed exactly what it should have: D1's
+fixed-threshold anomaly rate is now correctly ordered and well-calibrated
+(0.1% on a genuinely clean model is close to the nominal rate a 3-sigma
+lognormal cutoff should give), and the false-positive audit is silent
+again. **Localization AUROC did not move at all** -- exactly the
+prediction from the earlier diagnosis (it never depended on the clean
+twin), and confirmation that it is NOT an artifact of the confound: the
+attack's residual signature genuinely does not concentrate inside the
+manipulated patch the way the naive threat model assumed. (Detection
+AUROC moving further from 0.5 in the wrong direction, rather than
+improving, is a separate, lower-priority puzzle -- likely an artifact of
+pooling raw residual magnitudes between a now near-perfectly-converged
+clean twin, `D2 clean variance = 1.8e-8`, essentially zero, and a
+comparatively looser-fit backdoored twin -- not pursued further here
+since it isn't one of the two questions this run was for.)
+
+**3. One `lambda_backdoor` probe point, 3x higher (5.0 -> 15.0), full
+scale, everything else identical**
+(`configs/physbdd_cardiac_fullscale_lambda15.yaml`):
+
+| | lambda=5.0 | lambda=15.0 |
+|---|---|---|
+| ASR (gate >= 0.6) | 0.406 | **0.402** (flat) |
+| clean fidelity (gate <= 0.35) | 0.057 | **0.043** (even better) |
+
+Tripling the attacker's weight on the trigger objective moved ASR by
+less than the run-to-run noise floor while clean fidelity improved
+further. This is about as clean a "not a hyperparameter problem" result
+as this kind of experiment produces. Per the explicit scoping decision:
+stop here, do not open a wider `lambda_backdoor` search.
+
+**Decisive verdict**: both of the two gate conditions came back negative,
+and neither is ambiguous:
+  - Localization does not work as the threat model assumed, confirmed
+    with the confound removed (identical AUROC before/after the fix).
+  - Stealth does not pass, confirmed insensitive to a 3x change in the
+    one hyperparameter most directly aimed at fixing it.
+
+**Framing B (training-time backdoor + physics-residual detector, as a
+complete standalone result) is closed.** What survives, and survives
+robustly (scale-stable, confound-independent, unchanged across every
+re-run in this section): the pacing-space signal -- D4 can reverse-engineer
+the trigger amplitude with no label information (`recovered_trigger`
+1.30-1.35 against a true 1.4, Input/trigger AUROC 0.78-0.80 across every
+condition tested). That is a real, reportable, positive finding on its
+own; it just isn't a complete backdoor-detection story by itself. See
+docs/PAPER_SKELETON.md's "Which framing leads" section, now resolved
+rather than conditional.
