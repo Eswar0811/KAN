@@ -13,9 +13,14 @@ it, Fenton-Karma included. Only the reaction-kinetics-specific fields
 """
 from __future__ import annotations
 
-from src.solvers.version import FD_SOLVER_INFO
+from src.solvers.version import DATA_VERSION, FD_SOLVER_INFO
 
 FK_SOLVER_VERSION = "1.0.0"
+
+# Same DATA_VERSION alias as src/solvers/version.py -- the FK solver shares
+# the identical (already-fixed) laplacian_no_flux boundary operator, so its
+# datasets are "v2_reflect" too, not a separately-versioned scheme.
+FK_DATA_VERSION = DATA_VERSION
 
 FK_SOLVER_INFO = {
     "version": FK_SOLVER_VERSION,

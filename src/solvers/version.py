@@ -11,6 +11,17 @@ from __future__ import annotations
 
 FD_SOLVER_VERSION = "1.1.0"
 
+# Phase 0.3: human-readable alias for FD_SOLVER_VERSION, used in dataset
+# run_summary.json files and the src.utils.dataset load-time guard. Not a
+# second, independent version number -- it names the same Stage 8.8 boundary-
+# condition correction (mode="edge" -> mode="reflect") that FD_SOLVER_VERSION
+# already identifies numerically. Any dataset generated at FD_SOLVER_VERSION
+# "1.1.0" or later is "v2_reflect"; anything generated before (no
+# solver_version field at all -- see data/archive/generated_v1_preStage8.8/)
+# is "v1_edge".
+DATA_VERSION = "v2_reflect"
+LEGACY_DATA_VERSION = "v1_edge"
+
 FD_SOLVER_INFO = {
     "version": FD_SOLVER_VERSION,
     "boundary_condition": "no-flux (Neumann), 2nd-order ghost cells via numpy mode='reflect' padding in laplacian_no_flux (src/solvers/mesh_utils.py)",

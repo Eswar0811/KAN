@@ -33,6 +33,7 @@ from pathlib import Path
 import numpy as np
 
 from src.diagnostics.cardiac_metrics import activation_time_map, block_present, block_region_mask, conduction_velocity
+from src.evaluation.solver_crosscheck import require_certified
 from src.solvers.aliev_panfilov_fd import AlievPanfilovParams, AlievPanfilovSolver, SolverConfig, StimulusProtocol
 from src.solvers.version import FD_SOLVER_INFO, FD_SOLVER_VERSION
 
@@ -77,6 +78,22 @@ def build_smooth_patch_D(nx: int, dx: float, D_ischemic: float, radius_frac: flo
 # to agree between FD (corrected) and FEM at nx=128, dx=0.15, width=0.6.
 PROPAGATES_PARAMS = [(0.015, 0.15), (0.02, 0.15), (0.02, 0.12)]
 BLOCKS_PARAMS = [(0.0002, 0.32), (0.0003, 0.3), (0.00025, 0.31)]
+
+
+def gate_ischemic_params() -> None:
+    """Phase 0.2 hard gate: every (D_ischemic, radius_frac) pair this
+    generator is about to consume as ground truth must be in
+    src.evaluation.solver_crosscheck.CERTIFIED_CASES (FD/FEM cross-validated)
+    -- not merely "not yet found to disagree". Raises UncertifiedGroundTruthError
+    and aborts before any simulation runs if a pair isn't certified (e.g. the
+    pre-Stage-8.8 sharp `ischemic_blocks` case, which is explicitly
+    disqualified). This is what stops a future edit to PROPAGATES_PARAMS/
+    BLOCKS_PARAMS from silently reintroducing an uncross-checked case.
+    """
+    for kind, params in [("propagates", PROPAGATES_PARAMS), ("blocks", BLOCKS_PARAMS)]:
+        for D_ischemic, radius_frac in params:
+            case_name = f"v2_ischemic_{kind}_D{D_ischemic}_r{radius_frac}"
+            require_certified(case_name)
 
 
 def run_one(tissue_type: str, seed: int, D_ischemic: float | None, radius_frac: float | None) -> dict:
@@ -175,6 +192,9 @@ def build_split(split_name: str, plan: list[tuple], out_dir: Path) -> dict:
 def main() -> None:
     print(f"FD solver version: {FD_SOLVER_VERSION}")
     print(f"Boundary condition: {FD_SOLVER_INFO['boundary_condition']}")
+
+    gate_ischemic_params()
+    print("Phase 0.2 gate: all ischemic (D_ischemic, radius_frac) pairs are certified ground truth.")
 
     splits = {
         "train": [("homogeneous", 0, None, None)] + [("ischemic", 10 + i, *p) for i, p in enumerate(PROPAGATES_PARAMS)] + [("ischemic", 20 + i, *p) for i, p in enumerate(BLOCKS_PARAMS)],

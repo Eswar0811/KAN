@@ -16,7 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from src.utils.provenance import directory_sha256, file_sha256, git_commit_hash
+from src.solvers.version import DATA_VERSION
+from src.utils.provenance import directory_sha256, file_sha256, git_commit_hash, package_versions
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY_PATH = REPO_ROOT / "results" / "artifact_registry.json"
@@ -33,6 +34,12 @@ class ArtifactRecord:
     git_commit: Optional[str]
     created_at: str
     size_bytes: Optional[int] = None
+    # Phase 0.4: "git-commit + package-version + hash on every artifact" --
+    # git_commit + sha256 already existed; data_version and package_versions
+    # close the remaining gap so a single record answers "what code, what
+    # data-format version, what dependency versions produced this."
+    data_version: str = DATA_VERSION
+    package_versions: dict = field(default_factory=package_versions)
 
     def to_dict(self) -> dict:
         return asdict(self)

@@ -1,0 +1,34 @@
+# Phase 0.4: exact installed versions for this project's declared
+# dependencies (requirements.txt + requirements-extra.txt), resolved via
+# importlib.metadata on the environment that generated/verified the
+# data-v2-reflect dataset state -- NOT a full `pip freeze` of the host
+# Python environment, which on this machine also has ~190 unrelated
+# packages installed for other projects. Pinning only what this repo
+# actually declares keeps this file meaningful for reproducing this repo,
+# rather than reproducing one developer's entire machine.
+#
+# Regenerate with:
+#   python3 -c "import importlib.metadata as m; [print(f'{p}=={m.version(p)}') if _try(p) else None for p in [...]]"
+# or see scripts/write_dataset_run_summary.py's collect_environment() output
+# for the same info captured automatically alongside each dataset.
+
+# requirements.txt
+torch==2.12.0
+numpy==2.4.3
+scipy==1.17.1
+matplotlib==3.10.8
+pyyaml==6.0.3
+# pytest: NOT INSTALLED (this repo's tests run via `python tests/test_x.py` / tests/_runner.py, not pytest)
+tifffile==2026.6.1
+h5py==3.16.0
+meshio==5.3.5
+
+# requirements-extra.txt (optional)
+# pykan: NOT INSTALLED
+# deepxde: NOT INSTALLED
+# pyvista: NOT INSTALLED
+# wandb: NOT INSTALLED
+
+# Used by src/solvers/aliev_panfilov_fem.py / src/evaluation/solver_crosscheck.py
+# (not in requirements.txt, but required for the FEM oracle -- Phase 0.2)
+scikit-fem==12.0.2
