@@ -88,6 +88,40 @@ stages:
     regenerable: true
     note: "Pure inference against existing checkpoints -- safe to rerun (no training)."
 
+  optical_mapping_8hz:
+    description: "Real optical-mapping recordings, Sham 8Hz: identical Stage 10B/10C stable-checkpoint evaluation methodology applied to the higher pacing frequency, forward-evaluate MLP-PINN/ChebyKAN, no retraining."
+    datasets:
+      - data/processed/optical_mapping/sham/8Hz
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/optical_evaluation_8hz.yaml
+    script: scripts/run_optical_evaluation.py
+    args: ["--config", "configs/optical_evaluation_8hz.yaml"]
+    completion_markers:
+      - results/optical_mapping/evaluation_8Hz/report.md
+    output_dir: results/optical_mapping/evaluation_8Hz
+    regenerable: true
+    note: "Pure inference against existing checkpoints -- safe to rerun (no training). Separate stage name (not merged into `optical_mapping`) so its figures/tables land in their own paper/figures/tables subtree rather than overwriting the 2Hz assets, which share identical filenames (1_optical_activation_map.png, metrics.csv, ...)."
+
+  optical_mapping_16hz:
+    description: "Real optical-mapping recordings, Sham 16Hz: identical Stage 10B/10C stable-checkpoint evaluation methodology applied to a third pacing frequency, forward-evaluate MLP-PINN/ChebyKAN, no retraining."
+    datasets:
+      - data/processed/optical_mapping/sham/16Hz
+    checkpoints:
+      - results/checkpoints/mlp_pinn_ap_homogeneous_final.pt
+      - results/checkpoints/chebykan_pinn_ap_homogeneous_g8_stable_final.pt
+    configs:
+      - configs/optical_evaluation_16hz.yaml
+    script: scripts/run_optical_evaluation.py
+    args: ["--config", "configs/optical_evaluation_16hz.yaml"]
+    completion_markers:
+      - results/optical_mapping/evaluation_16Hz/report.md
+    output_dir: results/optical_mapping/evaluation_16Hz
+    regenerable: true
+    note: "Pure inference against existing checkpoints -- safe to rerun (no training). Separate stage name (mirrors optical_mapping_8hz) so its figures/tables land in their own paper/figures/tables subtree rather than overwriting the 2Hz/8Hz assets, which share identical filenames."
+
   edgar:
     description: "Real EDGAR/ECGI case (Stage 11): forward-evaluate MLP-PINN/ChebyKAN against a real 3D heart/torso geometry."
     datasets:

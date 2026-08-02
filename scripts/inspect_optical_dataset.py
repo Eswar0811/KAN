@@ -41,7 +41,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from src.data.optical_mapping_loader import DEFAULT_PATTERN, discover_tiff_files, move_tiff_files, recording_id
+from src.data.optical_mapping_loader import DEFAULT_PATTERN, copy_tiff_files, discover_tiff_files, move_tiff_files, recording_id
 from src.diagnostics.inspect_tiff import inspect_dataset, save_visual_verification
 
 DEFAULT_DEST_DIR = REPO_ROOT / "data" / "optical_mapping" / "sham" / "2Hz"
@@ -69,13 +69,20 @@ def main() -> int:
     parser.add_argument("--dest-dir", type=Path, default=DEFAULT_DEST_DIR)
     parser.add_argument("--transfer-log", type=Path, default=DEFAULT_TRANSFER_LOG)
     parser.add_argument("--inspection-dir", type=Path, default=DEFAULT_INSPECTION_DIR)
+    parser.add_argument(
+        "--copy", action="store_true",
+        help="Copy source TIFFs into --dest-dir instead of moving them (source files are left in "
+             "place in --downloads-dir). Default (unset) preserves Stage 10A's original move "
+             "behavior; pass this for datasets where the raw files must not be removed from source.",
+    )
     args = parser.parse_args()
 
     dest_dir, transfer_log, inspection_dir = args.dest_dir, args.transfer_log, args.inspection_dir
 
-    # Tasks 1-2: create destination dir, move matching TIFFs, log transfers.
+    # Tasks 1-2: create destination dir, move/copy matching TIFFs, log transfers.
     dest_dir.mkdir(parents=True, exist_ok=True)
-    records = move_tiff_files(args.downloads_dir, dest_dir, args.pattern, log_path=transfer_log)
+    transfer_fn = copy_tiff_files if args.copy else move_tiff_files
+    records = transfer_fn(args.downloads_dir, dest_dir, args.pattern, log_path=transfer_log)
     print(f"Transfer log written to {transfer_log}")
     for r in records:
         print(f"  [{r.status}] {r.source.name} -> {r.destination}")

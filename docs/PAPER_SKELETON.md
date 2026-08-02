@@ -1,10 +1,68 @@
 # PhysBDD-Cardiac: paper skeleton
 
-Draft spine, written while the full-scale verification run trains
-(no compute required for this file). Two framings, one shared physics
-core; which framing leads depends on the full-scale stealth-gate result
-(see docs/PHYSBDD_IMPLEMENTATION.md's "Verified reduced-scale run" and
-its full-scale follow-up).
+Draft spine. **Headline framing (Phase A, decided): the limit result.** The
+paper's contribution is a *structural limit* of physics-residual detection --
+a class of forgeries (self-consistent, gauge-co-adjusted `(V, D)` pairs) that
+provably live in the residual operator's null space and are therefore
+invisible to any physics-consistency detector, however tuned -- together with
+the constructive defense that follows from naming the kernel. The residual
+detector's *success* against naive tampering (Sections 1-2, the real-data
+0.926) and its *provable failure* against gauge-consistent forgery (Phase A)
+are two faces of the same PDE structure; the paper reports both. See
+docs/NULLSPACE_THEORY.md for the existence proof (Phase A0) and
+scripts/phaseA_nullspace_forgery.py for the explicit construction (A1-A4).
+
+## 0. The limit result (Phase A) -- what leads
+
+**Claim.** Define the monodomain residual operator `R[u; theta]` (state
+`u=(V,W)`, gauge `theta` including the diffusivity field `D(x,y)`) and a
+clinical readout `Phi[u]` (conduction velocity / block presence). A
+physics-legal forgery is a perturbation `(eta, xi)` of state and gauge with
+`R[u+eta; theta+xi] = 0` (residual-invisible) and `Phi[u+eta] != Phi[u]`
+(diagnosis changed). The forgery set
+`F = { (eta,xi) : L_u eta + L_th xi = 0, Phi' eta != 0 }`
+(linearized) is **nonempty for monodomain**, because the gauge-sensitivity
+operator `L_th xi = -div(xi grad V*)` is a transport operator along
+`grad(V*)` and is solvable for the compensating `xi` wherever the wavefront
+has a gradient -- so almost any diagnosis-changing state fake can be made
+residual-invisible by co-adjusting the unobserved `D`. Proof in
+docs/NULLSPACE_THEORY.md Sections 3-4.
+
+**Evidence (Phase A1-A4), single reference instance, residual-engine faithful:**
+  - *Construction (A1).* One explicit forgery vs a naive state-only tamper
+    that changes the *same* diagnosis (block True->False). They differ in
+    nothing but the claimed `D`.
+  - *Blindness (A2).* Naive tamper: residual fills the manipulated patch,
+    localization AUROC ~0.99. Null-space forgery: residual flat, in-patch
+    residual ~0.1x the surrounding tissue and ~12x below the naive tamper at
+    the identical points -- at/below the clean-tissue floor. Same faked state,
+    opposite detector outcome.
+  - *Boundary (A3).* Gauge sweep: in-patch residual falls ~20x from the naive
+    claim to the consistent gauge, below the clean floor. Budget curve: with
+    no co-adjustment the forgery sits at the floor (caught); a full
+    co-adjustment drops it an order of magnitude under (invisible). The
+    crossing is the recoverable/blind boundary.
+  - *Real data (A4).* Optical-mapping tissue, Phase-4 machinery unmodified:
+    the naive injected lesion is localized (AUROC 0.926); a co-adjusted
+    claimed `D` on the same recording and detector reduces localization only
+    *partially* (~0.89, not to chance). Honest and on-theory: the optical
+    lesion is a multiplicative attenuation, an off-manifold fake (Sec 5 /
+    NULLSPACE_THEORY 5.2), so a scalar-gauge co-adjustment cannot fully cancel
+    it; the synthetic leg (A1-A3), where the fake sits exactly on the solution
+    manifold, is the clean full-invisibility demonstration. Report both.
+
+**Why this is the contribution and not a negative result:** it converts the
+two "failures" of the earlier backdoor framing (localization AUROC 0.448
+below chance; stealth/detectability coupling) into one positive structural
+statement (Section "Which framing leads" and NULLSPACE_THEORY Section 7), and
+it comes with a constructive defense (Section 5 below) rather than ending in
+doom.
+
+---
+
+*Below: the original two-framing spine, retained. Sections 1-2 are the
+detector's positive side (now the setup for the limit, not the headline);
+Section 5 is the defense the limit motivates.*
 
 ## 1. The uniqueness proposition
 
@@ -178,7 +236,48 @@ rather than an empirical correlation."
 *(Re-run this search closer to submission -- arXiv moves fast and this
 was one search pass, not a systematic review.)*
 
-## Which framing leads -- RESOLVED (2026-07-18, full-scale run + fair re-read + lambda probe)
+**Novelty re-check on the Phase A framing (2026-07-18, second pass).**
+Searched the *framed* claim now that Phase A leads: "PINN residual null-space
+adversarial forgery / inverse-problem non-uniqueness" and "cardiac digital
+twin adversarial attack / diffusivity gauge freedom." Result: the framing is
+clear. (a) PINN inverse-problem ill-posedness and non-uniqueness are
+well-studied, but as a *numerical reliability* concern (stability under noise,
+uncertainty calibration -- e.g. naPINN, residual-calibrated uncertainty), not
+as an *adversarial* null space an attacker exploits to forge a diagnosis while
+passing a physics-consistency check. (b) Cardiac digital twins are a busy area
+(UK-Biobank-scale CDT populations; CV/diffusivity estimation from ECG) with no
+adversarial/security angle found. Two adjacent papers are worth citing *for*
+this work rather than against it: **data-driven cardiac diffusivity estimation
+from 12-lead ECG** (makes the Section-5 defense -- an independent `D`
+observation -- concretely practical, not hypothetical), and **identifiability
+of the ventricular conduction system from surface ECG** (arXiv:2411.00165 --
+the closest identifiability-adjacent work; position Phase A as "twin
+non-identifiability, weaponized as an undetectable forgery, with the defense
+that identifiability analysis implies"). No paper combines adversarial forgery
++ physics-residual detector blind spot + forward-problem gauge freedom + cardiac
+EP. Novelty claim stands; refresh once more the week of submission.
+
+## Which framing leads -- SUPERSEDED by Phase A (2026-07-18)
+
+> **Update.** The decision below (Framing A: residual detection, leads;
+> Framing B: training-time backdoor, folds in) still holds *as a
+> sub-structure*, but it is no longer the headline. Phase A subsumes both:
+> the detector's success (Framing A) and the backdoor's residual-invisibility
+> (Framing B's 0.448) are now the two sides of the null-space limit result in
+> Section 0. Concretely, the reframing:
+>   - Framing A (naive-tamper detection, real-data 0.926) becomes the
+>     *positive control* in Section 0's contrast -- "the detector works, here
+>     is exactly when."
+>   - Framing B's 0.448 non-localization and its stealth/detectability
+>     coupling become *early evidence of the null space* (NULLSPACE_THEORY
+>     Section 7): a data-fidelity backdoor drifts toward the residual kernel,
+>     so it half-vanishes; a deliberate gauge co-adjustment (Phase A) fully
+>     vanishes. Same phenomenon, accidental vs constructed.
+>   - The paper's spine is now: setup (Sec 1-2) -> the detector works on naive
+>     tampering (Sec 1-2 evidence + A's naive control) -> **the limit** (Sec 0
+>     / Phase A) -> **the defense** (Sec 5) -> honest scope.
+>
+> The original resolution is retained below for the record.
 
 **Decided: Framing A leads.** Both gate conditions came back negative,
 confirmed with the confounds specifically removed rather than left
@@ -232,3 +331,44 @@ physics-informed cardiac digital twins, validated on real tissue; we
 additionally investigate (and honestly report the limits of) a
 training-time backdoor threat model against the same detection
 principle."
+
+**Positioning sentence (revised for the Phase A headline)**: "We formalize
+physics-legal forgery of a cardiac digital twin as a null-space construction
+on the monodomain residual operator, prove the forgery set is nonempty (any
+diagnosis-changing state fake can be made residual-invisible by co-adjusting
+the unobserved diffusivity), demonstrate it explicitly on synthetic and real
+optical-mapping tissue against the same residual detector that catches naive
+tampering, and give the defense the limit implies: break the null space with
+an observation the forgery cannot simultaneously satisfy."
+
+## 5. Defense -- break the null space (Phase A5)
+
+The limit is not nihilistic; it is prescriptive. The blind spot is exactly
+`ker(L)`, and that kernel is large because the diffusivity `D` is unobserved
+(the gauge-sensitivity `L_th` is what cancels the state-fake's residual). So
+the defense is not a better residual threshold -- thresholding a quantity that
+is identically zero on the forgery cannot help -- but an **independent
+constraint `C[u; theta]` that does not share `L`'s kernel**, with detection on
+the joint `(R, C)`. The forgery then survives only in
+`ker(L) ∩ ker(D C)`, a strictly smaller set. In decreasing directness (full
+argument in docs/NULLSPACE_THEORY.md Section 8):
+
+  1. **Sparse ground-truth `D`** (biopsy / independent imaging / reference
+     electrodes) -- pins `xi` on its support and over-determines the transport
+     equation (PDE-xi) that the forgery relied on solving.
+  2. **Multi-physics cross-consistency** -- an electromechanical measurement
+     (strain/displacement) constrains `V` through an operator that does not
+     depend on `D` the same way, so the `xi` that cancelled `R` does not
+     generally cancel the mechanical residual. **This is where "Idea B"
+     (multi-physics cross-consistency) becomes the defense section**, now
+     grounded in a limit result rather than proposed in a vacuum: cross-
+     consistency matters *precisely because* single-physics residual has a
+     provable kernel. This section proposes it as the principled remedy; a
+     full electromechanical build-out is future work, and saying so is enough
+     to make the paper complete rather than doom-only.
+  3. **A global conservation invariant** (activation-timing / flux balance)
+     that a local `xi` cannot fake -- weaker but cheap.
+
+The closing move: a single-physics residual detector should ship with an
+explicit statement of its kernel and at least one kernel-breaking observation,
+because a gauge-consistent forgery passes by construction otherwise.

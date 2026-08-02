@@ -16,6 +16,7 @@ builds on:
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 from dataclasses import dataclass, field
@@ -37,9 +38,10 @@ DEFAULT_PATTERN = "*2Hz*.tif"
 class TransferRecord:
     source: Path
     destination: Path
-    status: str  # "moved" | "skipped_already_present" | "renamed_duplicate"
+    status: str  # "moved" | "copied" | "skipped_already_present" | "renamed_duplicate"
     size_bytes: int
     timestamp: str
+    checksum_sha256: Optional[str] = None
 
 
 def recording_id(path: Path) -> str:
@@ -120,6 +122,62 @@ def move_tiff_files(
     return records
 
 
+def _sha256(path: Path, chunk_size: int = 1 << 20) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(chunk_size), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def copy_tiff_files(
+    source_dir: Path,
+    dest_dir: Path,
+    pattern: str = DEFAULT_PATTERN,
+    log_path: Optional[Path] = None,
+) -> list[TransferRecord]:
+    """Copies (never moves/deletes) every file matching `pattern` in
+    `source_dir` into `dest_dir`, recording a SHA-256 checksum of the
+    destination copy alongside the usual transfer metadata.
+
+    Same idempotent/non-destructive semantics as `move_tiff_files`
+    (skip-if-already-present-with-matching-size, `_copyN` suffix for genuine
+    duplicates) -- the only difference is that the source file is left in
+    place via `shutil.copy2` instead of `shutil.move`.
+    """
+    dest_dir = Path(dest_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+
+    found = discover_tiff_files(source_dir, pattern)
+    records: list[TransferRecord] = []
+
+    for src in found:
+        already_at_dest = dest_dir / src.name
+        if already_at_dest.exists() and already_at_dest.stat().st_size == src.stat().st_size:
+            records.append(TransferRecord(
+                source=src, destination=already_at_dest, status="skipped_already_present",
+                size_bytes=src.stat().st_size, timestamp=datetime.now(timezone.utc).isoformat(),
+                checksum_sha256=_sha256(already_at_dest),
+            ))
+            continue
+
+        dest, status = _unique_destination(dest_dir, src.name)
+        if status == "moved":
+            status = "copied"
+        size = src.stat().st_size
+        shutil.copy2(str(src), str(dest))
+        records.append(TransferRecord(
+            source=src, destination=dest, status=status,
+            size_bytes=size, timestamp=datetime.now(timezone.utc).isoformat(),
+            checksum_sha256=_sha256(dest),
+        ))
+
+    if log_path is not None:
+        write_transfer_log(records, log_path, source_dir, dest_dir, pattern)
+
+    return records
+
+
 def write_transfer_log(
     records: list[TransferRecord], log_path: Path, source_dir: Path, dest_dir: Path, pattern: str,
 ) -> None:
@@ -135,9 +193,10 @@ def write_transfer_log(
         "-" * 70,
     ]
     for r in records:
+        checksum_part = f"  sha256={r.checksum_sha256}" if r.checksum_sha256 else ""
         lines.append(
             f"[{r.timestamp}] {r.status:24s} "
-            f"{r.source.name} -> {r.destination}  ({r.size_bytes:,} bytes)"
+            f"{r.source.name} -> {r.destination}  ({r.size_bytes:,} bytes){checksum_part}"
         )
     if not records:
         lines.append("(no files matched -- nothing moved)")

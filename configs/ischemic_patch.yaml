@@ -1,0 +1,89 @@
+# Ischemic-patch reference-dataset config (Phase 0 of the backdoor-security
+# reference generator). Standalone (not defaults-merged with base.yaml, unlike
+# ap_homogeneous.yaml/ap_ischemic.yaml) so every parameter this generator uses
+# is visible in one place -- matches generate_dataset_v2.py's convention of
+# explicit top-level constants rather than a merged config tree.
+#
+# All parameters here are overridable by editing this file; scripts/
+# generate_ischemic_dataset.py takes no CLI flags by design (config-only
+# reproducibility, per the Phase 0 rules).
+
+seed: 0
+
+grid_size: 128 # nx == ny; 128 matches this repo's validated production scale
+               # (generate_dataset_v2.py's NX, Stage 8.7 FD-vs-FEM agreement)
+dx: 0.15       # matches the validated scale above
+dt: 0.002      # matches the validated scale above; must satisfy the explicit-
+               # Euler stability bound checked by AlievPanfilovSolver
+simulation_time: 15.0  # SHORT, deliberately -- see block_verification and the
+                        # diffusion block below: at these (D_ischemic,
+                        # patch_radius), a circular patch's own conduction
+                        # block is empirically a TRANSIENT state (the
+                        # wavefront eventually diffracts around any circular
+                        # patch that doesn't span the full domain height, no
+                        # matter how insulating -- see the Phase 0 deliverables
+                        # report). 15.0 sits in the middle of the empirically
+                        # verified block_verified=True window (t=14-16, tested
+                        # at t=1 resolution, seed-robust across seeds 0-2).
+                        # This is also ~17x cheaper than the repo's usual
+                        # T_TOTAL=250 production runs.
+save_every: 25          # 15.0/0.002=7500 steps -> 301 saved frames
+
+model_params: # Aliev-Panfilov reaction kinetics (1996 canine ventricular set)
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+stimulus_location: left_edge # only "left_edge" is currently implemented
+                              # (src.solvers.mesh_utils.left_edge_stimulus_mask,
+                              # via StimulusProtocol/AlievPanfilovSolver)
+stimulus:
+  amplitude: 1.0
+  width_frac: 0.05
+  t_on: 0.0
+  t_off: 2.0
+
+diffusion:
+  healthy_D: 1.0
+  # Informed by generate_dataset_v2.py's validated square-patch BLOCKS_PARAMS
+  # ((D_ischemic, radius_frac) = (0.0002-0.00025, 0.30-0.32)) -- along the
+  # direct stimulus-to-patch-center axis a circle of radius R has the same
+  # width as a square of half-width R, so these are a strong starting point
+  # for a circular patch too; confirmed by this generator's own automatic
+  # block verification (see the deliverables report / metadata.json's
+  # `block_verification` field for the actual confirmed outcome).
+  ischemic_D: 0.00025
+  patch_radius: 0.32      # fraction of domain size L=(grid_size-1)*dx
+  patch_center: [0.5, 0.5] # [x_frac, y_frac], fraction of domain size L
+  interface_width: 0.6     # domain length units; validated tanh transition width
+
+activation_threshold: 0.5 # V threshold for activation_time_map (matches the
+                           # convention used throughout this repo)
+
+block_verification:
+  # Asymmetric thresholds (empirically tuned, see the deliverables report):
+  # a lower bar for "patch reached" and a higher bar for "beyond activated"
+  # widens the window during which a transient block reads as
+  # block_verified=True (t=14-16 here) instead of a single knife-edge instant
+  # (t=14 only, with the naive single-threshold 0.5/0.5 version) -- both
+  # thresholds are on the SAME monotonically-rising activated-fraction curve,
+  # so this doesn't change what's physically happening, just how generous the
+  # "still counts as blocked" window is around it.
+  min_activated_fraction: 0.3    # before/inside "reached" bar
+  beyond_activated_threshold: 0.6 # after/beyond "reached" bar
+  require_verified_block: true # if true and tissue_type=ischemic, abort
+                                 # (reject) rather than save if
+                                 # block_verified is not True -- this IS the
+                                 # dataset's whole purpose (Part 6: "Reject
+                                 # failed datasets"). Set false to also allow
+                                 # saving slowed-conduction/exploratory runs.
+
+tissue_type: ischemic # "ischemic" | "homogeneous" (homogeneous skips the
+                       # patch entirely and block_verification is not run --
+                       # useful for generating a matched healthy control)
+
+output:
+  root_dir: data/ischemic_reference
+  n_samples: 1 # batch generation: sample_001, sample_002, ... (seed offsets by index)

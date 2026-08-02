@@ -1,0 +1,30 @@
+# Evaluate the trained MLP-PINN / Stable ChebyKAN checkpoints against the
+# Sham 8Hz processed recordings. Identical to configs/optical_evaluation_stable_4hz.yaml
+# (itself identical to configs/optical_evaluation_stable.yaml, Stage 10C's
+# repeat of Stage 10B with the stable ChebyKAN checkpoint) in every field
+# except `dataset.processed_dir` and `output.evaluation_dir` -- same
+# checkpoints, same evaluation parameters, no retraining.
+
+dataset:
+  processed_dir: data/processed/optical_mapping/sham/8Hz
+
+checkpoint_dir: results/checkpoints
+device: cpu
+
+models:
+  - name: MLP-PINN
+    config: configs/train_mlp_pinn.yaml
+  - name: ChebyKAN
+    config: configs/train_chebykan_pinn_stable.yaml
+
+evaluation:
+  n_eval_frames: 40
+  activation_threshold_frac: 0.5
+  n_correlation_points: 100
+  correlation_seed: 0
+  correlation_n_bins: 15
+  correlation_method: threshold
+  correlation_batch_size: 32
+
+output:
+  evaluation_dir: results/optical_mapping/evaluation_8Hz
