@@ -6,8 +6,11 @@ a class of forgeries (self-consistent, gauge-co-adjusted `(V, D)` pairs) that
 provably live in the residual operator's null space and are therefore
 invisible to any physics-consistency detector, however tuned -- together with
 the constructive defense that follows from naming the kernel. The residual
-detector's *success* against naive tampering (Sections 1-2, the real-data
-0.926) and its *provable failure* against gauge-consistent forgery (Phase A)
+detector's *success* against naive tampering (Sections 1-2; the synthetic
+leg's AUROC ~0.99, `docs/RESULTS_NARRATIVE_EVIDENCE_FIRST.md` Sec. 1 -- NOT
+the 0.926 figure, which is the geometry-only construction's own naive
+endpoint, see A4 below and Sec. 4 of the results narrative) and its
+*provable failure* against gauge-consistent forgery (Phase A)
 are two faces of the same PDE structure; the paper reports both. See
 docs/NULLSPACE_THEORY.md for the existence proof (Phase A0) and
 scripts/phaseA_nullspace_forgery.py for the explicit construction (A1-A4).
@@ -36,20 +39,37 @@ docs/NULLSPACE_THEORY.md Sections 3-4.
     localization AUROC ~0.99. Null-space forgery: residual flat, in-patch
     residual ~0.1x the surrounding tissue and ~12x below the naive tamper at
     the identical points -- at/below the clean-tissue floor. Same faked state,
-    opposite detector outcome.
+    opposite detector outcome. **These are seed=0 point estimates**; the
+    seed/geometry sweep (`results/g4_seed_geometry_sweep/report.md`) confirms
+    both ratios noise-stable (95% CI excludes the no-effect line across 8
+    seeds: `ratio_forgery` 0.072 [0.046,0.097], `ratio_drop` 24.4x
+    [13.1,35.6]) -- cite the swept numbers as the robustness claim, this
+    bullet's numbers as the single-instance illustration.
   - *Boundary (A3).* Gauge sweep: in-patch residual falls ~20x from the naive
     claim to the consistent gauge, below the clean floor. Budget curve: with
     no co-adjustment the forgery sits at the floor (caught); a full
     co-adjustment drops it an order of magnitude under (invisible). The
-    crossing is the recoverable/blind boundary.
-  - *Real data (A4).* Optical-mapping tissue, Phase-4 machinery unmodified:
-    the naive injected lesion is localized (AUROC 0.926); a co-adjusted
-    claimed `D` on the same recording and detector reduces localization only
-    *partially* (~0.89, not to chance). Honest and on-theory: the optical
-    lesion is a multiplicative attenuation, an off-manifold fake (Sec 5 /
-    NULLSPACE_THEORY 5.2), so a scalar-gauge co-adjustment cannot fully cancel
-    it; the synthetic leg (A1-A3), where the fake sits exactly on the solution
-    manifold, is the clean full-invisibility demonstration. Report both.
+    crossing is the recoverable/blind boundary. **Also seed=0**; swept mean
+    49.5x [26.3,72.8] (same report as above), and metric-definition-checked
+    independently (`results/g8_metric_reconciliation/report.md`: 11.5x
+    whole-domain / 20.7x in-patch-restricted, both large).
+  - *Real-geometry leg (A4) -- RECLASSIFIED, provenance audit
+    (`docs/PROVENANCE_AUDIT_REALDATA.md`).* Not "real optical-mapping
+    tissue": the audit traced every quantity `section_a4` uses and found
+    only the recording's pixel-grid SHAPE (150x300) enters the
+    computation -- the twin, the propagating field, the injected lesion,
+    and the ground truth are all synthetic (the model is trained purely
+    on `data/generated`, never on real data). Correct description: "a
+    synthetic forgery construction evaluated on a real acquisition's grid
+    geometry," not a real-tissue demonstration. The naive-lesion-localized
+    (AUROC 0.926) vs. co-adjusted-partial-reduction (~0.89) numbers stand
+    as measurements of that synthetic-substance construction, seed-swept
+    for noise-stability (`docs/PHASE_A7_REALDATA_ROBUSTNESS_SPEC.md`) --
+    report in the paper's limitations section, not as a headline
+    real-data validation. **The synthetic leg (A1-A3)**, where the fake
+    sits exactly on the solution manifold under a genuinely known `D`,
+    **is this paper's actual demonstration**; A4 no longer carries
+    "real-data" weight it cannot support.
 
 **Why this is the contribution and not a negative result:** it converts the
 two "failures" of the earlier backdoor framing (localization AUROC 0.448
@@ -143,7 +163,19 @@ a disproof of the core mechanism."
 
 ## 2. Threat model
 
-**Attacker capability**: white-box or gray-box access to the training
+**Scope note**: the capability described immediately below is Framing B's
+(the training-time backdoor's) threat model specifically -- it does NOT
+describe Phase A (the headline). Phase A's forgery needs no training-
+pipeline access at all: its mechanism is the non-identifiability of an
+unobserved diffusivity field under an exact (fully known) governing
+operator -- an attacker who can only report a self-consistent `(V, D)`
+pair (e.g. at the point of output, not training) is already sufficient.
+Do not let this section's language imply the paper's overall/headline
+threat model requires gray-box pipeline access; that requirement is
+scoped to Framing B alone.
+
+**Attacker capability (Framing B, folded-in sub-threat)**: white-box or
+gray-box access to the training
 pipeline of a cardiac digital twin (a coordinate PINN mapping
 `(x, y, t, pacing) -> (V, W)`, trained/fine-tuned against reference
 propagation data). The attacker can inject a backdoor loss term during
@@ -257,6 +289,178 @@ that identifiability analysis implies"). No paper combines adversarial forgery
 + physics-residual detector blind spot + forward-problem gauge freedom + cardiac
 EP. Novelty claim stands; refresh once more the week of submission.
 
+**Novelty re-check, third pass (2026-08-16, Step 4 of the Phase A6 closure
+work).** Four targeted axes, re-checked for anything new since 2026-07-18:
+
+(a) *Closest neural-operator-digital-twin-security paper*: "Adversarial
+Vulnerabilities in Neural Operator Digital Twins: Gradient-Free Attacks on
+Nuclear Thermal-Hydraulic Surrogates" (arXiv:2603.22525, Mar 2026). Its
+threat model is a classical adversarial-EXAMPLE attack -- a sparse,
+physically-plausible sensor-input perturbation exploiting a sensitivity
+mismatch between the neural operator's learned latent distance and the
+true physics-relevant distance. No gauge-field co-adjustment, no
+governing-equation-residual detector, no cardiac EP, no forgery-of-a-
+diagnosis framing. Cite as the nearest adjacent digital-twin-security
+paper, explicitly distinguished by mechanism and domain.
+
+(b) *Identifiability/gauge-freedom line*: real, if distant, company has
+appeared. "On the (Non-)Identifiability of Steering Vectors in Large
+Language Models" (arXiv:2602.06801) shows LLM steering directions are
+non-identifiable up to a large equivalence class from parameterization
+symmetries -- an infinite Cramer-Rao bound on null-space components --
+the SAME abstract mechanism (gauge freedom -> null space -> exploitable
+ambiguity) this paper's Phase A formalizes, in a completely unrelated
+domain (LLM interpretability, not PDEs). "GaugeFixer" (bioRxiv, genomics
+sequence-function models) is a gauge-fixing DEFENSE against
+non-identifiability in yet another domain, structurally parallel to
+Section 5's defense. Neither touches adversarial forgery or cardiac/PDE
+structure. Cite both as evidence the underlying pattern -- gauge freedom
+as an exploitable-and-defensible null space -- is being independently
+recognized across ML in 2026: this SUPPORTS the novelty claim (a
+recognized general pattern, brought for the first time to a domain --
+cardiac PDE twins -- where it has not yet been identified), not just a
+one-off construction.
+
+(c) *New PDE structural-identifiability theory*: arXiv:2606.30289 extends
+structural functional identifiability to PDEs/SDEs (function/parameter
+entanglement); a separate result establishes structural identifiability
+for linear-in-parameter parabolic PDEs via auxiliary elliptic operators
+(monodomain is itself parabolic reaction-diffusion). Both purely
+forward/mathematical, no adversarial framing, no cardiac application --
+useful supporting citations that diffusivity-gauge freedom in
+parabolic PDEs is a real, actively-theorized phenomenon, not special
+pleading unique to this paper's construction.
+
+(d) *Cardiac-twin security since 2026-07-18*: no new hit. The adjacent
+power-systems-PINN-security line has grown more concrete, though --
+"Learning Without Adversarial Training...FDIA" (arXiv:2604.22784) and
+"GenAI-FDIA" (arXiv:2605.18873) are now specific, real 2026 papers
+combining PINNs with attack-detection framing in a different
+critical-infrastructure domain (power grids) -- a stronger adjacent-domain
+precedent than the single vague hit the 2026-07-18 pass had. Still
+non-overlapping: no gauge-freedom/forgery angle, no cardiac EP.
+
+*Bonus, not previously flagged*: the ABSTRACT pattern Phase A formalizes --
+a detector has a null space, and a sufficiently well-constructed forgery
+hides inside it -- is being independently rediscovered in adjacent security
+domains in 2026 (null-space image/video watermarking and deepfake-detection
+blind-spot papers, e.g. arXiv:2512.22501, arXiv:2601.21408). Favorable
+context, not a threat: it signals a recognized, general security-relevant
+phenomenon rather than an idiosyncratic one, while none of these instances
+touch governing-equation residuals, gauge fields, or cardiac twins.
+
+**Updated positioning sentence (fourth pass, post provenance-audit --
+`docs/PROVENANCE_AUDIT_REALDATA.md`)**: "We formalize physics-legal
+forgery of a cardiac digital twin as a null-space construction on the
+monodomain residual operator, prove the forgery set is nonempty, and
+demonstrate it on synthetic tissue, seed- and geometry-swept for
+robustness, against the same residual detector that catches naive
+tampering; a companion construction evaluated on a real acquisition's
+grid geometry (synthetic substance throughout) is reported honestly as a
+limitation, not a real-tissue validation. The underlying
+pattern -- gauge freedom producing an exploitable, and defensible, null
+space -- is independently emerging across machine learning in 2026 (LLM
+steering-vector non-identifiability, genomic gauge-fixing); this paper is
+the first to bring it, with a constructive proof and a concrete defense,
+to a physics-constrained, clinically-relevant PDE domain."
+
+**Positioning sentence (fifth pass, post metric-reconciliation -- see
+`docs/RESULTS_NARRATIVE_EVIDENCE_FIRST.md`'s framing note, load-bearing
+for the abstract)**: the fourth pass above still stands, sharpened by one
+clause the abstract and intro must carry forward verbatim in spirit: "the
+gauge-freedom forgery is provably invisible in the idealized synthetic
+construction (a 20.7x residual-magnitude drop under co-adjustment) and
+that invisibility is fragile -- it degrades to no measurable effect (1.0x)
+once the construction departs from that idealization (a real acquisition's
+grid geometry, synthetic substance throughout)." Frame as a *mapped
+boundary* of where the limit result's guarantee holds, not as a synthetic
+success and a real-data failure -- the theorem itself (Sec. 4a's
+degeneracy argument) is what predicts a boundary must exist; finding it
+is completing the result, not undercutting it.
+
+**Confirmed novelty rating: 5.5-6/10.** Strong on the specific-combination
+claim -- (a), (c), (d) leave the cardiac-EP + adversarial-forgery +
+physics-residual-detector + gauge-freedom combination unclaimed by anyone
+else, and (b)'s cross-domain parallels only reinforce that the pattern
+is real and generalizable, not a novelty risk. Not higher than 6/10
+because each constituent piece (gauge-freedom non-identifiability,
+null-space-blind detectors as a general concept, PINN-based
+physics-consistency security) is independently well-established elsewhere
+as of 2026 -- the honest framing is a novel, rigorous SYNTHESIS +
+constructive proof + concrete demonstration in a new domain, not a wholly
+new phenomenon. Refresh again the week of submission.
+
+## 3a. Related Work -- draft prose (four contrasts, tight and hedged)
+
+Submission-ready paragraphs, one per contrast axis established in the
+novelty re-checks above. Each is deliberately hedged to the strength the
+literature search actually supports -- no contrast claims more distance
+from prior work than the search verified.
+
+**Distinct from the nearest neural-operator-digital-twin attack.**
+The closest prior work on digital-twin security, "Adversarial
+Vulnerabilities in Neural Operator Digital Twins: Gradient-Free Attacks
+on Nuclear Thermal-Hydraulic Surrogates" (arXiv:2603.22525), targets a
+different mechanism in a different domain: a classical adversarial-
+example attack exploiting a sensitivity mismatch between a neural
+operator's learned latent distance and the true physics-relevant
+distance, evaluated on nuclear thermal-hydraulic surrogates. It does not
+involve a gauge field, a governing-equation-residual detector, or a
+forged diagnosis -- its attacker perturbs sensor inputs; ours co-adjusts
+an unobserved material parameter to satisfy the governing equation
+exactly. We are aware of no prior work combining a physics-residual
+detector with an adversary who can also claim the physics.
+
+**Validated by the gauge-freedom/identifiability line, not undercut by
+it.** Two 2026 results establish that gauge freedom producing an
+exploitable, or defensible, null space is a real, recognized pattern
+outside physics-informed modeling entirely: non-identifiability of
+steering vectors in large language models, where parameterization
+symmetries admit a large equivalence class of behaviorally-indistinguishable
+interventions (an infinite Cramer-Rao bound on the null-space component);
+and "GaugeFixer," a gauge-fixing defense against parameter
+non-identifiability in genomic sequence-function models. Neither touches
+adversarial forgery, PDE structure, or cardiac physiology -- we cite them
+as evidence that the mechanism we formalize is a general phenomenon
+independently emerging across machine learning, not an artifact specific
+to this construction, which strengthens rather than weakens the novelty
+of bringing it, with a constructive proof, to a physics-constrained
+clinical domain.
+
+**Grounded by, not preempted by, new PDE structural-identifiability
+theory.** Concurrent theoretical work extends structural functional
+identifiability analysis to PDEs and SDEs, and a separate result
+establishes structural identifiability for linear-in-parameter parabolic
+PDEs via auxiliary elliptic operators -- the monodomain equation is
+itself parabolic reaction-diffusion. Both are purely forward and
+mathematical, with no adversarial framing and no cardiac application;
+they support our central premise (diffusivity-gauge freedom is a real,
+actively-theorized property of this PDE class) without anticipating our
+contribution (that this same freedom is a weaponizable, and defensible,
+detector blind spot).
+
+**First to combine this mechanism with cardiac electrophysiology, against
+the class of detectors it defeats.** The cardiac-EP-PINN literature (EP-PINNs,
+arXiv:2112.07703; anti-arrhythmic drug characterization, arXiv:2403.08439;
+PINO for cardiac EP, arXiv:2511.08418) is entirely about forward/inverse
+modeling accuracy, with no security or adversarial framing; no new entry
+appeared in this area as of this session's most recent search pass. The
+detector class we show has a provable, structural blind spot --
+**physics-residual consistency detectors**: any detector that flags
+tampering by a mismatch between a model's output and its own governing
+equation, of which D1 and D4 in this framework are concrete instances.
+This detector class is itself an emerging pattern in adjacent
+critical-infrastructure domains, most concretely in power-systems state
+estimation (arXiv:2604.22784, arXiv:2605.18873), which combine PINNs
+with attack-detection framing without a gauge-freedom angle. (Note:
+"SPECTRA" was checked against the literature and is not a name for this
+detector class -- the one real paper by that title, arXiv:2603.26482, is
+an unrelated spectral-feature activity-recognition architecture; no
+citation to it belongs here.) To our knowledge, this is the first work
+to identify a structural null space in a physics-residual consistency
+detector -- in any domain -- and the first adversarial or security
+framing of cardiac-EP-PINNs specifically.
+
 ## Which framing leads -- SUPERSEDED by Phase A (2026-07-18)
 
 > **Update.** The decision below (Framing A: residual detection, leads;
@@ -278,6 +482,19 @@ EP. Novelty claim stands; refresh once more the week of submission.
 >     / Phase A) -> **the defense** (Sec 5) -> honest scope.
 >
 > The original resolution is retained below for the record.
+>
+> **Second update, provenance audit (`docs/PROVENANCE_AUDIT_REALDATA.md`,
+> this session)**: every "real-data 0.926" / "validated on real tissue" /
+> "real optical-mapping tissue" phrase in the historical text below (and
+> anywhere else in this document) describes a construction whose ONLY
+> real quantity is a recording's pixel-grid SHAPE -- the twin, the field,
+> the injected lesion, and the ground truth are all synthetic (the model
+> trains purely on `data/generated`). Read every occurrence below as "a
+> synthetic construction evaluated on a real acquisition's grid geometry,"
+> not a real-tissue validation. The historical prose is left unedited
+> below for the record; this note is the correction, and the operative,
+> current framing is Section 0 -- 3's "fourth pass" positioning sentence
+> (synthetic tissue leads, real-geometry leg reported as a limitation).
 
 **Decided: Framing A leads.** Both gate conditions came back negative,
 confirmed with the confounds specifically removed rather than left
@@ -350,25 +567,54 @@ the defense is not a better residual threshold -- thresholding a quantity that
 is identically zero on the forgery cannot help -- but an **independent
 constraint `C[u; theta]` that does not share `L`'s kernel**, with detection on
 the joint `(R, C)`. The forgery then survives only in
-`ker(L) ∩ ker(D C)`, a strictly smaller set. In decreasing directness (full
-argument in docs/NULLSPACE_THEORY.md Section 8):
+`ker(L) ∩ ker(D C)`, a strictly smaller set.
 
-  1. **Sparse ground-truth `D`** (biopsy / independent imaging / reference
-     electrodes) -- pins `xi` on its support and over-determines the transport
-     equation (PDE-xi) that the forgery relied on solving.
-  2. **Multi-physics cross-consistency** -- an electromechanical measurement
-     (strain/displacement) constrains `V` through an operator that does not
-     depend on `D` the same way, so the `xi` that cancelled `R` does not
-     generally cancel the mechanical residual. **This is where "Idea B"
-     (multi-physics cross-consistency) becomes the defense section**, now
-     grounded in a limit result rather than proposed in a vacuum: cross-
-     consistency matters *precisely because* single-physics residual has a
-     provable kernel. This section proposes it as the principled remedy; a
-     full electromechanical build-out is future work, and saying so is enough
-     to make the paper complete rather than doom-only.
-  3. **A global conservation invariant** (activation-timing / flux balance)
-     that a local `xi` cannot fake -- weaker but cheap.
+**Decided (locked): Path A -- the sparse ground-truth-`D` anchor is THIS
+paper's defense.** Not multi-physics cross-consistency, not the global
+conservation invariant -- those remain noted as alternatives (below) but are
+not developed further here. The defense **stays theoretical**: named as
+future work, with a concrete protocol (not just a gesture at one), and cited
+against real precedent for this defense *class* (gauge-fixing against
+non-identifiability). This is a scope decision, not a placeholder -- do not
+drift into building the multi-physics variant, or an empirical build-out of
+Path A itself, without a separate, explicit re-scoping decision (this
+project's standing rule on scope changes).
+
+**The Path A protocol** (full derivation: `docs/NULLSPACE_THEORY.md` Section
+8's transport-equation argument -- pinning `xi` on a support generically
+over-determines (PDE-xi)):
+  1. Fix `K` sparse ground-truth conductivity measurements (biopsy, an
+     independent imaging modality, or reference electrodes with known local
+     conductivity) at points `{x_k}`, chosen to include at least one point
+     inside any region a clinical readout could flag.
+  2. Detect on the joint statistic: the existing residual `R` (unchanged),
+     AND `C = max_k |D_claimed(x_k) - D_measured(x_k)|` against the anchors'
+     own measurement uncertainty.
+  3. Flag as forged if `R` exceeds its clean-null threshold OR `C` exceeds
+     the anchors' measurement tolerance -- the forger must now solve
+     (PDE-xi) subject to `xi(x_k)` fixed at each anchor, which (Section 8)
+     generically has no solution for an arbitrary diagnosis-changing `eta`
+     once anchors constrain the transport characteristics.
+  4. **Precedent for this defense class**: "GaugeFixer" (bioRxiv, genomics
+     sequence-function models) resolves parameter non-identifiability by
+     fixing the gauge directly -- pinning enough of the ambiguous parameter
+     space with independent constraints to collapse the equivalence class --
+     the same move as Path A, in an unrelated domain. Cited as evidence this
+     defense pattern (anchor/fix the gauge rather than re-threshold the same
+     residual) is an established, working approach elsewhere, not a novel
+     risk unique to this proposal.
+
+Not pursued further in this paper (alternatives, noted for completeness,
+full argument in `docs/NULLSPACE_THEORY.md` Section 8):
+  - **Multi-physics cross-consistency** (an electromechanical measurement
+    constraining `V` through an operator that doesn't share `D`'s kernel) --
+    the more expensive, more general alternative; a full electromechanical
+    build-out is out of scope for this paper specifically, not just
+    "future work" in general.
+  - **A global conservation invariant** (activation-timing / flux balance)
+    that a local `xi` cannot fake -- weaker but cheap; not developed here.
 
 The closing move: a single-physics residual detector should ship with an
-explicit statement of its kernel and at least one kernel-breaking observation,
-because a gauge-consistent forgery passes by construction otherwise.
+explicit statement of its kernel and at least one kernel-breaking observation
+(Path A, here), because a gauge-consistent forgery passes by construction
+otherwise.

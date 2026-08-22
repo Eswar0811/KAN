@@ -22,6 +22,14 @@ htmlcov/
 !/results/**/
 !/results/**/.gitkeep
 
+/results_fullscale/**
+!/results_fullscale/**/
+!/results_fullscale/**/.gitkeep
+
+/results_fullscale_lambda15/**
+!/results_fullscale_lambda15/**/
+!/results_fullscale_lambda15/**/.gitkeep
+
 /paper/
 
 # Checkpoints (large binaries; tracked via hash in artifact_registry.json)

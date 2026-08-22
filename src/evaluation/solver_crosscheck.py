@@ -71,9 +71,16 @@ def _tanh_edge(s: np.ndarray) -> np.ndarray:
 
 
 def _build_D_grid(case: CrosscheckCase, X: np.ndarray, Y: np.ndarray) -> np.ndarray:
-    """D(x,y) on the FD structured grid."""
+    """D(x,y) on the FD structured grid.
+
+    For homogeneous/uniform tissue, the uniform value is `case.D_ischemic`
+    (default 1.0, so every pre-existing case -- all `tissue_type="ischemic"`
+    -- is unaffected by this). Lets homogeneous-tissue cases at D != 1.0
+    (e.g. Phase 4's D=[1.0, 0.3, 0.1] regime sweep) be represented directly
+    instead of only ever testing D=1.0.
+    """
     if case.tissue_type == "homogeneous" or case.conductivity_profile == "uniform":
-        return np.full_like(X, 1.0)
+        return np.full_like(X, case.D_ischemic)
 
     Lx = Ly = (case.nx - 1) * case.dx
     cx = cy = 0.5
@@ -236,6 +243,42 @@ CERTIFIED_CASES = {
 }
 
 DISQUALIFIED_CASES = {LEGACY_ISCHEMIC_BLOCKS.name: LEGACY_ISCHEMIC_BLOCKS}
+
+# ---------------------------------------------------------------------------
+# Phase 0 follow-up: scripts/run_phase3_design_rule.py / run_phase4_optical_
+# design_rule.py's OWN (D, r) values, none of which match a CERTIFIED_CASES
+# entry exactly (closest is D=0.00025/r=0.31, not r=0.32 or r=0.4) and whose
+# homogeneous instances (D=[1.0, 0.3, 0.1]) had zero registry coverage of any
+# kind before this -- flagged in docs/PHASE0_PROVENANCE_NOTE.md Section 3.
+# Kept in a separate dict (not merged into CERTIFIED_CASES) so it's clear
+# these were re-verified for this specific follow-up, not part of the
+# original Stage 8.6-8.8 registry.
+# ---------------------------------------------------------------------------
+
+PHASE4_HOMOGENEOUS_D = [1.0, 0.3, 0.1]  # run_phase3_design_rule.py REGIME_D
+PHASE4_ISCHEMIC_RADII = [0.32, 0.4]  # run_phase3_design_rule.py ISCHEMIC_PATCH_RADII
+PHASE4_ISCHEMIC_D = 0.00025  # run_phase3_design_rule.py ISCHEMIC_D
+
+PHASE4_ACTUAL_CASES = {
+    f"phase4_homogeneous_D{D}": CrosscheckCase(
+        name=f"phase4_homogeneous_D{D}",
+        tissue_type="homogeneous",
+        D_ischemic=D,  # the uniform D value for homogeneous tissue, see _build_D_grid
+        notes=f"run_phase3_design_rule.py REGIME_D={D}, production scale (nx=128, dx=0.15).",
+    )
+    for D in PHASE4_HOMOGENEOUS_D
+} | {
+    f"phase4_ischemic_D{PHASE4_ISCHEMIC_D}_r{r}": CrosscheckCase(
+        name=f"phase4_ischemic_D{PHASE4_ISCHEMIC_D}_r{r}",
+        tissue_type="ischemic",
+        D_ischemic=PHASE4_ISCHEMIC_D,
+        radius_frac=r,
+        interface_width=0.6,
+        conductivity_profile="tanh",
+        notes=f"run_phase3_design_rule.py ISCHEMIC_PATCH_RADII={r} @ D={PHASE4_ISCHEMIC_D}, production scale (nx=128, dx=0.15).",
+    )
+    for r in PHASE4_ISCHEMIC_RADII
+}
 
 
 class UncertifiedGroundTruthError(RuntimeError):
