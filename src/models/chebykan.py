@@ -28,20 +28,26 @@ class ChebyKAN(nn.Module):
         Ly: float = 1.0,
         T: float = 1.0,
         n_outputs: int = 2,
+        n_inputs: int = 3,
     ):
         """n_outputs: size of the state vector this network predicts -- 2 for
         Aliev-Panfilov (V, W), 3 for Fenton-Karma (u, v, w). Defaults to 2 so
         every existing Aliev-Panfilov config/checkpoint is unaffected.
+        n_inputs: 3 for the (x, y, t) contract; other values (e.g. 4 for the
+        3-D twin, src/models/twin3d.py) are used via `forward_normalized` with
+        inputs already in [-1, 1]. Default 3 keeps every checkpoint loadable.
         """
         super().__init__()
         self.degree = degree
         self.register_buffer("_scale", torch.tensor([2.0 / Lx, 2.0 / Ly, 2.0 / T]))
 
-        dims = [3, *hidden_dims, n_outputs]
+        dims = [n_inputs, *hidden_dims, n_outputs]
         self.layers = nn.ModuleList(ChebyKANLayer(dims[i], dims[i + 1], degree) for i in range(len(dims) - 1))
 
     def forward(self, x: torch.Tensor, y: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
-        out = torch.cat([x, y, t], dim=-1) * self._scale - 1.0
+        return self.forward_normalized(torch.cat([x, y, t], dim=-1) * self._scale - 1.0)
+
+    def forward_normalized(self, out: torch.Tensor) -> torch.Tensor:
         for layer in self.layers:
             out = layer(out)
         return out

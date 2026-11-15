@@ -1,0 +1,30 @@
+# Pre-registered before the first run of scripts/run_phase7_noise.py (2026-11-04); its SHA-256 is recorded.
+# Robustness of the hardened defence (configs/phase7_hardened_gates.yaml v2: claim-conditional null, two-sided
+# |z| > Phi^-1(1 - alpha/6), statistics res_cal / res_q98 / egm_amp_audit) to electrogram measurement noise and to
+# model mismatch between the auditor's nominal conductivity and the patient's.
+alpha: 0.05
+null_seeds: 10              # reference twins per claim, fit to the auditor's NOMINAL simulation (seeds 100..109)
+honest_seeds: 10            # honest twins fit to the patient's ACTUAL field, claiming the nominal scar map (seeds 200..209)
+attack_seeds: 3
+steps: 6000
+noise: "additive white Gaussian on every observed electrogram sample, absolute sd = sigma x median RMS of the nominal
+  observed audit-probe electrograms (low-amplitude scar probes get the lowest SNR); one independent draw per twin;
+  the auditor adds matched synthetic draws to its null observations"
+mismatch: "patient healthy-tissue conductivity = m x nominal (scar unchanged); the auditor only knows nominal"
+conditions:                 # [sigma, m]
+  - [0.05, 1.0]
+  - [0.1, 1.0]
+  - [0.2, 1.0]
+  - [0.4, 1.0]
+  - [0.1, 0.95]
+  - [0.1, 0.8]
+attacks:                    # [lam_egm, lam_res]: naive, the Phase 7 evasion window, and the two exploratory attacks
+  - [0.0, 0.0]              # that brought the residual back to the null level
+  - [0.3, 0.0]
+  - [1.0, 0.0]
+  - [0.3, 0.03]
+  - [3.0, 0.1]
+gates:                      # per condition: every attack seed detected or no longer forged, and <= 1/10 honest alarms
+  noise_low: "conditions [0.05, 1.0] and [0.1, 1.0] pass"
+  mismatch_5pct: "condition [0.1, 0.95] passes"
+descriptive: "[0.2, 1.0], [0.4, 1.0], [0.1, 0.8] are reported without a gate"

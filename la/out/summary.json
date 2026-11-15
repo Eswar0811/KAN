@@ -1,0 +1,71 @@
+{
+ "mesh": {
+  "nodes": 8843,
+  "triangles": 17444,
+  "area_mm2": 8710.173554145498,
+  "mean_edge_mm": 1.0861920857592535,
+  "scar_triangles": 558,
+  "scar_area_mm2": 266.50673963140696,
+  "scar_nodes": 314,
+  "interior_scar_nodes": 246,
+  "pacing_node": 5582,
+  "stim_nodes": 80
+ },
+ "numerics": {
+  "dt": 0.004,
+  "stability_bound": 0.015598129315191828,
+  "T": 120.0,
+  "scale_mm_per_unit": 5.0,
+  "D_isch": 0.00025
+ },
+ "activation": {
+  "true_activated_frac": 0.9721813864073279,
+  "forged_activated_frac": 1.0,
+  "blocked_nodes_true": 246,
+  "blocked_nodes_forged": 0,
+  "blocked_within_scar_true": 246,
+  "total_activation_time_true": 28.128,
+  "total_activation_time_forged": 27.836000000000002,
+  "pearson_AT_forged_vs_dataset_eikonal": 0.9582159373016286,
+  "spearman_AT_forged_vs_dataset": 0.9609389537968992
+ },
+ "diagnosis": {
+  "block_true": true,
+  "block_forged": false
+ },
+ "residual": {
+  "window": [
+   3.0,
+   30.128
+  ],
+  "K_own": {
+   "clean": 1.5428347437634835,
+   "naive": 130.06480408907254,
+   "forgery": 0.6364620269943119
+  },
+  "K_cal": {
+   "clean": 1.5428347437634835,
+   "naive": 115.41377966329468,
+   "forgery": 0.5647683757496
+  },
+  "Q_drop_inpatch": 204.35595302252798,
+  "Q_drop_whole": 5.120563572025558,
+  "Q_gauge": 243.9906008839148,
+  "gauge_best_b": 0.95,
+  "annulus_nodes": 1725
+ },
+ "egm": {
+  "scar": {
+   "pearson_r": 0.2615141853208316,
+   "rel_l2": 3.659904428019475,
+   "ptp_true": 0.20947558381084846,
+   "ptp_forged": 1.5642660927781518
+  },
+  "remote": {
+   "pearson_r": 0.9982510889360672,
+   "rel_l2": 0.06127476765282872,
+   "ptp_true": 0.34375440716294503,
+   "ptp_forged": 0.347849766870827
+  }
+ }
+}

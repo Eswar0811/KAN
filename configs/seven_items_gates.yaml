@@ -1,0 +1,74 @@
+# Pre-registered gates for the seven-item upgrade (SEVEN_ITEMS_IMPLEMENTATION_GUIDE.md).
+# Committed BEFORE any item-2..7 run in this round. Baseline = Kaggle notebook
+# eswar08/notebooka138154bb5 Version #7 (no git in this environment; see
+# docs/BASELINE_V7.md for the freeze record in place of `git tag v7-baseline`).
+baseline:
+  kaggle_notebook: eswar08/notebooka138154bb5
+  kaggle_version: 7
+  paper: paper_asmscj/manuscript.pdf
+  frozen: 2026-11-09
+
+item2_cv_gate:
+  description: "Restate the CV-ratio gate against the atlas's own in-surface anisotropy (reading B)."
+  original_gate: "measured CV ratio in [1.7, 2.3] at >= 1/10 sites (result: 4/10, stated FAIL)"
+  derivation: "rho_D = median(lambda1/lambda2) over in-surface tensor eigenvalues; rho_cv_expected = sqrt(rho_D)"
+  revised_gate: ">= 8/10 stimulus sites with measured CV ratio within +/-15% of sqrt(rho_D)"
+  sensitivity_tolerances: [0.10, 0.15, 0.20]
+  n_sites: 10
+  exclude_radius_mm: 3  # around stimulus and scar when measuring activation-time gradients
+
+item4_lambda_gap:
+  description: "lambda_res grid between 0 and 0.01 for the residual-aware adaptive attacker."
+  grid: [0.0, 0.0005, 0.001, 0.0025, 0.005, 0.0075, 0.01, 0.02]
+  lambda_egm_fixed: 1.0   # hold the electrogram-matching weight fixed, vary lambda_res only
+  seeds: 5
+  steps: 6000
+  z_crit: 2.394           # Bonferroni two-sided, alpha=0.05 over 3 statistics (hardened_gates v2)
+  gate: "detection_rate >= 0.95 at every grid point, measured only where forgery_strength > 0 (not abandoned)"
+
+item3_joint_grid:
+  description: "Joint measurement-noise x conductivity-mismatch stress grid."
+  sigma_grid: [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5]
+  mismatch_grid: [0.0, 0.05, 0.10, 0.20, 0.30]   # fraction conductivity error, m = 1 - mismatch
+  seeds: 5
+  statistics: [res_cal, res_q98, egm_amp_pattern, egm_amp_audit_noninvariant]
+  gate: "detection_rate >= 0.95 AND false_alarm_rate <= 0.05 for sigma<=0.3 and mismatch<=0.20"
+  outside_region: "report without a pass/fail gate"
+
+item5_twin_families:
+  description: "Hardened defence across twin backbone x training-length families."
+  families:
+    - {backbone: mlp, steps: 6000}
+    - {backbone: mlp, steps: 20000}
+    - {backbone: chebykan, steps: 6000}
+    - {backbone: chebykan, steps: 20000}
+    - {backbone: bspline_kan, steps: 6000}
+    - {backbone: bspline_kan, steps: 20000}
+  fit_quality_gate: "relative L2 error on V <= 0.05 (pre-registered Phase 5 threshold)"
+  null_seeds: 10
+  audit_probes: 20
+  gate: "for every family passing the fit-quality gate: detection_rate >= 0.95 AND false_alarm_rate <= 0.05"
+
+item7_opencarp:
+  description: "openCARP N-version verification (blocked: needs local Docker, not available in this environment)."
+  status: blocked
+  blocker: "openCARP requires a local Docker container; this sandboxed environment has no Docker and no local Python/compute."
+  gates_if_run:
+    activation_correlation: ">= 0.95"
+    mean_abs_activation_diff: "<= 5% of total activation time"
+    forgery_metric_agreement: "direction agrees; within 10% of Python values"
+    unresolved_unit_mismatch: "counts as NOT VERIFIED, never a pass"
+
+item6_lascarqs:
+  description: "LAScarQS real-patient scars (blocked: needs data access / registration the user must request)."
+  status: blocked
+  blocker: "LAScarQS 2022 challenge data requires request/registration; not yet downloaded."
+  inclusion_rule_if_run: ">= 1 connected scar region with area >= 2 cm^2"
+  gate_if_run: "detection_rate >= 0.90 on included cases; failures reported individually, never averaged away"
+
+item1_pv_landmarks:
+  description: "Landmark-based PV/MV detection on all 27 clipped atria."
+  method: "boundary-loop extraction (pyvista extract_feature_edges) + rule-based MV/PV classification"
+  gate: "27/27 atria with 4 PV + 1 MV identified; landmark error <= 3 mm on a manually checked subset of >= 5 atria"
+
+reporting_rule: "Every result (pass or fail) goes into the paper. A failed gate is a stated limitation, never removed. If a gate is revised (item 2), both old and new gate + reason are shown."

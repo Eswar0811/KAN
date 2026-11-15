@@ -1,0 +1,35 @@
+# Phase 1 (HEART_SIMULATION_IMPLEMENTATION_GUIDE.md, Step 1.3): 3-D left-atrium
+# surface simulation on the FiberNet LA model with the P1 surface solver
+# (src/solvers/aliev_panfilov_surface.py). Read by scripts/run_la_surface.py.
+
+mesh_path: data/la_fibernet/LA_model.vtk   # github.com/fsahli/FiberNet data/LA_model.vtk (AGPL-3.0, do not redistribute)
+scale_mm_per_unit: 5.0      # lengths: mm -> dimensionless units
+fibre_normalisation: 25.0   # used only by tensor_reading: guide (FiberNet eigenvalues 25/6.25/2.78 -> 1/0.25/0.111)
+tensor_reading: inverse_in_surface  # adopted 2026-11-04 (fits the dataset map: r 0.995 vs 0.958); "guide" = diff_tensors/25
+D_isch: 2.5e-4              # tensor scale on scar triangles (FiberNet `scar` == 1)
+dt: 0.004
+T: 120.0
+save_every: 25
+stim_radius: 1.0            # units (= 5 mm)
+pacing: earliest_activation # stimulate nodes within stim_radius of argmin(activation_times)
+stim_amplitude: 1.0
+stim_t: [0.0, 2.0]
+activation_threshold: 0.5
+
+model_params:
+  k: 8.0
+  a: 0.15
+  eps0: 0.002
+  mu1: 0.2
+  mu2: 0.3
+
+# The la_sim.py prototype these numbers come from is not in the repository,
+# so its summary.json cannot be diffed directly; these are its published
+# values (guide Section 0.2). The prototype used tensor_reading: guide, so
+# healthy_pearson_r is reproduced only under that reading; the blocked-node
+# count is reading-independent (246 under both) and is still gated.
+prototype_reference:
+  healthy_pearson_r: 0.958
+  scar_blocked_nodes: 246
+
+output_dir: results/la_surface

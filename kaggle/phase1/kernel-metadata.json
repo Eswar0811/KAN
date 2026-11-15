@@ -1,0 +1,19 @@
+{
+    "id":  "PLACEHOLDER/kan-heart-phase1",
+    "title":  "kan-heart-phase1",
+    "code_file":  "kernel.py",
+    "language":  "python",
+    "kernel_type":  "script",
+    "is_private":  true,
+    "enable_gpu":  false,
+    "enable_internet":  true,
+    "dataset_sources":  [
+
+                        ],
+    "competition_sources":  [
+
+                            ],
+    "kernel_sources":  [
+
+                       ]
+}

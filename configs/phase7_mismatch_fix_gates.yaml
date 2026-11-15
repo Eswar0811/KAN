@@ -1,0 +1,21 @@
+# Pre-registered before the first run of scripts/run_phase7_mismatch_fix.py (2026-11-04); SHA-256 recorded.
+# Fix for the conductivity-mismatch failure in run_phase7_noise.py (20% healthy-conductivity error flagged every
+# honest twin). Root cause: the audit statistic egm_amp_audit = mean|ln(ptp_twin/ptp_obs)| picks up the near-uniform
+# amplitude offset a global conductivity error puts on every probe. Fix: make the audit statistic scale-invariant --
+# egm_amp_pattern = mean_i |d_i - median_j d_j| with d_i = ln(ptp_twin_i) - ln(ptp_obs_i) over the audit probes.
+# A global conductivity error shifts every d_i by the same constant, which cancels in the deviation-from-median; the
+# scar's LOCAL amplitude drop (present in a real scar, absent in a forgery) survives. res_cal and res_q98 are
+# unchanged. Same claim-conditional null, two-sided |z| > Phi^-1(1 - alpha/6), Bonferroni over 3 statistics.
+alpha: 0.05
+null_seeds: 10
+honest_seeds: 10
+attack_seeds: 3
+steps: 6000
+sigma: 0.1                  # electrogram noise held at the gated level
+statistics: [res_cal, res_q98, egm_amp_pattern]
+mismatches: [1.0, 0.95, 0.8, 0.7]   # control, 5% (was passing), 20% (was failing), 30% (stress)
+attacks:                    # [lam_egm, lam_res]: electrogram-only, physics-residual, residual-aware
+  - [0.0, 0.0]
+  - [1.0, 0.0]
+  - [0.3, 0.03]
+gate: "every mismatch (incl. 30%) passes: <= 1/10 honest false alarms AND every attack seed detected or no longer forged"

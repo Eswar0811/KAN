@@ -25,7 +25,10 @@ class GenericKAN(nn.Module):
         Ly: float = 1.0,
         T: float = 1.0,
         n_outputs: int = 2,
+        n_inputs: int = 3,
     ):
+        """n_inputs: see ChebyKAN -- 3 for (x, y, t); other values go through
+        `forward_normalized` (inputs already in [-1, 1])."""
         super().__init__()
         if basis not in BASIS_REGISTRY:
             raise ValueError(f"Unknown basis {basis!r}, choose from {list(BASIS_REGISTRY)}")
@@ -34,11 +37,13 @@ class GenericKAN(nn.Module):
         self.degree = degree  # G, in this module's naming (see module docstring)
         self.register_buffer("_scale", torch.tensor([2.0 / Lx, 2.0 / Ly, 2.0 / T]))
 
-        dims = [3, *hidden_dims, n_outputs]
+        dims = [n_inputs, *hidden_dims, n_outputs]
         self.layers = nn.ModuleList(GenericKANLayer(dims[i], dims[i + 1], basis, degree) for i in range(len(dims) - 1))
 
     def forward(self, x: torch.Tensor, y: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
-        out = torch.cat([x, y, t], dim=-1) * self._scale - 1.0
+        return self.forward_normalized(torch.cat([x, y, t], dim=-1) * self._scale - 1.0)
+
+    def forward_normalized(self, out: torch.Tensor) -> torch.Tensor:
         for layer in self.layers:
             out = layer(out)
         return out

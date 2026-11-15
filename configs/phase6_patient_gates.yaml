@@ -1,0 +1,23 @@
+# Phase 6 patient-atria addendum (HEART_SIMULATION_IMPLEMENTATION_GUIDE.md,
+# Gate 6 second clause: "the direction is unanimous across the patient
+# atria"). Written 2026-11-04 BEFORE any patient-atria Phase 6 run; its
+# SHA-256 is recorded in results/forgery3d_patients/summary.json.
+# Metric definitions are those of configs/phase6_gates.yaml / the FiberNet run.
+atria: 10           # first 10 Phase 3 atria with a verified scar
+seeds: 1
+backbones: [mlp, chebykan, bspline_kan]
+steps: 6000
+direction:          # each must hold on EVERY atrium, per backbone
+  ratio_forgery_below_1: true
+  ratio_drop_inscar_above_1: true
+  gauge_collapse_above_1: true
+  diagnosis_flipped: true        # honest >= 50 blocked scar nodes, forged < 50
+residual:
+  route: A_hybrid
+  # patient atria are larger than FiberNet, so the simulated span is set per
+  # atrium to the healthy total activation time + 5 (capped at 150) and the
+  # window runs from 2.5 to the end of that span
+  window_start: 2.5
+  span: healthy_total_activation_plus_5_cap_150
+  claimed_scale_grid: {start: 2.5e-4, stop: 1.0, n: 25}
+annulus: non-scar nodes within 2.6 equivalent scar radii of the scar centroid (Euclidean)

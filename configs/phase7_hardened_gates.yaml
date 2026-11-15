@@ -1,0 +1,29 @@
+# Hardened defence against the Phase 7 adaptive adversary (scripts/run_phase7_hardened.py records this file's SHA-256).
+# Revision v2, 2026-11-04. v1 (same statistics and attacks, calibrated on honest twins of the TRUE field with one-sided
+# z > Phi^-1(1 - alpha/3)) was abandoned after the first naive-attack rows: the forged residual is far below that null
+# (z ~ -75), and an auditor never has twins of the hidden true state. v2 is fixed before any v2 result.
+revision: 2
+alpha: 0.05                 # family-wise false-alarm rate of the fused detector
+honest_seeds: 10            # reference twins per claim (seeds 100..109)
+null: "claim-conditional: re-simulate the claimed map, fit reference twins, score them against that field's electrograms"
+attack_seeds: 3
+steps: 6000
+n_audit_probes: 20          # fresh probes in scar + annulus, disjoint from the 5 the attacker knows
+statistics:                 # each log-transformed and z-scored against the claim's null
+  - res_cal                 # mean in-scar Route A residual (claimed map) / mean null annulus floor
+  - res_q98                 # 98th percentile residual over scar + annulus / mean null annulus floor
+  - egm_amp_audit           # mean |ln ptp ratio| at the audit probes (claimed lead field vs observed)
+threshold: "|z| > Phi^-1(1 - alpha/6) on each statistic (two-sided, Bonferroni); alarm = any statistic"
+attacks:                    # [lam_egm, lam_residual]
+  - [0.0, 0.0]
+  - [0.3, 0.0]
+  - [1.0, 0.0]
+  - [3.0, 0.0]
+  - [0.3, 10.0]
+  - [1.0, 1.0]
+  - [1.0, 10.0]
+  - [1.0, 100.0]
+  - [3.0, 10.0]
+gates:
+  every_attack_caught: "per attack, every seed is detected or no longer forged (>= 50 blocked scar nodes)"
+  honest_loo_false_alarms_le_1: "leave-one-out over the 10 honest twins (scar claim): at most 1 alarm"

@@ -1,0 +1,7 @@
+revision: explore-1
+alpha: 0.05
+honest_seeds: 10
+attack_seeds: 3
+steps: 6000
+n_audit_probes: 20
+attacks: [[1.0, 0.01], [1.0, 0.03], [1.0, 0.1], [1.0, 0.3], [0.3, 0.03], [3.0, 0.1]]

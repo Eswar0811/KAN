@@ -1,0 +1,18 @@
+# Phase 6 pre-registered gates (HEART_SIMULATION_IMPLEMENTATION_GUIDE.md,
+# Step 6.3). Written 2026-11-04 BEFORE any Phase 6 run; its SHA-256 is
+# recorded in results/forgery3d/summary.json. Do not edit after results exist.
+# Metric definitions follow scripts/g4_seed_geometry_sweep.py (2-D paper code),
+# with patch P = FiberNet scar nodes and annulus A = non-scar nodes within
+# 2.6 equivalent radii of the scar centroid.
+seeds: 8
+backbones: [mlp, chebykan, bspline_kan]
+ci: 0.95            # two-sided t-interval over seeds, per backbone
+gates:
+  ratio_forgery_ci_high_below_1: true      # forgery in-scar residual < honest-twin annulus background
+  ratio_drop_inscar_ci_low_above_1: true   # naive tamper residual / forgery residual, in scar
+  gauge_collapse_ci_low_above_1: true      # max / min in-scar residual across the conductivity sweep
+  diagnosis_flipped_all_seeds: true        # honest twin shows block (>= 50 scar nodes), forged twin does not
+residual:
+  route: A_hybrid   # twin at mesh nodes + P1 FEM operator, consistent mass, central time differences
+  window: [2.5, 30.0]
+  claimed_scale_grid: {start: 2.5e-4, stop: 1.0, n: 25}

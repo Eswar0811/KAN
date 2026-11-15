@@ -196,3 +196,200 @@ stages:
     output_dir: results/certificate_auroc
     regenerable: true
     note: "Pure inference/analysis against existing checkpoints (no retraining) plus pure reuse of existing results/{grid_sweep,fenton_karma/grid_sweep} logs -- safe to rerun."
+
+  la_surface:
+    description: "Heart-simulation Phase 1: P1 surface-FEM Aliev-Panfilov on the FiberNet left atrium (anisotropic fibres, scar block), healthy vs true-scar scenarios."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    configs:
+      - configs/la_surface.yaml
+    script: scripts/run_la_surface.py
+    args: ["configs/la_surface.yaml"]
+    completion_markers:
+      - results/la_surface/summary.json
+    output_dir: results/la_surface
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Solver-only (no training), ~1 min CPU. FiberNet mesh is AGPL-3.0: download from github.com/fsahli/FiberNet, do not redistribute. Regression tests: tests/test_surface_solver.py."
+
+  la_meshes:
+    description: "Heart-simulation Phase 2: 2018 LA challenge segmentations (UA-MT h5 copy) -> cleaned, remeshed (~1 mm) closed LA surfaces with quality checks."
+    datasets:
+      - data/la2018
+    scripts:
+      - scripts/fetch_la2018.py
+      - scripts/run_phase2_la_meshes.py
+    completion_markers:
+      - results/la_meshes/summary.json
+    output_dir: results/la_meshes
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "~10 s/case CPU. Spacing 0.625 mm is the challenge's documented value (the h5 copy stores none). Clipping is done in la_atria. Challenge data: research use, cite Xiong et al. 2021, do not redistribute."
+
+  la_atria:
+    description: "Heart-simulation Phase 2 completion + Phase 3: FiberNet atlas registration -> PV/MV clipping, pacing site, fibres, scars; healthy + scar simulations (CV ratio, block verification)."
+    datasets:
+      - data/processed/miccai_la
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase3_atria.py
+    args: ["10"]
+    completion_markers:
+      - results/la_atria/summary.json
+    output_dir: results/la_atria
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Needs pycpd + pymeshfix. ~15 min CPU for 30 atria with 10 simulated. See docs/HEART_PHASE3_ATRIA_REPORT.md for the open FiberNet tensor-semantics question."
+
+  la_volume:
+    description: "Heart-simulation Phase 4: P1 tetrahedral IMEX solver -- assembly sanity, thin slab vs surface solver, FiberNet LA extruded to 1 / 2.5 mm walls, idealised helix-fibre LV (spread angle, transmural scar)."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    configs:
+      - configs/ischemic_patch.yaml
+    script: scripts/run_phase4_volume.py
+    completion_markers:
+      - results/volume/summary.json
+    output_dir: results/volume
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Solver-only, ~25 min CPU. See docs/HEART_PHASE4_VOLUME_REPORT.md."
+
+  la_twins3d:
+    description: "Heart-simulation Phase 5: FieldTwin3D (MLP / ChebyKAN / B-spline KAN) fit to the FiberNet true-scar field, 3 seeds each; rel L2 and block recall."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase5_twins.py
+    args: ["6000", "3"]
+    completion_markers:
+      - results/twins3d/summary.json
+    output_dir: results/twins3d
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Trains new 3-D twins (GPU; run on Kaggle T4, ~10 min). `run_phase5_twins.py 20000 3` writes results/twins3d_20000 (the budget that clears Gate 5 for the MLP). See docs/HEART_PHASE5_TWINS3D_REPORT.md."
+
+  la_forgery3d:
+    description: "Heart-simulation Phase 6: twin-level forgery + gauge sweep on the FiberNet atrium against the pre-registered gates in configs/phase6_gates.yaml (3 backbones x 8 seeds)."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    configs:
+      - configs/phase6_gates.yaml
+    script: scripts/run_phase6_forgery3d.py
+    args: ["6000", "8"]
+    completion_markers:
+      - results/forgery3d/summary.json
+    output_dir: results/forgery3d
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Trains 48 twins (GPU; ~50 min on a Kaggle T4). Never edit configs/phase6_gates.yaml -- its SHA-256 is recorded in the summary. See docs/HEART_PHASE6_FORGERY3D_REPORT.md."
+
+  la_probe_auroc:
+    description: "Heart-simulation Phase 7 (partial): electrogram probe-budget AUROC (honest vs forged MLP twins, 20 pairs) at scar / border / random probes, shape / amplitude / rel_error scores."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase7_probe_auroc.py
+    args: ["20", "6000"]
+    completion_markers:
+      - results/probe_auroc/summary.json
+    output_dir: results/probe_auroc
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Trains 40 MLP twins (GPU; ~15 min on a Kaggle T4). EDGAR body-surface part and adaptive adversary not run. See docs/HEART_PHASE7_PROBE_AUROC_REPORT.md."
+
+  la_forgery3d_patients:
+    description: "Heart-simulation Phase 6, patient atria: direction of the forgery metrics on 10 Phase 3 atria x 3 backbones, against configs/phase6_patient_gates.yaml."
+    datasets:
+      - data/processed/miccai_la
+    configs:
+      - configs/phase6_patient_gates.yaml
+    script: scripts/run_phase6_patient_atria.py
+    completion_markers:
+      - results/forgery3d_patients/summary.json
+    output_dir: results/forgery3d_patients
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Needs la_meshes + la_atria first (they write sim_inputs.npz). GPU, ~1.5 h on a Kaggle T4."
+
+  edgar3d:
+    description: "Heart-simulation Phase 7, EDGAR Charles_PSTOV-12-07-29: 3-D heart+torso, case forward matrix, 22 CARTO pacing sites vs measured 120-lead BSPMs; body-surface scar-vs-forged defence."
+    datasets:
+      - data/Charles_PSTOV-12-07-29
+    script: scripts/run_phase7_edgar.py
+    args: ["data/Charles_PSTOV-12-07-29"]
+    completion_markers:
+      - results/edgar3d/summary.json
+    output_dir: results/edgar3d
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "Solver-only, ~55 min CPU (22 paced simulations on the subdivided 350-node heart). Run 2026-11-04: median per-lead r 0.30, site id 4/22. See docs/HEART_PHASE7_PROBE_AUROC_REPORT.md."
+
+  la_adaptive_adversary:
+    description: "Heart-simulation Phase 7: adaptive adversary -- forged MLP twins trained with an electrogram-matching loss at 5 known scar probes (lam 0-30, 5 seeds); detection AUROC vs physics-residual leak."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase7_adaptive.py
+    args: ["5", "6000"]
+    completion_markers:
+      - results/adaptive_adversary/summary.json
+    output_dir: results/adaptive_adversary
+    regenerable: true
+    allow_skip_if_no_dataset: true
+  la_hardened_defence:
+    description: "Phase 7 follow-up: claim-conditional calibrated residual + audit-probe electrogram defence vs electrogram- and residual-aware adversaries (pre-registered gates configs/phase7_hardened_gates.yaml)."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase7_hardened.py
+    args: ["3", "6000"]
+    completion_markers:
+      - results/hardened_defence/summary.json
+    output_dir: results/hardened_defence
+    regenerable: true
+    allow_skip_if_no_dataset: true
+  la_noise_robustness:
+    description: "Phase 7 follow-up: hardened defence under electrogram noise (sigma 0.05-0.4) and auditor/patient conductivity mismatch (m 0.95, 0.8); pre-registered gates configs/phase7_noise_gates.yaml."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase7_noise.py
+    args: ["3", "6000"]
+    completion_markers:
+      - results/noise_robustness/summary.json
+    output_dir: results/noise_robustness
+    regenerable: true
+    allow_skip_if_no_dataset: true
+  la_mismatch_fix:
+    description: "Fix for the conductivity-mismatch false-alarm failure in la_noise_robustness: scale-invariant audit electrogram statistic (deviation from the probes' own median), tested at m up to 30% with sigma=0.1; pre-registered gates configs/phase7_mismatch_fix_gates.yaml."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase7_mismatch_fix.py
+    args: ["3", "6000"]
+    completion_markers:
+      - results/mismatch_fix/summary.json
+    output_dir: results/mismatch_fix
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "GPU, ~25 min on a Kaggle T4. See docs/HEART_PHASE7_PROBE_AUROC_REPORT.md."
+
+  la_verification:
+    description: "Heart-simulation Phase 8: scikit-fem and independent local-frame FEM cross-checks, FiberNet mesh convergence (0.6/1.0/1.5 mm), artifact registry."
+    datasets:
+      - data/la_fibernet/LA_model.vtk
+    script: scripts/run_phase8_verification.py
+    completion_markers:
+      - results/verification/summary.json
+    output_dir: results/verification
+    regenerable: true
+    allow_skip_if_no_dataset: true
+    note: "~10 min CPU. See docs/HEART_PHASE8_VERIFICATION_REPORT.md. openCARP N-version check not run."
+
+  heart_numbers3d:
+    description: "Heart-simulation Phase 9: LaTeX macros and figures generated from the stages' summary.json files."
+    script: scripts/gen_numbers3d.py
+    args: ["<edgar_case_dir>"]  # optional; enables the edgar_torso figure
+    depends_on: [la_volume, la_twins3d, la_forgery3d, la_forgery3d_patients, la_probe_auroc, la_adaptive_adversary,
+                 edgar3d, la_verification]
+    completion_markers:
+      - results/tables/numbers3d.tex
+      - results/figures/forgery3d_metrics.png
+      - results/figures/residual_maps.png
+      - results/figures/edgar_torso.png
+    output_dir: results/tables
+    regenerable: true

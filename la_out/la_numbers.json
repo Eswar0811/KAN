@@ -1,0 +1,16 @@
+{
+  "pacing_nodes": 80,
+  "stability_bound": 0.009578153229171242,
+  "never_act_true": 246,
+  "interior_scar_never_act_true": 246,
+  "never_act_forged": 0,
+  "total_act_true": 19.3519999999998,
+  "total_act_forged": 18.319999999999457,
+  "pearson_r": 0.9932270563705456,
+  "spearman_rho": 0.9936803220587445,
+  "cv_healthy_median": 4.5977786879523626,
+  "cv_forged_scar_median": 3.572619245764839,
+  "cv_true_scar_finite": 11,
+  "n_scar_elem": 558,
+  "n_interior_scar_nodes": 246
+}
