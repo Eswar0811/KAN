@@ -1,120 +1,176 @@
-# CLM-KAN Cardiac
+# PINN-Based Prediction on a Structural Blind Spot in Cardiac Digital Twins
 
-A framework comparing a coordinate-network MLP-PINN and a ChebyKAN
-("Chebyshev Kolmogorov-Arnold Network") against reaction-diffusion cardiac
-electrophysiology solvers (Aliev-Panfilov, Fenton-Karma), with a gradient
-correlation-length diagnostic and a physical propagation-scale certificate,
-validated against synthetic data and three real datasets: optical-mapping
-recordings (Sham 2Hz and 4Hz), an EDGAR/ECGI heart+torso case, and a real
-MICCAI Left Atrium 3D mesh.
+Code and synthetic data pipeline for the manuscript *"PINN-Based Prediction on a Structural
+Blind Spot in Cardiac Digital Twins"* (Sri Vishvaeswar V, Murugan D, Habeeb Rahuman M),
+submitted to the *Journal of Medical and Biological Engineering*.
 
-The Stable MLP-PINN and Stable ChebyKAN checkpoints (`results/checkpoints/`)
-are never retrained by any validation stage -- every one of them (optical
-mapping, EDGAR, MICCAI, certificate AUROC) forward-evaluates those same
-frozen checkpoints. The sole exception is **Stage 14** (inverse conductivity
-recovery), which trains a brand-new, independent model from scratch for a
-genuinely different task -- see below.
+Cardiac digital twins are often checked by their physics residual: if the reported
+transmembrane potential obeys the monodomain equation, the twin is taken as consistent.
+The residual, however, certifies that a reported **state** and a reported **conductivity**
+agree with each other. The true conductivity is latent, so a twin can report a healthy field
+together with a co-adjusted conductivity, keep its residual at reference level, and present
+full conduction where a conduction block exists. We call this a
+*residual-consistent synthetic state*.
 
-## Repository layout
+This repository lets you reproduce the study end to end: the theory checks, the planar
+ischaemic substrate, the PINN twins and their accuracy, the residual metrics, the
+independent inverse solver, and the left-atrial replication with electrograms and
+electroanatomical maps. Everything runs on synthetic data and a public in-silico anatomy.
+
+## Main results
+
+| Quantity | Reference twin | Fixed-conductivity synthetic | Gauge-adjusted synthetic |
+|---|---|---|---|
+| PINN prediction of V (8 seeds): MAE / RMSE / R² | 0.0102 / 0.0228 / 0.9975 | 0.0052 / 0.0151 / 0.9990 (shared field) | same field |
+| Residual contrast K_own (planar, 8 seeds) | 2.23 [1.80, 2.67] | 21.47 [19.68, 23.25] | **1.77 [1.64, 1.90]** |
+| Reference-calibrated K_cal | 2.23 | 2.62 | **0.07** |
+| Residual drop Q_drop, whole domain / patch | | | 24.2× / 45.3× |
+| Gauge-sweep collapse Q_gauge | | | 49.3× |
+| Inverse solver patch IoU (6 seeds) | 0.611 | | **0.000** |
+| Atrium K_own / inactive scar nodes | 1.54 / 246 | 130 / 0 | **0.64 / 0** |
+| Electrogram vs true tissue, above scar / remote (r) | | | **0.26 / 0.998** |
+
+In short: the residual monitor rates the gauge-adjusted synthetic twin as consistent, an
+independent inverse solver recovers healthy tissue from it, and least-residual fitting of the
+conductivity converges onto it. **One physics-independent measurement at the lesion**
+(an electrogram, activation time or conduction velocity) identifies it, and a sparse
+conductivity anchor fixes the gauge when the lesion site is still to be chosen.
+
+## How it works
+
+**PINN twin.** A fully connected network maps `(x, y, t, p) -> (V, W)`, where `p` is a constant
+pacing input. Inputs are normalised to [-1, 1], followed by 4 hidden layers of 128 tanh neurons
+(Xavier-normal weights) and a linear output layer: 50,434 parameters. It is fitted by Adam
+(learning rate 1e-3, x0.3 every 2500 steps, batch 4096, 6000 steps) on the potentials, and
+the residual terms `∂tV`, `∂tW` and `∇·(D∇V)` come from the same network by automatic
+differentiation. The residual is used as an independent monitor, not as a training target.
+Code: `FieldTwin` and `fit_field_twin` in `src/security/forgery.py`.
+
+**Inverse PINN.** The independent solver trains a state network (3-64-64-64-2) and a
+conductivity network (2-32-32-1, D bounded to [1e-4, 1.2]) from 60 electrodes with the loss
+`10·L_data + L_phys + L_IC + L_BC + 1e-3·L_smooth`.
+Code: `scripts/run_inverse_recovery.py`, `src/models/inverse_losses.py`,
+`configs/inverse_recovery.yaml`.
+
+**Residual metrics.** With patch P, surrounding annulus A and mean residuals r_P, r_A:
+
+- `K_own = r_P / r_A`: reference-free spatial contrast
+- `K_cal = r_P / r_A(reference)`: contrast against the reference twin's background
+- `Q_drop`: residual of the same field under D* divided by its residual under the adjusted D
+- `Q_gauge`: max/min in-patch residual along a sweep of the claimed conductivity
+
+`Q_drop` and `Q_gauge` hold the field fixed, so they isolate the effect of the conductivity.
+
+## Repository map (files used by the paper)
 
 ```
-src/
-  solvers/       Aliev-Panfilov / Fenton-Karma FD/FEM reference solvers
-  models/        MLP-PINN, ChebyKAN
-  training/      PINN/KAN training loop (used only to produce the existing checkpoints)
-  diagnostics/   gradient correlation length, physical certificate, cardiac metrics
-  data/          dataset loaders (synthetic, EDGAR, optical-mapping, MICCAI)
-  evaluation/    per-dataset metrics, figures, statistics, reports
-  utils/         seeding, sampling, provenance, benchmark/reproducibility suite
-scripts/         one script per pipeline stage (inspect / preprocess / evaluate / render)
-configs/         YAML configs (training, preprocessing, evaluation)
-benchmark/       manifest.yaml -- every experiment stage in one place
-results/         all outputs (gitignored -- see REPRODUCIBILITY.md / ARTIFACT_GUIDE.md)
-paper/           publication-ready figures/tables, regenerated automatically
+scripts/generate_ischemic_dataset.py    planar ischaemic substrate (128x128, verified conduction block)
+scripts/generate_healthy_counterpart.py same tissue with healthy conductivity in the patch
+scripts/phaseA_nullspace_synthetic.py   reference and synthetic twins, residual maps, K and Q metrics
+scripts/g4_seed_geometry_sweep.py       eight seeds and the 2x2 geometry factorial
+scripts/phaseA_block_boundary.py        diagnostic boundary D_c,q (81-point sweep)
+scripts/run_inverse_recovery.py         independent inverse PINN (patch IoU)
+scripts/twin_prediction_metrics.py      PINN prediction accuracy: MAE, RMSE, R^2, relative L2
+src/security/forgery.py                 PINN twin, gauge sweep and residual evaluation
+src/solvers/                            finite-difference and surface finite-element solvers
+la_sim.py, la_sim_maps.py               left-atrial simulation, residual monitor, electrograms, AT/CV maps
+la_figures.py, la_render.py             atrial figures
+gen_heart_figs.py                       planar substrate figure and least-residual sweep
+tests/test_forgery.py                   tests for the synthetic-state pipeline
 ```
 
-## Quick start
+## Installation
 
-See [INSTALL.md](INSTALL.md) for environment setup.
-
-Run everything already reproducible with one command:
+Python 3.10 or newer.
 
 ```bash
-python benchmark_all.py
+git clone https://github.com/Eswar0811/KAN.git
+cd KAN
+pip install -r requirements.txt
+pip install pyvista meshio          # needed only for the atrial figures
 ```
 
-See [ARTIFACT_GUIDE.md](ARTIFACT_GUIDE.md) for what this produces and where,
-and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for exactly what's tracked
-about each run (seed, versions, checksums, git commit).
+A GPU is optional. Every result below was reproduced on CPU.
 
-## MICCAI Left Atrium validation (this stage)
+## Reproducing the paper
 
-Validates the same, already-trained MLP-PINN/ChebyKAN checkpoints against a
-real patient-specific 3D left-atrium mesh (MICCAI LA Segmentation Challenge
-format). No MICCAI dataset ships with this repository -- place one under
-`data/miccai/raw/` (see INSTALL.md), then:
+**1. Planar substrate** (a few seconds)
 
 ```bash
-python scripts/inspect_miccai_dataset.py   # Task 1: discovery
-python scripts/preprocess_miccai.py        # Tasks 2-4: geometry + normalization
-python scripts/run_miccai_validation.py    # Tasks 5-6: model evaluation + metrics
-python scripts/render_miccai_figures.py    # Task 7: regenerate figures only
+python scripts/generate_ischemic_dataset.py
+python scripts/generate_healthy_counterpart.py
 ```
 
-Every one of these exits cleanly (code 0) and reports "no dataset found"
-rather than crashing if no MICCAI data has been placed yet -- this is the
-expected state until you supply one.
+The generator runs an automatic check that the patch produces a genuine conduction block
+(4854 inactive cells) before any twin is trained.
 
-Outputs land in `results/miccai/{metrics.csv, summary.json, report.md,
-figures/, discovery/, geometry/}`. **Read `report.md`'s "Bridging
-assumptions" and "Limitations" sections before treating any number in
-`metrics.csv` as a validated measurement** -- MLP-PINN/ChebyKAN are 2D
-`(x, y, t)` coordinate networks; a 3D LA mesh is bridged into their input
-space via a PCA projection whose discarded-variance ratio is reported
-explicitly for exactly this reason.
-
-## Stage 14 -- inverse conductivity recovery (Experiment C)
-
-Trains a new, independent model (`src/models/inverse_pinn.py`) to recover
-the spatial conductivity field `D(x,y)` from sparse "electrode" voltage
-observations, on synthetic ischemic instances where the true `D(x,y)` is
-known. Never touches the Stable MLP-PINN/ChebyKAN checkpoints.
+**2. Residual blind spot, seeds and geometries**
 
 ```bash
-python scripts/run_inverse_recovery.py
+python scripts/phaseA_nullspace_synthetic.py
+python scripts/g4_seed_geometry_sweep.py
+python scripts/phaseA_block_boundary.py
 ```
 
-Outputs: `results/inverse_recovery/{metrics.csv, summary.json, report.md,
-figures/, checkpoints/}`. Read the report's "Discussion"/"Limitations"
-sections -- recovery quality is regime-dependent (a severe, propagation-
-blocking patch localizes far better than a mild one) and recovers patch
-*location* more reliably than its exact magnitude.
-
-## Stage 15 -- certificate predictiveness / AUROC (Experiment D, P3)
-
-Tests whether the certificate's `ell_c < w` rule predicts propagation
-failure: evaluates the existing Stable MLP-PINN/ChebyKAN checkpoints'
-correlation length against every labeled synthetic instance (ROC/AUROC),
-plus reuses existing grid-sweep logs for a degree-trend comparison. No
-retraining.
+**3. PINN prediction accuracy** (about 20 minutes on 2 CPU cores for 8 seeds)
 
 ```bash
-python scripts/run_certificate_auroc.py
+python scripts/twin_prediction_metrics.py 8
 ```
 
-Outputs: `results/certificate_auroc/{metrics.csv, summary.json, report.md,
-figures/}`. The honest finding: ChebyKAN's certificate is *anti-predictive*
-in this experiment (AUROC below chance) and MLP-PINN's `ell_c` never
-converges (AUROC exactly at chance by construction) -- see the report for
-why, and don't take either as a limitation of this analysis rather than a
-genuine property of the certificate as currently formulated.
+Writes `results/twin_prediction_metrics/summary.json` and `per_seed.json`.
 
-## Constraints honored
+**4. Independent inverse solver**
 
-Not modified: `src/solvers/`, `src/models/mlp_pinn.py`, `src/models/chebykan.py`
-(+ `chebykan_layer.py`), `src/diagnostics/{gradient_engine,correlation_length,
-certificate}.py`, `src/training/`, or any existing stable-training/checkpoint
-code. The Stable MLP-PINN/ChebyKAN were never retrained. All new work
-(including Stage 14's new model) is additive under `src/data/`,
-`src/evaluation/`, `src/models/`, `src/utils/`, `scripts/`, `configs/`,
-`benchmark/`, `paper/`, plus the root-level docs.
+```bash
+python scripts/run_inverse_recovery.py --config configs/inverse_recovery.yaml
+```
+
+**5. Left-atrial replication**
+
+Download `data/LA_model.vtk` from [FiberNet](https://github.com/fsahli/FiberNet) (not
+redistributed here), then from the repository root:
+
+```bash
+export KAN_REPO=. LA_VTK=/path/to/LA_model.vtk
+python -I la_sim.py        # residual monitor, gauge sweep, electrograms (~25 s)
+python -I la_figures.py
+python -I la_sim_maps.py   # activation and conduction-velocity maps
+python -I la_render.py
+python -I gen_heart_figs.py
+```
+
+Seeds are fixed and logged. Outputs go to `results/` and `la_out/`.
+
+## Tests
+
+```bash
+python -m pytest tests/test_forgery.py
+```
+
+## Data and ethics
+
+All data are synthetic or come from a public in-silico anatomy. No patient data, human
+participants or animals were involved. The FiberNet atrial model is used under its own
+licence and is not included in this repository.
+
+## Citation
+
+The manuscript is under review. Until it is published, please cite:
+
+```
+Sri Vishvaeswar V, Murugan D, Habeeb Rahuman M. PINN-Based Prediction on a Structural
+Blind Spot in Cardiac Digital Twins. Submitted to the Journal of Medical and Biological
+Engineering, 2026.
+```
+
+## Wider framework
+
+This repository also contains the CLM-KAN framework (MLP-PINN and ChebyKAN comparisons,
+correlation-length diagnostics, optical-mapping, EDGAR and MICCAI validations) that the twins
+are built on. Its documentation is in [docs/CLM_KAN_OVERVIEW.md](docs/CLM_KAN_OVERVIEW.md),
+with setup in [INSTALL.md](INSTALL.md) and run tracking in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+## Contact
+
+Sri Vishvaeswar V, srivishvaeswarvelliangiri@gmail.com
