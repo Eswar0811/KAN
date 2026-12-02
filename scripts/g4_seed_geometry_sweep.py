@@ -1,6 +1,6 @@
 """Phase A6 Item 1 / Step 2: G4 seed & geometry sweep.
 
-Extends `scripts/phaseA_nullspace_forgery.py` beyond its single (seed=0,
+Extends `scripts/phaseA_nullspace_synthetic.py` beyond its single (seed=0,
 sample_001-geometry) instance to test whether the three headline numbers
 are noise-stable and geometry-general, not a one-off:
 
@@ -176,7 +176,7 @@ def fit_or_load(ref, tag: str, seed: int):
 
 
 def load_original_cached(ref, name: str):
-    """Seed 0, default geometry: reuse phaseA_nullspace_forgery.py's own
+    """Seed 0, default geometry: reuse phaseA_nullspace_synthetic.py's own
     already-fit checkpoints instead of refitting."""
     blob = torch.load(ORIG_CKPT_DIR / f"{name}_twin.pt", map_location="cpu")
     twin = FieldTwin(ref.L, ref.T)
@@ -187,7 +187,7 @@ def load_original_cached(ref, name: str):
 
 # ---------------------------------------------------------------------------
 # Headline metrics (identical formulas to section_a2/a3 in
-# phaseA_nullspace_forgery.py -- reimplemented lean here: no AUROC/figures,
+# phaseA_nullspace_synthetic.py -- reimplemented lean here: no AUROC/figures,
 # just the three numbers this sweep exists to stress-test)
 # ---------------------------------------------------------------------------
 
@@ -360,7 +360,7 @@ def main() -> None:
 
 def write_report(summary: dict) -> None:
     lines = ["# G4 seed & geometry sweep (Phase A6 Item 1 / Step 2)\n",
-             "Extends `scripts/phaseA_nullspace_forgery.py`'s single (seed=0, sample_001) "
+             "Extends `scripts/phaseA_nullspace_synthetic.py`'s single (seed=0, sample_001) "
              "instance across 8 training seeds and a 2x2 patch-geometry factorial. "
              "Acceptance (pre-registered): 95% CI excludes the no-effect line (1.0).\n"]
 

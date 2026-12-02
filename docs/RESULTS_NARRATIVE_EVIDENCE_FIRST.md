@@ -23,7 +23,7 @@ specific solver run or dataset version -- it does not need what follows
 to be true, but what follows makes it concrete.
 
 **G4: the construction is not a one-off, it is a noise-stable result.**
-`scripts/phaseA_nullspace_forgery.py`'s explicit instantiation --
+`scripts/phaseA_nullspace_synthetic.py`'s explicit instantiation --
 clean/naive/forgery residual maps on the verified ischemic reference --
 was originally a single (seed, geometry) demonstration. Swept this
 session (`results/g4_seed_geometry_sweep/report.md`) across 8 training

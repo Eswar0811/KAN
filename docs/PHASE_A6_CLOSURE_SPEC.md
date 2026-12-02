@@ -37,7 +37,7 @@ identical points) hold across training seeds and across patch geometry,
 or are they an artifact of the one seed / one geometry currently reported?
 
 ### Locked
-- `scripts/phaseA_nullspace_forgery.py`'s field-twin architecture, fitting
+- `scripts/phaseA_nullspace_synthetic.py`'s field-twin architecture, fitting
   procedure (`_fit_or_load`), and Sections A1/A2 computation logic,
   unchanged.
 - FD reference solver and reaction-kinetics params (`AlievPanfilovParams`:
@@ -114,7 +114,7 @@ a gauge-consistent (near-null-space) solution by accident, as
   **confound-controlled, confirmed-identical-before/after-the-clean-twin-fix**
   numbers in `docs/PHYSBDD_IMPLEMENTATION.md` (lines 429, 462-465,
   536-538) -- not the reduced-scale or lambda=15.0 runs. No retraining.
-- Gauge-sweep mechanics reused verbatim from `phaseA_nullspace_forgery.py`
+- Gauge-sweep mechanics reused verbatim from `phaseA_nullspace_synthetic.py`
   `section_a3` (sweep a claimed uniform patch-`D`, evaluate residual at
   the same patch-interior collocation points via `circular_patch_mask`,
   same instance geometry the full-scale config uses).

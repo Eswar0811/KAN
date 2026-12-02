@@ -13,7 +13,7 @@ endpoint, see A4 below and Sec. 4 of the results narrative) and its
 *provable failure* against gauge-consistent forgery (Phase A)
 are two faces of the same PDE structure; the paper reports both. See
 docs/NULLSPACE_THEORY.md for the existence proof (Phase A0) and
-scripts/phaseA_nullspace_forgery.py for the explicit construction (A1-A4).
+scripts/phaseA_nullspace_synthetic.py for the explicit construction (A1-A4).
 
 ## 0. The limit result (Phase A) -- what leads
 

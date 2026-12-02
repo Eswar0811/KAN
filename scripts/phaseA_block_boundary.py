@@ -21,7 +21,7 @@ reusing the cached Phase A twins (no fitting):
      where a direct-D defense has the most leverage.
 
 Run:  python scripts/phaseA_block_boundary.py   (needs the Phase A twins;
-run scripts/phaseA_nullspace_forgery.py first if the cache is absent).
+run scripts/phaseA_nullspace_synthetic.py first if the cache is absent).
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def main() -> None:
     ref_h = load_reference(REPO_ROOT / "data/ischemic_reference/healthy_counterpart",
                            metadata_source=REPO_ROOT / "data/ischemic_reference/sample_001/metadata.json")
     if not (CKPT / "ischemic_twin.pt").exists():
-        raise SystemExit("Phase A twins not cached -- run scripts/phaseA_nullspace_forgery.py first.")
+        raise SystemExit("Phase A twins not cached -- run scripts/phaseA_nullspace_synthetic.py first.")
     tw_i, tw_h = _load_twin("ischemic", ref_i), _load_twin("healthy", ref_h)
 
     g, dx, L, T = ref_i.grid_size, ref_i.dx, ref_i.L, ref_i.T

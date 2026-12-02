@@ -67,7 +67,7 @@ def test_gauge_mechanism_hides_the_forgery():
     the gauge sweep finds a minimum well below the naive (true-D) endpoint."""
     if not HEALTHY_DIR.exists():
         print("SKIP: healthy counterpart reference not present "
-              "(generate it once; see scripts/phaseA_nullspace_forgery.py).")
+              "(generate it once; see scripts/phaseA_nullspace_synthetic.py).")
         return
 
     ref_isch = load_reference(ISCHEMIC_DIR)

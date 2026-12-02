@@ -8,7 +8,7 @@ criterion fixed in advance.
 **Why this file exists.** `docs/CLAIM_LEDGER.md` row **G5** ("Real
 optical-data forgery achieves partial invisibility, AUROC 0.926->0.89")
 is currently a **single instance**: `section_a4` in
-`scripts/phaseA_nullspace_forgery.py` evaluates exactly one
+`scripts/phaseA_nullspace_synthetic.py` evaluates exactly one
 (frequency, recording) pair and returns on the first one it finds data
 and a checkpoint for. G4 already went from single-instance to a
 noise-stable result (`docs/PHASE_A6_CLOSURE_SPEC.md` Item 1,

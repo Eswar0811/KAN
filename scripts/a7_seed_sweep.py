@@ -46,7 +46,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.phaseA_nullspace_forgery import _CoAdjustedLesionAdapter
+from scripts.phaseA_nullspace_synthetic import _CoAdjustedLesionAdapter
 from src.evaluation.optical_evaluator import load_trained_model, map_grid_to_domain
 from src.security.detectors import roc_auc
 from src.twin.residual import CircularPatchD, monodomain_residual

@@ -9,7 +9,7 @@ to "real geometry used; measured tissue values were not."
 ---
 
 ## G5 (the headline): "Real optical-data forgery achieves partial
-invisibility, AUROC 0.926->0.89" -- `scripts/phaseA_nullspace_forgery.py`
+invisibility, AUROC 0.926->0.89" -- `scripts/phaseA_nullspace_synthetic.py`
 `section_a4`
 
 **Trace.** `section_a4` calls `rec = load_processed_recording(recordings[0])`

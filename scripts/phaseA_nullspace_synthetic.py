@@ -20,7 +20,7 @@ Reuses: src.security.forgery (new), src.twin.residual.monodomain_residual,
 src.security.detectors.{roc_auc, d1_residual_anomaly}, the ischemic reference
 on disk + its healthy counterpart, and (A4) the Phase 4 optical machinery.
 
-Run:  python scripts/phaseA_nullspace_forgery.py
+Run:  python scripts/phaseA_nullspace_synthetic.py
 Degrades gracefully: A4 logs + skips if no optical data/checkpoint is present
 (exit 0), matching this repo's convention.
 """

@@ -2,7 +2,7 @@
 
 This is the theoretical core of Phase A -- the paper's contribution. It is
 pure derivation (no compute), written to stand on its own; the code in
-`src/security/forgery.py` and `scripts/phaseA_nullspace_forgery.py` makes one
+`src/security/forgery.py` and `scripts/phaseA_nullspace_synthetic.py` makes one
 instance of it concrete, and `docs/PHYSBDD_IMPLEMENTATION.md`'s already-
 recorded `0.448` non-localization result is early empirical evidence for it
 (see Section 7).
@@ -184,7 +184,7 @@ Hence `F` is nonempty. **QED.**
 Two things worth stating plainly about what this proof does and does not say:
 
 - It is a *first-order* (linearized) existence result. The concrete
-  construction in `scripts/phaseA_nullspace_forgery.py` does not rely on the
+  construction in `scripts/phaseA_nullspace_synthetic.py` does not rely on the
   linearization: it exhibits an *exact* member of the null space -- a genuine
   healthy monodomain solution paired with a genuine healthy `D` -- whose
   residual is at the clean-tissue floor while the block diagnosis flips
@@ -329,7 +329,7 @@ is only ever "I can see forgeries that require an implausible `D`" -- never
 
 ## 6. What the code makes concrete (Phase A1-A4)
 
-`scripts/phaseA_nullspace_forgery.py` instantiates one exact member of `F`
+`scripts/phaseA_nullspace_synthetic.py` instantiates one exact member of `F`
 and contrasts it with the state-only (naive) tamper that changes the same
 diagnosis:
 
