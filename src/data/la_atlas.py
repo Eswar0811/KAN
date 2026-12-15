@@ -230,6 +230,24 @@ def tensors_from_fibres(pts, faces, fibres, sigma_l=1.0, sigma_t=0.25) -> np.nda
     return sigma_l * ff + sigma_t * (np.eye(3)[None] - ff - nn)
 
 
+def tensors_inverse_in_surface(points: np.ndarray, faces: np.ndarray, diff_tensors: np.ndarray,
+                               ratio_cap: float = 4.0) -> np.ndarray:
+    """Reading B of FiberNet's `diff_tensors` (manuscript Section 2.5).
+
+    The dataset tensors are read as inverse (metric) tensors: project to the
+    triangle plane, invert the two in-plane eigenvalues, scale by one global
+    factor so the median fast-axis conductivity is 1, and cap the in-plane
+    anisotropy ratio at `ratio_cap` (so near-zero entries, e.g. in scar, do not
+    become near-infinite conductivities). Reproduces the dataset activation
+    map with r = 0.995 (scripts/diagnose_fibernet_tensors.py).
+    """
+    n = face_normals(points, faces)
+    P = np.eye(3)[None] - np.einsum("ti,tj->tij", n, n)
+    w, V = np.linalg.eigh(P @ diff_tensors @ P)     # ascending: [~0 normal, lam2, lam1]
+    g = np.minimum(np.median(w[:, 1]) / w[:, 1:], ratio_cap)
+    return np.einsum("tik,tk,tjk->tij", V[:, :, 1:], g, V[:, :, 1:])
+
+
 def cv_ratio(mesh: SurfaceMesh, act: np.ndarray, fibres: np.ndarray, exclude_nodes: np.ndarray,
              along=0.95, across=0.30) -> dict:
     """Median CV of triangles propagating along vs across fibres, from P1

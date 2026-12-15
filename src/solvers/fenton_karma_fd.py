@@ -6,7 +6,7 @@ generalize.
 Governing equations (dimensionless u, v, w; D in the same length^2/time units
 as dx, dt):
 
-    du/dt = D * Laplacian(u) - (J_fi + J_so + J_si) + I_stim
+    du/dt = div(D grad u) - (J_fi + J_so + J_si) + I_stim
     dv/dt = (1-p)*(1-v)/tau_v_minus(u) - p*v/tau_v_plus
     dw/dt = (1-p)*(1-w)/tau_w_minus - p*w/tau_w_plus
 
@@ -51,7 +51,7 @@ from typing import Optional
 import numpy as np
 
 from src.solvers.aliev_panfilov_fd import SolverConfig, StimulusProtocol
-from src.solvers.mesh_utils import ischemic_patch_mask, laplacian_no_flux, left_edge_stimulus_mask
+from src.solvers.mesh_utils import divergence_diffusion_no_flux, ischemic_patch_mask, left_edge_stimulus_mask
 
 __all__ = ["FentonKarmaParams", "FentonKarmaSolver", "SolverConfig", "StimulusProtocol"]
 
@@ -177,11 +177,11 @@ class FentonKarmaSolver:
 
     def step(self, t: float) -> None:
         """Advance u, v, w by one explicit-Euler step of size dt."""
-        lap = laplacian_no_flux(self.u, self.cfg.dx, self.cfg.dx)
+        div_Dgrad_u = divergence_diffusion_no_flux(self.u, self.D, self.cfg.dx, self.cfg.dx)
         du_reac, dv, dw = self._reaction(self.u, self.v, self.w)
         I_stim = self._stimulus_current(t)
 
-        du = self.D * lap + du_reac + I_stim
+        du = div_Dgrad_u + du_reac + I_stim
 
         self.u = self.u + self.cfg.dt * du
         self.v = self.v + self.cfg.dt * dv

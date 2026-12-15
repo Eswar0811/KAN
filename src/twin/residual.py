@@ -8,12 +8,10 @@ Reuses, unmodified:
     term the reference FD solver and src/models/losses.py's own
     `physics_residual` already use).
 
-Does NOT reuse src.models.losses.physics_residual itself: that function
-implements the NON-conservative form `D * Laplacian(V)` (matching
-AlievPanfilovSolver.step(), which literally does `self.D * lap`, i.e. a
-single scalar-field multiply, not a divergence) with D taken as a constant
-per-point input rather than a differentiable function of (x, y). This
-module instead implements the physically more general conservative form
+Does NOT reuse src.models.losses.physics_residual itself: by default that
+function takes D as a constant per-point input rather than a differentiable
+function of (x, y) (it only adds the grad(D) terms when `grad_D` is passed).
+This module instead implements the physically more general conservative form
 
     div(D * grad(V)) = D*(V_xx + V_yy) + D_x*V_x + D_y*V_y
 
@@ -22,13 +20,9 @@ as the spec requires, which needs D itself to be differentiable w.r.t.
 into) `src.generators.ischemic_patch.build_circular_patch_D`'s numpy
 formula, kept numerically identical term-for-term.
 
-Note the two forms coincide only where grad(D) = 0 (i.e. away from the
-patch interface); the ischemic-reference dataset was generated with the
-non-conservative form, so a well-fit model evaluated under this module's
-residual will show a real, small, systematic bias concentrated at the
-patch interface (width `interface_width`, domain units) -- this is
-expected physics from the form mismatch, not a defect in either the
-solver or this residual.
+The reference solver (src/solvers/aliev_panfilov_fd.py) now uses the same
+conservative operator (mesh_utils.divergence_diffusion_no_flux), so the two
+agree and the exact state has zero residual up to discretisation error.
 """
 from __future__ import annotations
 

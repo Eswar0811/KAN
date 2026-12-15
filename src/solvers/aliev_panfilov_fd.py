@@ -3,7 +3,7 @@
 Governing equations (dimensionless V, W; D in the same length^2/time units as
 dx, dt):
 
-    dV/dt = D * Laplacian(V) - k*V*(V-a)*(V-1) - V*W + I_stim
+    dV/dt = div(D grad V) - k*V*(V-a)*(V-1) - V*W + I_stim
     dW/dt = eps(V, W) * ( -W - k*V*(V-a-1) )
     eps(V, W) = eps0 + mu1*W / (V + mu2)
 
@@ -19,7 +19,7 @@ from typing import Optional
 
 import numpy as np
 
-from src.solvers.mesh_utils import ischemic_patch_mask, laplacian_no_flux, left_edge_stimulus_mask
+from src.solvers.mesh_utils import divergence_diffusion_no_flux, ischemic_patch_mask, left_edge_stimulus_mask
 
 
 @dataclass
@@ -125,11 +125,11 @@ class AlievPanfilovSolver:
 
     def step(self, t: float) -> None:
         """Advance V, W by one explicit-Euler step of size dt."""
-        lap = laplacian_no_flux(self.V, self.cfg.dx, self.cfg.dx)
+        div_DgradV = divergence_diffusion_no_flux(self.V, self.D, self.cfg.dx, self.cfg.dx)
         dV_reac, dW = self._reaction(self.V, self.W)
         I_stim = self._stimulus_current(t)
 
-        dV = self.D * lap + dV_reac + I_stim
+        dV = div_DgradV + dV_reac + I_stim
 
         self.V = self.V + self.cfg.dt * dV
         self.W = self.W + self.cfg.dt * dW

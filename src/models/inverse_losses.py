@@ -4,8 +4,8 @@ recovery.
     L_total = L_physics + lambda_data * L_data + lambda_smooth * L_smooth
               + lambda_ic * L_ic + lambda_bc * L_bc
 
-Physics: PDE residual, exactly `src.models.losses.physics_residual`
-(unmodified, imported directly) -- but with `D` supplied as the *model's
+Physics: PDE residual, `src.models.losses.physics_residual` in its
+conservative div(D grad V) form (grad_D supplied from the D network) -- but with `D` supplied as the *model's
 own* `d_net(x,y)` prediction instead of a precomputed ground-truth tensor,
 so gradients flow into the conductivity network too.
 Data: sparse "electrode" MSE on V only (transmembrane-voltage-like signal;
@@ -64,11 +64,13 @@ def inverse_total_loss(
     y_d = y.clone().requires_grad_(True)
     D_pred = model.predict_D(x_d, y_d)
 
-    r_V, r_W = physics_residual(model.state_net, x, y, t, D_pred, params, stim, Lx)
-    l_physics = (r_V**2 + r_W**2).mean()
-
     dD_dx = _grad(D_pred, x_d)
     dD_dy = _grad(D_pred, y_d)
+
+    # Conservative form div(D grad V), as in Eq. (1) and src/twin/residual.py
+    # (the D_x*V_x + D_y*V_y terms are what the old D*Laplacian(V) loss omitted).
+    r_V, r_W = physics_residual(model.state_net, x, y, t, D_pred, params, stim, Lx, grad_D=(dD_dx, dD_dy))
+    l_physics = (r_V**2 + r_W**2).mean()
     l_smooth = (dD_dx**2 + dD_dy**2).mean()
 
     ic_out = model.state_net(batch["ic_x"], batch["ic_y"], batch["ic_t"])
