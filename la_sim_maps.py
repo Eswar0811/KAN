@@ -43,7 +43,12 @@ f = fib - (fib * nh).sum(1)[:, None] * nh
 f /= np.linalg.norm(f, axis=1)[:, None]
 Pn = np.eye(3)[None] - nh[:, :, None] * nh[:, None, :]
 ff = f[:, :, None] * f[:, None, :]
-D_h = SIG_F * ff + SIG_T * (Pn - ff)                    # healthy in-surface tensor
+if os.environ.get("LA_TENSOR", "B").upper() == "C":      # legacy: fibre field, 1 : 0.25 (r = 0.993)
+    D_h = SIG_F * ff + SIG_T * (Pn - ff)
+else:                                                   # default: reading B (manuscript Section 2.5, r = 0.995)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from src.data.la_atlas import tensors_inverse_in_surface
+    D_h = tensors_inverse_in_surface(np.asarray(m.points, dtype=float), tri, np.asarray(m.cell_data["diff_tensors"], dtype=float).reshape(-1, 3, 3))
 
 def stiffness(scale):
     De = D_h * scale[:, None, None]

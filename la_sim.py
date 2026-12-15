@@ -40,7 +40,16 @@ Dt_raw = m.cell_data["diff_tensors"][0].astype(float)
 scar = m.cell_data["scar"][0].astype(bool)
 at_ref = m.point_data["activation_times"].astype(float)
 at_ref_scar = m.point_data["activation_times_scar"].astype(float)
-Dt = Dt_raw / 25.0     # normalise: fibre eigenvalue 25 -> 1.0 (healthy D = 1 along fibres, 0.25 across)
+# Conductivity tensor. Default = reading B (manuscript Section 2.5): dataset in-surface tensors read as
+# inverse (metric) tensors, median fast-axis conductivity 1, anisotropy ratio capped at 4 (r = 0.995 vs the
+# dataset activation map). LA_TENSOR=A restores the legacy "diff_tensors / 25" reading (r = 0.958; do not
+# use for any reported number).
+if os.environ.get("LA_TENSOR", "B").upper() == "A":
+    Dt = Dt_raw / 25.0
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from src.data.la_atlas import tensors_inverse_in_surface
+    Dt = tensors_inverse_in_surface(m.points.astype(float), m.cells_dict["triangle"].astype(np.int64), Dt_raw)
 n, nt = len(P), len(F)
 
 # ---------------------------------------------------------------- P1 surface FEM
