@@ -1,0 +1,608 @@
+{
+ "planar_table1": {
+  "source": "results/kaggle_rerun/planar_table1/table1.json",
+  "n_seeds": 8,
+  "mean_ci95_min_max": {
+   "K_own_reference": {
+    "mean": 2.5149183915171363,
+    "lo": 2.0574494669988663,
+    "hi": 2.972387316035406,
+    "min": 2.069064167927666,
+    "max": 3.4013192489477624
+   },
+   "K_own_fixed": {
+    "mean": 21.486141688464638,
+    "lo": 19.67104738994683,
+    "hi": 23.301235986982448,
+    "min": 17.947958306446825,
+    "max": 24.530418667859443
+   },
+   "K_own_adjusted": {
+    "mean": 1.7721918801831813,
+    "lo": 1.6458214815374819,
+    "hi": 1.8985622788288807,
+    "min": 1.602912999127455,
+    "max": 1.9830149914019493
+   },
+   "K_cal_reference": {
+    "mean": 2.5149183915171363,
+    "lo": 2.0574494669988663,
+    "hi": 2.972387316035406,
+    "min": 2.069064167927666,
+    "max": 3.4013192489477624
+   },
+   "K_cal_fixed": {
+    "mean": 3.314521869673946,
+    "lo": 2.629425101646548,
+    "hi": 3.9996186377013436,
+    "min": 2.3184124582768098,
+    "max": 4.514857615179092
+   },
+   "K_cal_adjusted": {
+    "mean": 0.08890035237322012,
+    "lo": 0.057307303336793645,
+    "hi": 0.1204934014096466,
+    "min": 0.03826306605531323,
+    "max": 0.14758049575456345
+   },
+   "scan_score_reference": {
+    "mean": 5.154073253513534,
+    "lo": 4.461740567346837,
+    "hi": 5.846405939680231,
+    "min": 4.046344641458617,
+    "max": 6.42269272253407
+   },
+   "scan_score_fixed": {
+    "mean": 64.65382549724848,
+    "lo": 44.56841284391638,
+    "hi": 84.73923815058058,
+    "min": 36.118539166779335,
+    "max": 101.2285974996913
+   },
+   "scan_score_adjusted": {
+    "mean": 2.1995994652686814,
+    "lo": 2.0321550696894124,
+    "hi": 2.3670438608479505,
+    "min": 1.8905211953651875,
+    "max": 2.478830746269138
+   },
+   "Q_drop_whole": {
+    "mean": 24.345842361450195,
+    "lo": 13.04880123290114,
+    "hi": 35.64288348999925,
+    "min": 11.469063758850098,
+    "max": 47.89361572265625
+   },
+   "Q_drop_patch": {
+    "mean": 45.45282530784607,
+    "lo": 23.812527151062667,
+    "hi": 67.09312346462947,
+    "min": 20.583045959472656,
+    "max": 92.30464935302734
+   },
+   "Q_gauge": {
+    "mean": 49.45999043184518,
+    "lo": 26.22187314073304,
+    "hi": 72.69810772295732,
+    "min": 23.597392805221897,
+    "max": 99.88988169551688
+   },
+   "best_claimed_D": {
+    "mean": 0.92189453125,
+    "lo": 0.8826813137849678,
+    "hi": 0.9611077487150321,
+    "min": 0.8750312499999999,
+    "max": 1.0
+   },
+   "reference_MAE_V": {
+    "mean": 0.012115629611293068,
+    "lo": 0.011208000099491872,
+    "hi": 0.013023259123094263,
+    "min": 0.010157583289636824,
+    "max": 0.013537565493955886
+   },
+   "reference_RMSE_V": {
+    "mean": 0.027712958835226568,
+    "lo": 0.025855198490735497,
+    "hi": 0.02957071917971764,
+    "min": 0.02367579488531016,
+    "max": 0.03054976778889554
+   },
+   "reference_R2_V": {
+    "mean": 0.9964771089002018,
+    "lo": 0.9960148324367981,
+    "hi": 0.9969393853636055,
+    "min": 0.9957429100369398,
+    "max": 0.9974431447708805
+   },
+   "reference_R2_W": {
+    "mean": 0.9815902664367615,
+    "lo": 0.9793866944202623,
+    "hi": 0.9837938384532607,
+    "min": 0.9771458733178576,
+    "max": 0.9854706165970972
+   },
+   "healthy_MAE_V": {
+    "mean": 0.005210108025988666,
+    "lo": 0.004797102445901194,
+    "hi": 0.005623113606076138,
+    "min": 0.004478394673011954,
+    "max": 0.005743531331398472
+   },
+   "healthy_RMSE_V": {
+    "mean": 0.01514032923607491,
+    "lo": 0.01488641722262862,
+    "hi": 0.015394241249521202,
+    "min": 0.014818431826800586,
+    "max": 0.015550356766738084
+   }
+  },
+  "presented_field_shows_no_block": "8 of 8",
+  "reference_shows_block": "8 of 8"
+ },
+ "planar_boundary": {
+  "source": "results/kaggle_rerun/planar_boundary_longrun/boundary.json",
+  "inactive_cells_T60": 2008,
+  "inactive_share_of_patch_T60": 0.38645111624326406,
+  "inactive_cells_T150": 2008,
+  "inactive_vs_T": [
+   {
+    "T": 15.0,
+    "inactive": 3954,
+    "inside_patch": 3024,
+    "outside_patch": 930,
+    "inactive_share_of_patch": 0.581986143187067
+   },
+   {
+    "T": 20.0,
+    "inactive": 2456,
+    "inside_patch": 2456,
+    "outside_patch": 0,
+    "inactive_share_of_patch": 0.472671285604311
+   },
+   {
+    "T": 30.0,
+    "inactive": 2152,
+    "inside_patch": 2152,
+    "outside_patch": 0,
+    "inactive_share_of_patch": 0.41416474210931487
+   },
+   {
+    "T": 60.0,
+    "inactive": 2008,
+    "inside_patch": 2008,
+    "outside_patch": 0,
+    "inactive_share_of_patch": 0.38645111624326406
+   },
+   {
+    "T": 150.0,
+    "inactive": 2008,
+    "inside_patch": 2008,
+    "outside_patch": 0,
+    "inactive_share_of_patch": 0.38645111624326406
+   }
+  ],
+  "D_95pct_of_block_remains_up_to": 0.0003784800637907108,
+  "D_every_cell_activates_from": 0.005606766959850692,
+  "grid_check_T30_share_of_patch": {
+   "0.15": 0.41416474210931487,
+   "0.075": 0.37739122054642704,
+   "0.0375": 0.360683781276729
+  }
+ },
+ "section_3_5": {
+  "source": "results/kaggle_rerun2/section35_figs/_newfig_numbers.json",
+  "collapse_fold": 420.79201396201773,
+  "best_conductivity": 1.0,
+  "residual_naive": 0.0908921627412877,
+  "residual_min": 0.0002160025849480403,
+  "blocked_cells": 4038
+ },
+ "inverse_solver": {
+  "source": "results/kaggle_rerun/inverse_true_vs_alternative/summary.json",
+  "n_seeds": 6,
+  "true_iou_mean": 0.6073325159815567,
+  "true_iou_min": 0.5427664001752273,
+  "true_iou_max": 0.7003650214251707,
+  "true_iou_per_seed": [
+   0.5812802339970751,
+   0.7003650214251707,
+   0.6015977770059048,
+   0.5867075906032345,
+   0.6312780726827276,
+   0.5427664001752273
+  ],
+  "alternative_iou_mean": 0.0,
+  "alternative_iou_per_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean_relative_conductivity_error_true_field": null,
+  "mean_relative_conductivity_error_alternative_field": null
+ },
+ "fenton_karma": {
+  "source": "results/kaggle_rerun2/planar_second_model/fk_family.json",
+  "T": 120.0,
+  "true": {
+   "inactive_patch_cells": 1758,
+   "inactive_total": 1758,
+   "patch_cells": 5196
+  },
+  "blocked_cells": 1758,
+  "remote_rms_pct_of_true_total": {
+   "0.05": 0.005174328520569728,
+   "0.1": 0.015672594141038953,
+   "0.2": 0.05798557604320318,
+   "0.4": 0.33421743186519637,
+   "0.7": 1.1183748595341017,
+   "1.0": 1.8377865645449685
+  }
+ },
+ "geometries_seed0": {
+  "source": "results/kaggle_rerun2/planar_geometry_sweep/geometries.json",
+  "note": "single twin seed (0); rule = some cells inside the patch inactive at T=60; the T=15 label is kept as a column only",
+  "four_paper_geometries": {
+   "large_central": {
+    "radius": 0.32,
+    "centre_x": 0.5,
+    "classification": "conduction_block",
+    "inactive_in_patch_T60": 2008,
+    "inactive_share_of_patch_T60": 0.38645111624326406,
+    "K_own_reference": 2.142210961571547,
+    "K_own_fixed": 17.947958306446825,
+    "K_own_adjusted": 1.7456212375343099,
+    "K_cal_fixed": 2.7022262253920544,
+    "K_cal_adjusted": 0.12753938269402856,
+    "Q_drop_whole": 11.469063758850098,
+    "Q_drop_patch": 20.583045959472656,
+    "Q_gauge": 23.597392805221897,
+    "best_claimed_D": 0.8750312499999999
+   },
+   "small_central": {
+    "radius": 0.28,
+    "centre_x": 0.5,
+    "classification": "slowed_conduction",
+    "inactive_in_patch_T60": 1268,
+    "inactive_share_of_patch_T60": 0.3185929648241206,
+    "K_own_reference": 3.4050279374725148,
+    "K_own_fixed": 15.064921640962956,
+    "K_own_adjusted": 1.541708847556134,
+    "K_cal_fixed": 3.2740089934445327,
+    "K_cal_adjusted": 0.15843084326165222,
+    "Q_drop_whole": 9.614706993103027,
+    "Q_drop_patch": 21.105459213256836,
+    "Q_gauge": 24.79885666410948,
+    "best_claimed_D": 0.8750312499999999
+   },
+   "large_offset": {
+    "radius": 0.32,
+    "centre_x": 0.4,
+    "classification": "slowed_conduction",
+    "inactive_in_patch_T60": 2002,
+    "inactive_share_of_patch_T60": 0.38589051657671547,
+    "K_own_reference": 2.5306611293874064,
+    "K_own_fixed": 12.605173956925029,
+    "K_own_adjusted": 1.5087628686334826,
+    "K_cal_fixed": 2.13679921208038,
+    "K_cal_adjusted": 0.11673406997728351,
+    "Q_drop_whole": 10.442476272583008,
+    "Q_drop_patch": 18.420595169067383,
+    "Q_gauge": 21.219627394511665,
+    "best_claimed_D": 0.8750312499999999
+   },
+   "small_offset": {
+    "radius": 0.29,
+    "centre_x": 0.43,
+    "classification": "slowed_conduction",
+    "inactive_in_patch_T60": 1436,
+    "inactive_share_of_patch_T60": 0.33677298311444653,
+    "K_own_reference": 2.1397389740884614,
+    "K_own_fixed": 13.225642069609966,
+    "K_own_adjusted": 1.4800295122466982,
+    "K_cal_fixed": 1.8014790555887508,
+    "K_cal_adjusted": 0.09634301278756888,
+    "Q_drop_whole": 9.250572204589844,
+    "Q_drop_patch": 18.02256965637207,
+    "Q_gauge": 21.83773168508699,
+    "best_claimed_D": 0.8750312499999999
+   }
+  },
+  "ranges_over_four": {
+   "K_cal_adjusted": [
+    0.09634301278756888,
+    0.15843084326165222
+   ],
+   "Q_drop_whole": [
+    9.250572204589844,
+    11.469063758850098
+   ],
+   "Q_gauge": [
+    21.219627394511665,
+    24.79885666410948
+   ]
+  },
+  "other_candidates": {
+   "r0.20_central": {
+    "radius": 0.2,
+    "centre_x": 0.5,
+    "inactive_in_patch_T60": 308,
+    "classification": "slowed_conduction"
+   },
+   "r0.12_central": {
+    "radius": 0.12,
+    "centre_x": 0.5,
+    "inactive_in_patch_T60": 0,
+    "classification": "slowed_conduction"
+   },
+   "r0.20_offset0.4": {
+    "radius": 0.2,
+    "centre_x": 0.4,
+    "inactive_in_patch_T60": 302,
+    "classification": "slowed_conduction"
+   },
+   "r0.32_x0.30": {
+    "radius": 0.32,
+    "centre_x": 0.3,
+    "inactive_in_patch_T60": 2012,
+    "classification": "stimulus_failed_to_propagate"
+   },
+   "r0.32_x0.25": {
+    "radius": 0.32,
+    "centre_x": 0.25,
+    "inactive_in_patch_T60": 2008,
+    "classification": "stimulus_failed_to_propagate"
+   },
+   "r0.28_x0.30": {
+    "radius": 0.28,
+    "centre_x": 0.3,
+    "inactive_in_patch_T60": 1282,
+    "classification": "slowed_conduction"
+   }
+  }
+ },
+ "atrium_tensor_B": {
+  "source": "results/kaggle_rerun2/atrium_la_sim/summary.json",
+  "pearson_vs_dataset": 0.9949191543250195,
+  "spearman_vs_dataset": 0.9951028527093487,
+  "total_activation_true": 17.488,
+  "total_activation_healthy_alternative": 16.86,
+  "K_own": {
+   "clean": 4.633437329067794,
+   "naive": 716.5322592548948,
+   "forgery": 1.2809632241226332
+  },
+  "K_cal": {
+   "clean": 4.633437329067794,
+   "naive": 688.871636711524,
+   "forgery": 1.23151361487372
+  },
+  "Q_drop_in_scar": 559.3698911580132,
+  "Q_drop_whole": 32.651882332023604,
+  "Q_gauge": 559.3698911580132,
+  "best_reported_scar_conductivity": 1.0,
+  "inactive_scar_nodes_true": 246,
+  "inactive_scar_nodes_alternative": 0,
+  "egm_scar_pearson_r": 0.7111144813020662,
+  "egm_remote_pearson_r": 0.9996067356831377,
+  "egm_scar_amplitude_ratio": 2.722009078176553,
+  "egm_scar_relative_L2": 1.525504352324849,
+  "mesh": {
+   "nodes": 8843,
+   "triangles": 17444,
+   "area_mm2": 8710.173554145498,
+   "mean_edge_mm": 1.0861920857592535,
+   "scar_triangles": 558,
+   "scar_area_mm2": 266.50673963140696,
+   "scar_nodes": 314,
+   "interior_scar_nodes": 246,
+   "pacing_node": 5582,
+   "stim_nodes": 80
+  }
+ },
+ "atrium_scar_conduction_velocity": {
+  "source": "results/kaggle_rerun2/atrium_la_sim/summary.json (fields.npz, act_heal) with la_sim_maps.py's cv_field formula; not a rerun of la_sim_maps.py",
+  "median_cv_scar_over_healthy_tissue_for_healthy_alternative": 0.8032472267082454,
+  "true_scar_elements_with_finite_activation": "11 / 558"
+ },
+ "slow_family_solver": {
+  "source": "results/kaggle_rerun2/atrium_slow_conduction/summary.json + atrium_family.npz (remote percentages re-derived on the agreed definition: non-scar nodes >= 5 mm from the scar, divided by the healthy total)",
+  "K_own_true_scar": 4.633437329067794,
+  "t_healthy_total": 16.86,
+  "t_true_total": 17.488,
+  "by_b": {
+   "0.05": {
+    "K_own": 24.641289576253637,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 0.467528274614626,
+    "remote_rms_pct_of_true_total": 0.4507391760065527,
+    "egm_ptp_ratio_vs_true": 0.7453279602929617,
+    "egm_downslope_ratio_vs_true": 0.7311274395545629
+   },
+   "0.1": {
+    "K_own": 13.723591895561766,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 0.6267535254234619,
+    "remote_rms_pct_of_true_total": 0.6042465941582551,
+    "egm_ptp_ratio_vs_true": 0.9416674903790708,
+    "egm_downslope_ratio_vs_true": 1.6235072128905852
+   },
+   "0.2": {
+    "K_own": 7.012195189382881,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 0.6442792145495564,
+    "remote_rms_pct_of_true_total": 0.6211429298550732,
+    "egm_ptp_ratio_vs_true": 1.0585917701616379,
+    "egm_downslope_ratio_vs_true": 2.6215546726315604
+   },
+   "0.4": {
+    "K_own": 3.7228571130749812,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 0.3986390979877507,
+    "remote_rms_pct_of_true_total": 0.3843238330325639,
+    "egm_ptp_ratio_vs_true": 1.4878297706228254,
+    "egm_downslope_ratio_vs_true": 4.399296488500551
+   },
+   "0.7": {
+    "K_own": 2.0280691852524995,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 1.2299712519473187,
+    "remote_rms_pct_of_true_total": 1.185802567922678,
+    "egm_ptp_ratio_vs_true": 2.18508013861443,
+    "egm_downslope_ratio_vs_true": 6.704830262974225
+   },
+   "1.0": {
+    "K_own": 1.2809632241226332,
+    "inactive_scar_nodes": 0,
+    "remote_rms_pct_of_HEALTHY_total": 2.050745349722791,
+    "remote_rms_pct_of_true_total": 1.9771023900003581,
+    "egm_ptp_ratio_vs_true": 2.722009078176553,
+    "egm_downslope_ratio_vs_true": 8.429949219775052
+   }
+  }
+ },
+ "probe_budget_PROVISIONAL": {
+  "source": "results/kaggle_rerun2/probe_budget/probe_budget.json",
+  "status": "provisional: no held-out test, 200 random draws, normalised by the scarred total",
+  "rows": [
+   {
+    "sigma_frac": 0.01,
+    "b": 0.05,
+    "random_near": 65,
+    "random_any": null,
+    "best_oracle": 11,
+    "best_heldout": 12,
+    "max_abs_delta_pct": 1.6468435498627647,
+    "rms_delta_pct": 0.47607112393690165
+   },
+   {
+    "sigma_frac": 0.01,
+    "b": 0.1,
+    "random_near": 28,
+    "random_any": 190,
+    "best_oracle": 7,
+    "best_heldout": 7,
+    "max_abs_delta_pct": 1.8526989935956077,
+    "rms_delta_pct": 0.6370714331370873
+   },
+   {
+    "sigma_frac": 0.01,
+    "b": 0.2,
+    "random_near": 26,
+    "random_any": 180,
+    "best_oracle": 7,
+    "best_heldout": 29,
+    "max_abs_delta_pct": 1.9213174748398871,
+    "rms_delta_pct": 0.6528349282339146
+   },
+   {
+    "sigma_frac": 0.01,
+    "b": 0.4,
+    "random_near": 28,
+    "random_any": null,
+    "best_oracle": 2,
+    "best_heldout": 2,
+    "max_abs_delta_pct": 2.9734675205855523,
+    "rms_delta_pct": 0.44561153811787946
+   },
+   {
+    "sigma_frac": 0.01,
+    "b": 0.7,
+    "random_near": 10,
+    "random_any": 45,
+    "best_oracle": 1,
+    "best_heldout": 1,
+    "max_abs_delta_pct": 7.433668801463865,
+    "rms_delta_pct": 1.284163153331556
+   },
+   {
+    "sigma_frac": 0.01,
+    "b": 1.0,
+    "random_near": 7,
+    "random_any": 20,
+    "best_oracle": 1,
+    "best_heldout": 1,
+    "max_abs_delta_pct": 10.452881976212266,
+    "rms_delta_pct": 2.09865346468834
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 0.05,
+    "random_near": null,
+    "random_any": null,
+    "best_oracle": null,
+    "best_heldout": null,
+    "max_abs_delta_pct": 1.6468435498627647,
+    "rms_delta_pct": 0.47607112393690165
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 0.1,
+    "random_near": null,
+    "random_any": null,
+    "best_oracle": null,
+    "best_heldout": null,
+    "max_abs_delta_pct": 1.8526989935956077,
+    "rms_delta_pct": 0.6370714331370873
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 0.2,
+    "random_near": null,
+    "random_any": null,
+    "best_oracle": null,
+    "best_heldout": null,
+    "max_abs_delta_pct": 1.9213174748398871,
+    "rms_delta_pct": 0.6528349282339146
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 0.4,
+    "random_near": null,
+    "random_any": null,
+    "best_oracle": null,
+    "best_heldout": null,
+    "max_abs_delta_pct": 2.9734675205855523,
+    "rms_delta_pct": 0.44561153811787946
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 0.7,
+    "random_near": 160,
+    "random_any": null,
+    "best_oracle": 8,
+    "best_heldout": 8,
+    "max_abs_delta_pct": 7.433668801463865,
+    "rms_delta_pct": 1.284163153331556
+   },
+   {
+    "sigma_frac": 0.04,
+    "b": 1.0,
+    "random_near": 50,
+    "random_any": null,
+    "best_oracle": 3,
+    "best_heldout": 3,
+    "max_abs_delta_pct": 10.452881976212266,
+    "rms_delta_pct": 2.09865346468834
+   }
+  ],
+  "worst_case": [
+   {
+    "sigma_frac": 0.01,
+    "m_minimax_all_slow_alternatives": 15
+   },
+   {
+    "sigma_frac": 0.04,
+    "m_minimax_all_slow_alternatives": null
+   }
+  ]
+ },
+ "_pending": [
+  "inverse_solver.mean_relative_conductivity_error_*: not stored in the first Kaggle run; the script now records D_rel_err_mean = mean|D_pred-D_true|/D_healthy. Rerun inverse_true_vs_alternative.py on Kaggle (seeds 0-5). The old printed values were 0.416 / 0.635; their exact definition is not recorded, so confirm it matches.",
+  "probe_budget: provisional until Phase 3 (held-out test, 500+ draws, false-alarm check, healthy-total normalisation).",
+  "slow_family_solver: rerun scripts/atrium_slow_conduction.py on Kaggle so the saved summary.json carries the healthy-total columns natively (values here are re-derived from the saved arrays and agree with the guide to the last digit)."
+ ]
+}

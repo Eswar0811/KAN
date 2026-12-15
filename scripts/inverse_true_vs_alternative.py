@@ -45,7 +45,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from src.generators.ischemic_patch import circular_patch_mask  # noqa: E402
+from src.generators.ischemic_patch import build_circular_patch_D, circular_patch_mask  # noqa: E402
 from src.models.inverse_losses import InverseLossWeights, inverse_total_loss  # noqa: E402
 from src.models.inverse_pinn import InverseRecoveryModel  # noqa: E402
 from src.security.forgery import load_reference  # noqa: E402
@@ -64,7 +64,7 @@ def iou(a: np.ndarray, b: np.ndarray) -> float:
     return float((a & b).sum() / u) if u else 0.0
 
 
-def train_and_score(ref, seed: int, steps: int, label: str, true_patch: np.ndarray, D_healthy: float) -> dict:
+def train_and_score(ref, seed: int, steps: int, label: str, true_patch: np.ndarray, D_healthy: float, D_true: np.ndarray) -> dict:
     g, dx = ref.grid_size, ref.dx
     domain = Domain(Lx=ref.L, Ly=ref.L, T=ref.T)
     params, stim = AlievPanfilovParams(**CFG["model_params"]), StimulusProtocol(**CFG["stimulus"])
@@ -104,7 +104,11 @@ def train_and_score(ref, seed: int, steps: int, label: str, true_patch: np.ndarr
         D_pred = model.predict_D_grid(g, g, domain.Lx, domain.Ly, device=DEVICE).cpu().numpy()
     pred_patch = D_pred < CFG["evaluation"]["ischemic_threshold_frac"] * D_healthy
     return {"patch_iou": iou(pred_patch, true_patch), "D_in_patch_mean": float(D_pred[true_patch].mean()),
-            "D_outside_mean": float(D_pred[~true_patch].mean()), "predicted_ischemic_cells": int(pred_patch.sum()),
+            "D_outside_mean": float(D_pred[~true_patch].mean()),
+            # mean over the grid of |D_pred - D_true| / D_healthy, D_true = the TRUE ischemic conductivity map
+            # (for the alternative field this measures how far the recovered map is from the real tissue)
+            "D_rel_err_mean": float(np.mean(np.abs(D_pred - D_true)) / D_healthy),
+            "predicted_ischemic_cells": int(pred_patch.sum()),
             "train_seconds": time.time() - t0}
 
 
@@ -115,6 +119,8 @@ def aggregate() -> None:
     s = {"n_seeds": len(rows), "seeds": [r["seed"] for r in rows],
          "true_iou_mean": float(np.mean([r["true"]["patch_iou"] for r in rows])),
          "alternative_iou_mean": float(np.mean([r["alternative"]["patch_iou"] for r in rows])),
+         "true_D_rel_err_mean": float(np.mean([r["true"]["D_rel_err_mean"] for r in rows])) if "D_rel_err_mean" in rows[0]["true"] else None,
+         "alternative_D_rel_err_mean": float(np.mean([r["alternative"]["D_rel_err_mean"] for r in rows])) if "D_rel_err_mean" in rows[0]["alternative"] else None,
          "true_iou": [r["true"]["patch_iou"] for r in rows], "alternative_iou": [r["alternative"]["patch_iou"] for r in rows]}
     (OUT_DIR / "summary.json").write_text(json.dumps(s, indent=2))
     print(json.dumps(s, indent=2))
@@ -142,9 +148,11 @@ def main() -> None:
     ref_h = load_reference(HEALTHY_DIR, metadata_source=ISCHEMIC_DIR / "metadata.json")
     d = ref_i.diffusion
     patch = circular_patch_mask(ref_i.grid_size, ref_i.dx, d["patch_radius"], *d["patch_center"])
+    D_true = build_circular_patch_D(ref_i.grid_size, ref_i.dx, d["healthy_D"], d["ischemic_D"], d["patch_radius"],
+                                    d["patch_center"][0], d["patch_center"][1], d["interface_width"])
     res = {"seed": args.seed, "steps": args.steps, "operator": "div(D grad V) (physics_residual with grad_D)",
-           "true": train_and_score(ref_i, args.seed, args.steps, "true", patch, d["healthy_D"]),
-           "alternative": train_and_score(ref_h, args.seed, args.steps, "alternative", patch, d["healthy_D"])}
+           "true": train_and_score(ref_i, args.seed, args.steps, "true", patch, d["healthy_D"], D_true),
+           "alternative": train_and_score(ref_h, args.seed, args.steps, "alternative", patch, d["healthy_D"], D_true)}
     out = OUT_DIR / (f"seed{args.seed}.json" if args.steps == CFG["trainer"]["max_epochs_adam"] else f"smoke_seed{args.seed}.json")
     out.write_text(json.dumps(res, indent=2))
     print(f"seed {args.seed}: patch IoU true {res['true']['patch_iou']:.3f}, alternative {res['alternative']['patch_iou']:.3f}  -> {out}")

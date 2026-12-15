@@ -11,7 +11,8 @@ Per b it records
   * K_own: residual contrast (scar / annulus) of the state under its own conductivity, with the
     independent-discretisation residual (consistent mass, central time difference),
   * remote activation-time difference vs the true activation map: RMS over non-scar nodes at least
-    5 mm from the scar, as a percentage of the true total activation time,
+    5 mm from the scar, as a percentage of the HEALTHY total activation time (the b = 1.0 field, 16.86;
+    the older percentage of the scarred total is kept as *_of_true_total),
   * lesion electrogram at a scar probe: peak-to-peak amplitude ratio and the steepest-downslope
     ratio against the true-scar electrogram, plus an amplitude score |ln ratio| (0 = perfect).
 Everything is solver output, no neural twins (neural twins at b = 0.2 and 0.4 are a separate step).
@@ -182,27 +183,36 @@ def main() -> None:
         rows.append({
             "b": b, "inactive_scar_nodes": int((~np.isfinite(act_b) & scar_nodes).sum()),
             "K_own": float(r[scar_nodes].mean() / r[ring].mean()),
-            "remote_AT_rms_pct_of_total": float(100 * np.sqrt(np.mean(dat ** 2)) / t_full),
-            "remote_AT_mean_abs_pct": float(100 * np.mean(np.abs(dat)) / t_full), "n_remote": int(both.sum()),
+            "_rms": float(np.sqrt(np.mean(dat ** 2))), "_mabs": float(np.mean(np.abs(dat))), "n_remote": int(both.sum()),
             "egm_ptp_ratio_vs_true": ptp_b / ptp_t, "egm_amplitude_score_abs_ln": float(abs(np.log(ptp_b / ptp_t))),
             "egm_downslope_ratio_vs_true": down_b / down_t, "egm_downslope_score_abs_ln": float(abs(np.log(down_b / down_t))),
         })
         print(rows[-1], flush=True)
 
+    # remote differences as a percentage of the healthy total activation time (agreed definition), and of the
+    # scarred total (older definition, kept for comparison)
+    t_heal = float(np.nanmax(acts[1.0])) if 1.0 in acts else float("nan")
+    for r in rows:
+        rms, mabs = r.pop("_rms"), r.pop("_mabs")
+        r["remote_AT_rms_pct_of_healthy_total"] = 100 * rms / t_heal
+        r["remote_AT_mean_abs_pct_of_healthy_total"] = 100 * mabs / t_heal
+        r["remote_AT_rms_pct_of_true_total"] = 100 * rms / t_full
+        r["remote_AT_mean_abs_pct_of_true_total"] = 100 * mabs / t_full
+
     # true-scar reference row
     win0 = (max(STIM_T + 1.0, (t_scar_arr or 0) - 2.0), t_full + 2.0)
     r0 = residual(V_t, W_t, K_t, win0)
-    summary = {"T": T_END, "t_full_true": t_full, "tensor": "reading B (inverse in-surface, ratio capped at 4)",
+    summary = {"T": T_END, "t_full_true": t_full, "t_full_healthy": t_heal, "tensor": "reading B (inverse in-surface, ratio capped at 4)",
                "true_scar": {"inactive_scar_nodes": int((~np.isfinite(act_t) & scar_nodes).sum()),
                              "K_own": float(r0[scar_nodes].mean() / r0[ring].mean()),
                              "egm_ptp": ptp_t, "egm_downslope": down_t},
                "family": rows, "n_nodes": n, "n_scar_nodes": int(scar_nodes.sum()), "n_remote_nodes": int(remote.sum()),
-               "remote_definition": "non-scar nodes >= 5 mm from any scar node",
+               "remote_definition": "non-scar nodes >= 5 mm from any scar node, divided by the healthy total activation time",
                "note": "Electrogram scores use |ln(ratio)| and are noise-free; the guide's amplitude score is defined differently."}
     suffix = "_quick" if args.quick else ""
     (OUT / f"summary{suffix}.json").write_text(json.dumps(summary, indent=1))
     np.savez_compressed(OUT / f"atrium_family{suffix}.npz", P=P * SCALE, scar_nodes=scar_nodes, remote=remote, ring=ring,
-                        d_scar=d_scar * SCALE, act_true=act_t, t_full=t_full, bs=np.array(bs),
+                        d_scar=d_scar * SCALE, act_true=act_t, t_full=t_full, t_healthy=t_heal, bs=np.array(bs),
                         **{f"act_b{b}": a for b, a in acts.items()})
     print("wrote", OUT)
 

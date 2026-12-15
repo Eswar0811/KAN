@@ -3,10 +3,11 @@
 
 For each candidate (patch radius, patch centre x) it
   1. simulates the ischemic field with the corrected FD solver (configs/ischemic_patch.yaml settings, T = 15),
-  2. classifies the wave/patch interaction (verify_conduction_block) - anything other than
-     "conduction_block" is REJECTED and listed with its reason,
+  2. records the old T = 15 label of verify_conduction_block (kept as a column only: it is a snapshot in time and
+     the corrected wave reaches the far side sooner), and applies the agreed rule: a geometry is a block when some cells
+     inside the patch are still inactive at T = 60,
   3. counts never-activating cells at T = 60 (complete activation) and their share of the patch,
-  4. for accepted geometries, fits the reference twin and scores K_own / K_cal / Q / disc scan with the
+  4. for every geometry with an inactive core, fits the reference twin and scores K_own / K_cal / Q / disc scan with the
      same code as scripts/planar_table1.py (seed 0 by default; the healthy twin is shared).
 
 Candidates include the four accepted geometries of the paper (radius 0.32/0.28/0.29, centre 0.50/0.40/0.43),
@@ -104,8 +105,9 @@ def main() -> None:
                "persistent_core": has_core,
                "inactive_cells_T60": int((~ever60).sum()), "inactive_in_patch_T60": int((~ever60 & patch).sum()),
                "patch_cells": int(patch.sum()), "inactive_share_of_patch_T60": float((~ever60 & patch).sum() / patch.sum()),
-               "status": ("accepted" if ver["block_verified"] else "REJECTED by the T=15 check: " + ver["classification"])
-                         + ("" if has_core else "; no inactive core at T=60")}
+               "t15_label": ver["classification"],
+               # agreed rule: a block = some cells inside the patch are still inactive at T = 60
+               "status": "block (inactive core at T=60)" if has_core else "no block (all cells activate by T=60)"}
         if has_core:
             if ref_h is None:
                 ref_h = load_reference(t1.HEALTHY_DIR, metadata_source=t1.ISCHEMIC_DIR / "metadata.json")
@@ -121,13 +123,13 @@ def main() -> None:
     suffix = "_quick" if args.quick else ""
     (OUT / f"geometries{suffix}.json").write_text(json.dumps(rows, indent=1))
     md = ["# Patch geometries (corrected equation, seed %d)" % args.seed, "",
-          "| geometry | radius | centre x | status (T=15 check) | inactive cells T=60 (share of patch) | K_own ref / fixed / adjusted | Q_drop whole | healthy twin shows no block |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+          "| geometry | radius | centre x | block at T=60 | old T=15 label | inactive cells T=60 (share of patch) | K_own ref / fixed / adjusted | Q_drop whole | healthy twin shows no block |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         k = (f"{r['K_own_reference']:.2f} / {r['K_own_fixed']:.2f} / {r['K_own_adjusted']:.2f}" if "K_own_fixed" in r else "-")
         q = f"{r['Q_drop_whole']:.1f}" if "Q_drop_whole" in r else "-"
         nb = str(not r["block_presented_by_healthy"]) if "block_presented_by_healthy" in r else "-"
-        md.append(f"| {r['tag']} | {r['radius']} | {r['centre_x']} | {r['status']} | {r['inactive_in_patch_T60']} "
+        md.append(f"| {r['tag']} | {r['radius']} | {r['centre_x']} | {r['status']} | {r['t15_label']} | {r['inactive_in_patch_T60']} "
                   f"({100 * r['inactive_share_of_patch_T60']:.0f}%) | {k} | {q} | {nb} |")
     (OUT / f"geometries{suffix}.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
