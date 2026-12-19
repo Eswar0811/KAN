@@ -27,6 +27,7 @@ SOURCES = {
     "atria10.json": "phase4-ten-atria: phase4_atria.json",
     "atria_loader.json": "phase4-ten-atria: la_atria.json",
     "geometries.json": "notebooka5e38a1121 (part 3): planar_geometry_sweep/geometries.json (T=60 rule, 8 seeds)",
+    "section35.json": "notebookb4eb22aa7f: section35_figs/_newfig_numbers.json (421-fold)",
     "fk.json": "notebookb4eb22aa7f: planar_second_model/fk_family.json",
     "noise.json": "notebooka138154bb5: noise_robustness/summary.json",
     "mismatch.json": "notebooka138154bb5: mismatch_fix/summary.json",

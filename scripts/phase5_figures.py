@@ -416,9 +416,21 @@ def table1():
             for lab, k in (("K_own", "K_own"), ("K_cal", "K_cal"), ("Scan score", "scan_score"))]
     write_table("Table1a_planar", f"Planar tissue, {t['n_seeds']} seeds, mean [95% interval]",
                 ["Quantity", "Reference", "Alternative, fixed", "Alternative, adjusted"], rows)
-    other = [["Q_drop, whole domain", ci(t["Q_drop_whole"])], ["Q_drop, patch", ci(t["Q_drop_patch"])],
+    bnd, s35, fk = bd["boundary"], load("section35.json"), load("fk.json")
+    fam = {str(r["b"]): r for r in fk["family"]}
+    other = [["Reference twin, V: MAE; RMSE; R\u00b2 (V / W)",
+              f"{t['reference_MAE_V']['mean']:.4f}; {t['reference_RMSE_V']['mean']:.4f}; {t['reference_R2_V']['mean']:.4f} / {t['reference_R2_W']['mean']:.3f}"],
+             ["Presented field shows no block", t["presented_field_shows_no_block"]],
+             ["Q_drop, whole domain", ci(t["Q_drop_whole"])], ["Q_drop, patch", ci(t["Q_drop_patch"])],
              ["Q_gauge", ci(t["Q_gauge"])], ["Adjusted conductivity", f"{t['best_claimed_D']['mean']:.3f}"],
-             ["Inactive cells at T = 60", f"{[r['inactive'] for r in bd['inactive_vs_T'] if r['T'] == 60][0]:,}"]]
+             ["Inactive cells at T = 60 (share of the patch)", f"{[r['inactive'] for r in bd['inactive_vs_T'] if r['T'] == 60][0]:,} "
+              f"({100 * [r['inactive_share_of_patch'] for r in bd['inactive_vs_T'] if r['T'] == 60][0]:.0f}%)"],
+             ["95% of the block remains up to (conductivity in the patch)", f"{bnd['D_c_q0.95']:.2e}"],
+             ["Every cell activates from", f"{bnd['D_all_activate']:.2e}"],
+             ["Section 3.5 residual reduction", f"{s35['collapse']:.0f}-fold, at conductivity {s35['D_opt']:g}"],
+             ["Fenton\u2013Karma blocked cells", f"{fk['true']['inactive_patch_cells']:,}"],
+             ["Fenton\u2013Karma remote difference, b = 0.2 / healthy (b = 1.0)",
+              f"{fam['0.2']['remote_AT_rms_pct_of_total']:.3f}% / {fam['1.0']['remote_AT_rms_pct_of_total']:.2f}%"]]
     for k, lab in (("n_seeds", "seeds"), ("true_iou_mean", "scar overlap (IoU), true field"),
                    ("alternative_iou_mean", "scar overlap (IoU), alternative field"),
                    ("true_d_relative_error_mean", "relative L2 error of conductivity map (d_relative_error), true field"),
