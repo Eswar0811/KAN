@@ -134,6 +134,15 @@ w("**3.8 Baselines.**\n")
 w(f"> A conductivity sweep on the alternative twin selected the reported conductivity and left a residual contrast near 1 (b = 0.2: {sweep['mlp']['0.2']:.2f}, {sweep['chebykan']['0.2']:.2f}, {sweep['bspline_kan']['0.2']:.2f}; "
   f"b = 0.4: {sweep['mlp']['0.4']:.2f}, {sweep['chebykan']['0.4']:.2f}, {sweep['bspline_kan']['0.4']:.2f} for the three networks), so it accepts the wrong twin. "
   f"A seed ensemble agreed on which nodes activate for {100 * min(unan):.0f}% to {100 * max(unan):.0f}% of nodes. [Table S in the supplement.]\n")
+EN = P["phase4_enkf"]
+sp = {(x["placement"], x["probes"], x["noise_pct"]): x["separated"] for x in EN["block_vs_b012_separated"]}
+w("> An ensemble Kalman calibration of one scar conductivity from remote activation times (ES-MDA, 1000 members, 8 assimilation steps; not a reproduction of Mamajiwala 2026) "
+  "returned a 95% interval that contained both near-block and slow conduction whenever few probes or high noise were used: with 15 probes the median interval ran from about "
+  f"{EN['conditions'][0]['ci95_b_median'][0]:.1e} to {EN['conditions'][0]['ci95_b_median'][1]:.2f} of healthy conductivity at 1% timing error. "
+  f"The interval for block data separated from the interval for slow conduction (b = 0.12) in {sum(sp.values())} of {len(sp)} conditions: 100 probes near the scar at 1% error, 1,303 near-scar probes at 1% and 2%, "
+  "and all remote nodes at 1%, 2% and 4%. Random probes needed thousands of nodes. The calibration used the same forward model that generated the data, so these are best-case figures. "
+  "The intervals are also overconfident when data are plentiful (coverage of the true value was 0.40 for b = 0.35 with all nodes at 1% error). "
+  f"[Interpolation emulator error was at most {EN['emulator_max_rms_pct_of_healthy_total']:.3f}% of the healthy total; table in the supplement.]\n")
 w("**3.9 Scar size (supplement).** Smaller scars give smaller remote differences "
   f"(b = 0.4: {sc['L1_r0.6']['remote_pct_b04']:.2f}% at {sc['L1_r0.6']['radius_mm']:.1f} mm radius against {sc['original']['remote_pct_b04']:.2f}% at {sc['original']['radius_mm']:.1f} mm); radius, not the size label, should be compared.\n")
 w("**3.10 Second ionic model, noise and conductivity mismatch (supplement).** "
