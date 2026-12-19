@@ -1,0 +1,57 @@
+{'tag': 'large_central', 'radius': 0.32, 'centre_x': 0.5, 'status': 'block (inactive core at T=60)', 't15_label': 'conduction_block', 'inactive_in_patch_T60': 2008}
+{'tag': 'small_central', 'radius': 0.28, 'centre_x': 0.5, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 1268}
+{'tag': 'large_offset', 'radius': 0.32, 'centre_x': 0.4, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 2002}
+{'tag': 'small_offset', 'radius': 0.29, 'centre_x': 0.43, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 1436}
+{'tag': 'r0.20_central', 'radius': 0.2, 'centre_x': 0.5, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 308}
+{'tag': 'r0.12_central', 'radius': 0.12, 'centre_x': 0.5, 'status': 'no block (all cells activate by T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 0}
+{'tag': 'r0.20_offset0.4', 'radius': 0.2, 'centre_x': 0.4, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 302}
+{'tag': 'r0.32_x0.30', 'radius': 0.32, 'centre_x': 0.3, 'status': 'block (inactive core at T=60)', 't15_label': 'stimulus_failed_to_propagate', 'inactive_in_patch_T60': 2012}
+{'tag': 'r0.32_x0.25', 'radius': 0.32, 'centre_x': 0.25, 'status': 'block (inactive core at T=60)', 't15_label': 'stimulus_failed_to_propagate', 'inactive_in_patch_T60': 2008}
+{'tag': 'r0.28_x0.30', 'radius': 0.28, 'centre_x': 0.3, 'status': 'block (inactive core at T=60)', 't15_label': 'slowed_conduction', 'inactive_in_patch_T60': 1282}
+[04:56:00]   fitted ischemic_large_central seed=0: data loss 0.000890 (23s)
+[04:56:22]   fitted healthy seed=0: data loss 0.000234 (23s)
+[large_central seed 0] K_own ref/fixed/adj 2.14/17.95/1.75 (53s)
+[04:56:51]   fitted ischemic_large_central seed=1: data loss 0.000875 (23s)
+[04:57:14]   fitted healthy seed=1: data loss 0.000214 (23s)
+[large_central seed 1] K_own ref/fixed/adj 2.23/20.67/1.95 (51s)
+[04:57:43]   fitted ischemic_large_central seed=2: data loss 0.000835 (23s)
+[04:58:05]   fitted healthy seed=2: data loss 0.000262 (23s)
+[large_central seed 2] K_own ref/fixed/adj 3.40/20.54/1.63 (52s)
+[04:58:34]   fitted ischemic_large_central seed=3: data loss 0.000806 (23s)
+[04:58:57]   fitted healthy seed=3: data loss 0.000232 (23s)
+[large_central seed 3] K_own ref/fixed/adj 3.32/24.53/1.67 (52s)
+[04:59:26]   fitted ischemic_small_central seed=0: data loss 0.000771 (23s)
+[small_central seed 0] K_own ref/fixed/adj 3.41/15.06/1.54 (29s)
+[04:59:54]   fitted ischemic_small_central seed=1: data loss 0.001121 (23s)
+[small_central seed 1] K_own ref/fixed/adj 3.21/17.34/1.71 (29s)
+[05:00:23]   fitted ischemic_small_central seed=2: data loss 0.000869 (23s)
+[small_central seed 2] K_own ref/fixed/adj 2.56/17.28/1.36 (29s)
+[05:00:51]   fitted ischemic_small_central seed=3: data loss 0.000790 (23s)
+[small_central seed 3] K_own ref/fixed/adj 3.92/20.42/1.35 (29s)
+[05:01:20]   fitted ischemic_large_offset seed=0: data loss 0.000986 (23s)
+[large_offset seed 0] K_own ref/fixed/adj 2.53/12.61/1.51 (28s)
+[05:01:48]   fitted ischemic_large_offset seed=1: data loss 0.001163 (23s)
+[large_offset seed 1] K_own ref/fixed/adj 4.43/14.01/1.71 (28s)
+[05:02:16]   fitted ischemic_large_offset seed=2: data loss 0.001100 (23s)
+[large_offset seed 2] K_own ref/fixed/adj 3.35/14.25/1.72 (29s)
+[05:02:45]   fitted ischemic_large_offset seed=3: data loss 0.000837 (23s)
+[large_offset seed 3] K_own ref/fixed/adj 1.98/17.61/1.59 (29s)
+[05:03:13]   fitted ischemic_small_offset seed=0: data loss 0.000911 (23s)
+[small_offset seed 0] K_own ref/fixed/adj 2.14/13.23/1.48 (28s)
+[05:03:42]   fitted ischemic_small_offset seed=1: data loss 0.000996 (23s)
+[small_offset seed 1] K_own ref/fixed/adj 3.80/14.86/1.66 (29s)
+[05:04:11]   fitted ischemic_small_offset seed=2: data loss 0.000922 (23s)
+[small_offset seed 2] K_own ref/fixed/adj 4.43/15.12/1.59 (29s)
+[05:04:39]   fitted ischemic_small_offset seed=3: data loss 0.000866 (23s)
+[small_offset seed 3] K_own ref/fixed/adj 4.53/18.65/1.49 (28s)
+[05:05:07]   fitted ischemic_r0.20_central seed=0: data loss 0.001162 (23s)
+[r0.20_central seed 0] K_own ref/fixed/adj 3.55/9.01/1.14 (28s)
+[05:05:35]   fitted ischemic_r0.20_offset0.4 seed=0: data loss 0.001065 (23s)
+[r0.20_offset0.4 seed 0] K_own ref/fixed/adj 4.91/9.48/1.21 (28s)
+[05:06:04]   fitted ischemic_r0.32_x0.30 seed=0: data loss 0.001209 (23s)
+[r0.32_x0.30 seed 0] K_own ref/fixed/adj 4.39/7.77/0.98 (28s)
+[05:06:32]   fitted ischemic_r0.32_x0.25 seed=0: data loss 0.001640 (23s)
+[r0.32_x0.25 seed 0] K_own ref/fixed/adj 4.83/6.45/0.80 (29s)
+[05:07:00]   fitted ischemic_r0.28_x0.30 seed=0: data loss 0.001205 (23s)
+[r0.28_x0.30 seed 0] K_own ref/fixed/adj 4.04/7.40/0.91 (28s)
+shard done; run with --aggregate to merge

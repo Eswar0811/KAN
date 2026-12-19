@@ -266,7 +266,7 @@
  },
  "geometries_seed0": {
   "source": "results/kaggle_rerun2/planar_geometry_sweep/geometries.json",
-  "note": "seed 0 only until Fix 6/7 is rerun",
+  "note": "superseded by geometries_8_seeds; kept for the T=15 history",
   "four_paper_geometries": {
    "large_central": {
     "radius": 0.32,
@@ -1909,5 +1909,651 @@
   "status": "primary",
   "note": "signal from results/phase3_v1/results.json (remote_rms_pct_check['0.4']); only the MLP exceeds it",
   "source_detail": "results/phase2/remote_separation.json"
+ },
+ "scar_conduction_velocity": {
+  "healthy_alternative_over_healthy_median": 0.8030968341371897,
+  "cv_healthy_median_mm_per_unit": 5.372276392839456,
+  "cv_healthy_alternative_scar_median_mm_per_unit": 4.314458163199329,
+  "source_detail": "la_sim_maps.py run as written (tensor B), Kaggle part 3",
+  "source_file": "results/kaggle_part3/atrium_la_sim_maps/la_numbers.json",
+  "status": "primary",
+  "note": "output of la_sim_maps.py as written (Fix 4)",
+  "source": "results/kaggle_part3/atrium_la_sim_maps/la_numbers.json"
+ },
+ "inverse_solver_d_relative_error": {
+  "definition": "relative_l2(D_pred.flatten(), D_true.flatten()), as in run_inverse_recovery.py",
+  "true_field_mean": 0.41392763051823994,
+  "alternative_mean": 0.6642693872163539,
+  "true_field_per_seed": [
+   0.44010862467878437,
+   0.33370873228404263,
+   0.4080761070953101,
+   0.4298351018392846,
+   0.3897910297144614,
+   0.4820461874975564
+  ],
+  "alternative_per_seed": [
+   0.6391587415020199,
+   0.6891133301929154,
+   0.6706018003779248,
+   0.6648687500750167,
+   0.6568690701833301,
+   0.6650046309669162
+  ],
+  "patch_iou_true_mean": 0.6073325159815567,
+  "patch_iou_alternative_mean": 0.0,
+  "n_seeds": 6,
+  "note": "The mean |D_pred-D_true|/D_healthy metric (0.250 / 0.358) is a different quantity; supplement only.",
+  "source_detail": null,
+  "source_file": "results/kaggle_part3/inverse_true_vs_alternative/summary.json",
+  "status": "primary",
+  "source": "results/kaggle_part3/inverse_true_vs_alternative/summary.json"
+ },
+ "geometries_8_seeds": {
+  "rows": [
+   {
+    "tag": "large_central",
+    "radius": 0.32,
+    "centre_x": 0.5,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "conduction_block",
+    "inactive_in_patch_T60": 2008,
+    "inactive_share_of_patch_T60": 0.38645111624326406,
+    "n_seeds": 8,
+    "metrics": {
+     "K_own_reference": {
+      "n": 8,
+      "mean": 2.5149183915171363,
+      "lo": 2.0574494669988663,
+      "hi": 2.972387316035406,
+      "min": 2.069064167927666,
+      "max": 3.4013192489477624
+     },
+     "K_own_fixed": {
+      "n": 8,
+      "mean": 21.486141688464638,
+      "lo": 19.67104738994683,
+      "hi": 23.301235986982448,
+      "min": 17.947958306446825,
+      "max": 24.530418667859443
+     },
+     "K_own_adjusted": {
+      "n": 8,
+      "mean": 1.7721918801831813,
+      "lo": 1.6458214815374819,
+      "hi": 1.8985622788288807,
+      "min": 1.602912999127455,
+      "max": 1.9830149914019493
+     },
+     "K_cal_fixed": {
+      "n": 8,
+      "mean": 3.314521869673946,
+      "lo": 2.629425101646548,
+      "hi": 3.9996186377013436,
+      "min": 2.3184124582768098,
+      "max": 4.514857615179092
+     },
+     "K_cal_adjusted": {
+      "n": 8,
+      "mean": 0.08890035237322012,
+      "lo": 0.057307303336793645,
+      "hi": 0.1204934014096466,
+      "min": 0.03826306605531323,
+      "max": 0.14758049575456345
+     },
+     "Q_drop_whole": {
+      "n": 8,
+      "mean": 24.345842361450195,
+      "lo": 13.04880123290114,
+      "hi": 35.64288348999925,
+      "min": 11.469063758850098,
+      "max": 47.89361572265625
+     },
+     "Q_drop_patch": {
+      "n": 8,
+      "mean": 45.45282530784607,
+      "lo": 23.812527151062667,
+      "hi": 67.09312346462947,
+      "min": 20.583045959472656,
+      "max": 92.30464935302734
+     },
+     "Q_gauge": {
+      "n": 8,
+      "mean": 49.45999043184518,
+      "lo": 26.22187314073304,
+      "hi": 72.69810772295732,
+      "min": 23.597392805221897,
+      "max": 99.88988169551688
+     },
+     "best_claimed_D": {
+      "n": 8,
+      "mean": 0.92189453125,
+      "lo": 0.8826813137849678,
+      "hi": 0.9611077487150321,
+      "min": 0.8750312499999999,
+      "max": 1.0
+     }
+    },
+    "diagnosis_flipped_n": 8
+   },
+   {
+    "tag": "small_central",
+    "radius": 0.28,
+    "centre_x": 0.5,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 1268,
+    "inactive_share_of_patch_T60": 0.3185929648241206,
+    "n_seeds": 8,
+    "metrics": {
+     "K_own_reference": {
+      "n": 8,
+      "mean": 3.0356052474786357,
+      "lo": 2.6127641565295936,
+      "hi": 3.458446338427678,
+      "min": 2.3637076289623375,
+      "max": 3.919512581973505
+     },
+     "K_own_fixed": {
+      "n": 8,
+      "mean": 17.98472745773748,
+      "lo": 16.52497259230884,
+      "hi": 19.444482323166124,
+      "min": 15.064921640962956,
+      "max": 20.41933545355001
+     },
+     "K_own_adjusted": {
+      "n": 8,
+      "mean": 1.5100926194529514,
+      "lo": 1.3678952503826476,
+      "hi": 1.6522899885232551,
+      "min": 1.2874963650654618,
+      "max": 1.7050445298091008
+     },
+     "K_cal_fixed": {
+      "n": 8,
+      "mean": 3.1894176823001077,
+      "lo": 2.778117426033063,
+      "hi": 3.6007179385671524,
+      "min": 2.5765172713339584,
+      "max": 4.055324044674871
+     },
+     "K_cal_adjusted": {
+      "n": 8,
+      "mean": 0.08803258247344034,
+      "lo": 0.0535242636079795,
+      "hi": 0.12254090133890118,
+      "min": 0.03496074445750212,
+      "max": 0.15843084326165222
+     },
+     "Q_drop_whole": {
+      "n": 8,
+      "mean": 20.380205154418945,
+      "lo": 10.84744714170252,
+      "hi": 29.91296316713537,
+      "min": 9.614706993103027,
+      "max": 40.552940368652344
+     },
+     "Q_drop_patch": {
+      "n": 8,
+      "mean": 49.29456114768982,
+      "lo": 24.38608996151631,
+      "hi": 74.20303233386333,
+      "min": 21.105459213256836,
+      "max": 103.43424987792969
+     },
+     "Q_gauge": {
+      "n": 8,
+      "mean": 53.018173236829725,
+      "lo": 28.10017480722107,
+      "hi": 77.93617166643838,
+      "min": 24.79885666410948,
+      "max": 106.4377993455561
+     },
+     "best_claimed_D": {
+      "n": 8,
+      "mean": 0.92189453125,
+      "lo": 0.8826813137849678,
+      "hi": 0.9611077487150321,
+      "min": 0.8750312499999999,
+      "max": 1.0
+     }
+    },
+    "diagnosis_flipped_n": 8
+   },
+   {
+    "tag": "large_offset",
+    "radius": 0.32,
+    "centre_x": 0.4,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 2002,
+    "inactive_share_of_patch_T60": 0.38589051657671547,
+    "n_seeds": 8,
+    "metrics": {
+     "K_own_reference": {
+      "n": 8,
+      "mean": 2.7306017750058884,
+      "lo": 1.9649624455557446,
+      "hi": 3.496241104456032,
+      "min": 1.8823050347833312,
+      "max": 4.427767927725982
+     },
+     "K_own_fixed": {
+      "n": 8,
+      "mean": 15.067008267964244,
+      "lo": 13.549983488559734,
+      "hi": 16.584033047368752,
+      "min": 12.605173956925029,
+      "max": 17.61428719044577
+     },
+     "K_own_adjusted": {
+      "n": 8,
+      "mean": 1.614397171575475,
+      "lo": 1.517153301345739,
+      "hi": 1.711641041805211,
+      "min": 1.4003267313416583,
+      "max": 1.7239605721410551
+     },
+     "K_cal_fixed": {
+      "n": 8,
+      "mean": 2.5037435426330337,
+      "lo": 1.911897122494264,
+      "hi": 3.095589962771803,
+      "min": 1.480759327495875,
+      "max": 3.658107200258993
+     },
+     "K_cal_adjusted": {
+      "n": 8,
+      "mean": 0.08313748213107261,
+      "lo": 0.049477135284631095,
+      "hi": 0.11679782897751412,
+      "min": 0.033799524699285176,
+      "max": 0.12479473234456175
+     },
+     "Q_drop_whole": {
+      "n": 8,
+      "mean": 21.95958662033081,
+      "lo": 11.858701101906366,
+      "hi": 32.06047213875526,
+      "min": 10.442476272583008,
+      "max": 42.83384704589844
+     },
+     "Q_drop_patch": {
+      "n": 8,
+      "mean": 39.35391640663147,
+      "lo": 20.805871269956558,
+      "hi": 57.901961543306385,
+      "min": 18.420595169067383,
+      "max": 80.7876968383789
+     },
+     "Q_gauge": {
+      "n": 8,
+      "mean": 42.89586916194203,
+      "lo": 22.51194154316147,
+      "hi": 63.27979678072259,
+      "min": 21.219627394511665,
+      "max": 88.39389660674215
+     },
+     "best_claimed_D": {
+      "n": 8,
+      "mean": 0.92189453125,
+      "lo": 0.8826813137849678,
+      "hi": 0.9611077487150321,
+      "min": 0.8750312499999999,
+      "max": 1.0
+     }
+    },
+    "diagnosis_flipped_n": 8
+   },
+   {
+    "tag": "small_offset",
+    "radius": 0.29,
+    "centre_x": 0.43,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 1436,
+    "inactive_share_of_patch_T60": 0.33677298311444653,
+    "n_seeds": 8,
+    "metrics": {
+     "K_own_reference": {
+      "n": 8,
+      "mean": 3.062862978691248,
+      "lo": 2.185762717178066,
+      "hi": 3.9399632402044302,
+      "min": 1.9126350708704887,
+      "max": 4.532673610077702
+     },
+     "K_own_fixed": {
+      "n": 8,
+      "mean": 15.941505337001574,
+      "lo": 14.334142442959775,
+      "hi": 17.548868231043375,
+      "min": 13.225642069609966,
+      "max": 18.65317500519335
+     },
+     "K_own_adjusted": {
+      "n": 8,
+      "mean": 1.551384794432482,
+      "lo": 1.450302224858619,
+      "hi": 1.6524673640063448,
+      "min": 1.3392418745323273,
+      "max": 1.7069253901082768
+     },
+     "K_cal_fixed": {
+      "n": 8,
+      "mean": 2.633785667553043,
+      "lo": 2.045136793585578,
+      "hi": 3.2224345415205082,
+      "min": 1.7057964805022798,
+      "max": 3.685472894139685
+     },
+     "K_cal_adjusted": {
+      "n": 8,
+      "mean": 0.0833827340130883,
+      "lo": 0.051805337482762184,
+      "hi": 0.1149601305434144,
+      "min": 0.02764251454303277,
+      "max": 0.13307939874620908
+     },
+     "Q_drop_whole": {
+      "n": 8,
+      "mean": 19.505679965019226,
+      "lo": 10.488180490179923,
+      "hi": 28.52317943985853,
+      "min": 9.250572204589844,
+      "max": 38.29273223876953
+     },
+     "Q_drop_patch": {
+      "n": 8,
+      "mean": 39.89333963394165,
+      "lo": 19.93690891339301,
+      "hi": 59.84977035449029,
+      "min": 18.02256965637207,
+      "max": 84.806396484375
+     },
+     "Q_gauge": {
+      "n": 8,
+      "mean": 44.934524032693915,
+      "lo": 23.370859344360742,
+      "hi": 66.49818872102709,
+      "min": 21.83773168508699,
+      "max": 93.70349204040494
+     },
+     "best_claimed_D": {
+      "n": 8,
+      "mean": 0.92189453125,
+      "lo": 0.8826813137849678,
+      "hi": 0.9611077487150321,
+      "min": 0.8750312499999999,
+      "max": 1.0
+     }
+    },
+    "diagnosis_flipped_n": 8
+   },
+   {
+    "tag": "r0.20_central",
+    "radius": 0.2,
+    "centre_x": 0.5,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 308,
+    "inactive_share_of_patch_T60": 0.15217391304347827,
+    "n_seeds": 1,
+    "metrics": {
+     "K_own_reference": {
+      "n": 1,
+      "mean": 3.545100658889303
+     },
+     "K_own_fixed": {
+      "n": 1,
+      "mean": 9.008727649459747
+     },
+     "K_own_adjusted": {
+      "n": 1,
+      "mean": 1.1365239070219624
+     },
+     "K_cal_fixed": {
+      "n": 1,
+      "mean": 1.7156101728265938
+     },
+     "K_cal_adjusted": {
+      "n": 1,
+      "mean": 0.09116737323340217
+     },
+     "Q_drop_whole": {
+      "n": 1,
+      "mean": 5.709244728088379
+     },
+     "Q_drop_patch": {
+      "n": 1,
+      "mean": 17.63193702697754
+     },
+     "Q_gauge": {
+      "n": 1,
+      "mean": 21.704186307503093
+     },
+     "best_claimed_D": {
+      "n": 1,
+      "mean": 0.8750312499999999
+     }
+    },
+    "diagnosis_flipped_n": 0
+   },
+   {
+    "tag": "r0.12_central",
+    "radius": 0.12,
+    "centre_x": 0.5,
+    "status": "no block (all cells activate by T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 0,
+    "inactive_share_of_patch_T60": 0.0,
+    "n_seeds": null,
+    "metrics": null,
+    "diagnosis_flipped_n": null
+   },
+   {
+    "tag": "r0.20_offset0.4",
+    "radius": 0.2,
+    "centre_x": 0.4,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 302,
+    "inactive_share_of_patch_T60": 0.1493570722057369,
+    "n_seeds": 1,
+    "metrics": {
+     "K_own_reference": {
+      "n": 1,
+      "mean": 4.90538136212909
+     },
+     "K_own_fixed": {
+      "n": 1,
+      "mean": 9.48092091348055
+     },
+     "K_own_adjusted": {
+      "n": 1,
+      "mean": 1.2142705301258283
+     },
+     "K_cal_fixed": {
+      "n": 1,
+      "mean": 1.6876703511489553
+     },
+     "K_cal_adjusted": {
+      "n": 1,
+      "mean": 0.10193219995320592
+     },
+     "Q_drop_whole": {
+      "n": 1,
+      "mean": 4.756866455078125
+     },
+     "Q_drop_patch": {
+      "n": 1,
+      "mean": 15.718918800354004
+     },
+     "Q_gauge": {
+      "n": 1,
+      "mean": 19.375076609616794
+     },
+     "best_claimed_D": {
+      "n": 1,
+      "mean": 0.8750312499999999
+     }
+    },
+    "diagnosis_flipped_n": 0
+   },
+   {
+    "tag": "r0.32_x0.30",
+    "radius": 0.32,
+    "centre_x": 0.3,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "stimulus_failed_to_propagate",
+    "inactive_in_patch_T60": 2012,
+    "inactive_share_of_patch_T60": 0.390527950310559,
+    "n_seeds": 1,
+    "metrics": {
+     "K_own_reference": {
+      "n": 1,
+      "mean": 4.393373862642186
+     },
+     "K_own_fixed": {
+      "n": 1,
+      "mean": 7.766335179424049
+     },
+     "K_own_adjusted": {
+      "n": 1,
+      "mean": 0.9803166691471034
+     },
+     "K_cal_fixed": {
+      "n": 1,
+      "mean": 1.9510439615112043
+     },
+     "K_cal_adjusted": {
+      "n": 1,
+      "mean": 0.1213142022362956
+     },
+     "Q_drop_whole": {
+      "n": 1,
+      "mean": 7.604244232177734
+     },
+     "Q_drop_patch": {
+      "n": 1,
+      "mean": 14.658658981323242
+     },
+     "Q_gauge": {
+      "n": 1,
+      "mean": 17.693639297741534
+     },
+     "best_claimed_D": {
+      "n": 1,
+      "mean": 0.8750312499999999
+     }
+    },
+    "diagnosis_flipped_n": 1
+   },
+   {
+    "tag": "r0.32_x0.25",
+    "radius": 0.32,
+    "centre_x": 0.25,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "stimulus_failed_to_propagate",
+    "inactive_in_patch_T60": 2008,
+    "inactive_share_of_patch_T60": 0.40879478827361565,
+    "n_seeds": 1,
+    "metrics": {
+     "K_own_reference": {
+      "n": 1,
+      "mean": 4.831221753263341
+     },
+     "K_own_fixed": {
+      "n": 1,
+      "mean": 6.447151440721875
+     },
+     "K_own_adjusted": {
+      "n": 1,
+      "mean": 0.804056997058408
+     },
+     "K_cal_fixed": {
+      "n": 1,
+      "mean": 1.972299093568875
+     },
+     "K_cal_adjusted": {
+      "n": 1,
+      "mean": 0.12967205569082227
+     },
+     "Q_drop_whole": {
+      "n": 1,
+      "mean": 6.2518310546875
+     },
+     "Q_drop_patch": {
+      "n": 1,
+      "mean": 13.253496170043945
+     },
+     "Q_gauge": {
+      "n": 1,
+      "mean": 17.441070229362765
+     },
+     "best_claimed_D": {
+      "n": 1,
+      "mean": 0.8750312499999999
+     }
+    },
+    "diagnosis_flipped_n": 1
+   },
+   {
+    "tag": "r0.28_x0.30",
+    "radius": 0.28,
+    "centre_x": 0.3,
+    "status": "block (inactive core at T=60)",
+    "t15_label": "slowed_conduction",
+    "inactive_in_patch_T60": 1282,
+    "inactive_share_of_patch_T60": 0.32292191435768264,
+    "n_seeds": 1,
+    "metrics": {
+     "K_own_reference": {
+      "n": 1,
+      "mean": 4.043412017001549
+     },
+     "K_own_fixed": {
+      "n": 1,
+      "mean": 7.400306662229043
+     },
+     "K_own_adjusted": {
+      "n": 1,
+      "mean": 0.9125775723327492
+     },
+     "K_cal_fixed": {
+      "n": 1,
+      "mean": 1.5091985834227
+     },
+     "K_cal_adjusted": {
+      "n": 1,
+      "mean": 0.09769396144475394
+     },
+     "Q_drop_whole": {
+      "n": 1,
+      "mean": 5.891684532165527
+     },
+     "Q_drop_patch": {
+      "n": 1,
+      "mean": 14.553272247314453
+     },
+     "Q_gauge": {
+      "n": 1,
+      "mean": 19.028668335957136
+     },
+     "best_claimed_D": {
+      "n": 1,
+      "mean": 0.8750312499999999
+     }
+    },
+    "diagnosis_flipped_n": 0
+   }
+  ],
+  "rule": "block = cells inside patch still inactive at T=60; old T=15 label kept as t15_label",
+  "source_detail": null,
+  "source_file": "results/kaggle_part3/planar_geometry_sweep/geometries.json",
+  "status": "primary",
+  "note": "four paper geometries, 8 twin seeds; other candidates seed 0 (Fixes 6, 7)",
+  "source": "results/kaggle_part3/planar_geometry_sweep/geometries.json"
  }
 }
