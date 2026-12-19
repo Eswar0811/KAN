@@ -87,6 +87,8 @@ Candidates with one seed (radius 0.20 and the patches at x <= 0.30) are in Table
 
 **3.9 Scar size (supplement).** Smaller scars give smaller remote differences (b = 0.4: 0.11% at 4.7 mm radius against 0.40% at 9.2 mm); radius, not the size label, should be compared.
 
+**3.9b Scar with a conducting channel (supplement).** A narrow strip of healthy conductivity through the block scar lets the wave partly enter it (inactive scar nodes 246 without a channel; 202, 157 and 119 for 2, 4 and 6 mm channels along the wave; 152 and 119 for 4 and 6 mm across it; a 2 mm channel across the wave did not conduct and changed nothing). The slow-conduction family still hid the scar from remote recordings: the smallest remote difference over the family was 0.36, 0.39 and 0.60% for the three widths along the wave and 0.07 and 0.09% across it, all below the 1% timing error (2.17 ms), against 0.40% without a channel. One scar, one line per orientation and width, and a healthy-conductivity channel only.
+
 **3.10 Second ionic model, noise and conductivity mismatch (supplement).** On the plane with the Fenton-Karma model the true patch blocked 1,758 cells; the remote difference at b = 0.2 was 0.058% against 1.84% for the healthy alternative. Noise and mismatch runs predate the planar solver correction and do not use it.
 
 **Inverse solver (two sentences).** Given the true field, the solver recovered the patch with overlap 0.607 (6 seeds); given the healthy alternative it returned healthy tissue (overlap 0.000), with a relative L2 conductivity error of 0.414 against 0.664.

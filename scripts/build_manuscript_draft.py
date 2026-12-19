@@ -145,6 +145,16 @@ w("> An ensemble Kalman calibration of one scar conductivity from remote activat
   f"[Interpolation emulator error was at most {EN['emulator_max_rms_pct_of_healthy_total']:.3f}% of the healthy total; table in the supplement.]\n")
 w("**3.9 Scar size (supplement).** Smaller scars give smaller remote differences "
   f"(b = 0.4: {sc['L1_r0.6']['remote_pct_b04']:.2f}% at {sc['L1_r0.6']['radius_mm']:.1f} mm radius against {sc['original']['remote_pct_b04']:.2f}% at {sc['original']['radius_mm']:.1f} mm); radius, not the size label, should be compared.\n")
+CH = {r["case"]: r for r in P["phase4_channel"]["cases"]}
+w("**3.9b Scar with a conducting channel (supplement).** "
+  "A narrow strip of healthy conductivity through the block scar lets the wave partly enter it "
+  f"(inactive scar nodes {CH['none']['true_inactive_scar_nodes']} without a channel; "
+  f"{CH['aligned_w2']['true_inactive_scar_nodes']}, {CH['aligned_w4']['true_inactive_scar_nodes']} and {CH['aligned_w6']['true_inactive_scar_nodes']} for 2, 4 and 6 mm channels along the wave; "
+  f"{CH['across_w4']['true_inactive_scar_nodes']} and {CH['across_w6']['true_inactive_scar_nodes']} for 4 and 6 mm across it; a 2 mm channel across the wave did not conduct and changed nothing). "
+  "The slow-conduction family still hid the scar from remote recordings: the smallest remote difference over the family was "
+  f"{CH['aligned_w2']['min_remote_pct']:.2f}, {CH['aligned_w4']['min_remote_pct']:.2f} and {CH['aligned_w6']['min_remote_pct']:.2f}% for the three widths along the wave and "
+  f"{CH['across_w4']['min_remote_pct']:.2f} and {CH['across_w6']['min_remote_pct']:.2f}% across it, all below the 1% timing error ({P['phase4_channel']['timing_error_1pct_ms']:.2f} ms), against {CH['none']['min_remote_pct']:.2f}% without a channel. "
+  "One scar, one line per orientation and width, and a healthy-conductivity channel only.\n")
 w("**3.10 Second ionic model, noise and conductivity mismatch (supplement).** "
   f"On the plane with the Fenton-Karma model the true patch blocked {fk['blocked_cells']:,} cells; the remote difference at b = 0.2 was {100 * 0 + fk['remote_rms_pct_of_true_total']['0.2']:.3f}% against {fk['remote_rms_pct_of_true_total']['1.0']:.2f}% for the healthy alternative. Noise and mismatch runs predate the planar solver correction and do not use it.\n")
 w("**Inverse solver (two sentences).** "

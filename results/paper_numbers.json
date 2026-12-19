@@ -4222,5 +4222,169 @@
   "source_file": "results/kaggle_enkf/enkf.json",
   "source": "results/kaggle_enkf/enkf.json",
   "note": "Phase 4.3, design fixed before the run (results/phase4/design_43.md)"
+ },
+ "phase4_channel": {
+  "cases": [
+   {
+    "case": "none",
+    "channel_share_of_scar_area": 0.0,
+    "channel_triangles": 0,
+    "true_inactive_scar_nodes": 246,
+    "true_K_own": 4.633437329067806,
+    "remote_pct_by_b": {
+     "0.05": 0.467528274614626,
+     "0.1": 0.6267535254234619,
+     "0.2": 0.6442792145495564,
+     "0.4": 0.3986390979877507,
+     "0.7": 1.2299712519473187,
+     "1.0": 2.050745349722791
+    },
+    "min_remote_pct": 0.3986390979877507,
+    "b_at_min": 0.4,
+    "min_remote_ms": 0.8670161197774786,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.05693950614517739,
+    "min_egm_downslope_score": 0.31316749851114833
+   },
+   {
+    "case": "aligned_w2",
+    "channel_share_of_scar_area": 0.10574374400641057,
+    "channel_triangles": 55,
+    "true_inactive_scar_nodes": 202,
+    "true_K_own": 7.5731062387172425,
+    "remote_pct_by_b": {
+     "0.05": 0.4717601769288027,
+     "0.1": 0.6283967444081106,
+     "0.2": 0.639037990470614,
+     "0.4": 0.35635043380342585,
+     "0.7": 1.2071089320031054,
+     "1.0": 2.033966006562707
+    },
+    "min_remote_pct": 0.35635043380342585,
+    "b_at_min": 0.4,
+    "min_remote_ms": 0.775040812496423,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.06788317428580981,
+    "min_egm_downslope_score": 0.013442746188647246
+   },
+   {
+    "case": "aligned_w4",
+    "channel_share_of_scar_area": 0.26933646466573224,
+    "channel_triangles": 145,
+    "true_inactive_scar_nodes": 157,
+    "true_K_own": 7.476706320632145,
+    "remote_pct_by_b": {
+     "0.05": 0.8252822942568345,
+     "0.1": 0.9686097024223569,
+     "0.2": 0.9553528552754581,
+     "0.4": 0.38646468042922594,
+     "0.7": 0.8524005597178254,
+     "1.0": 1.6846551682927253
+    },
+    "min_remote_pct": 0.38646468042922594,
+    "b_at_min": 0.4,
+    "min_remote_ms": 0.8405374920527406,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.01255623453323505,
+    "min_egm_downslope_score": 0.15916854122370272
+   },
+   {
+    "case": "aligned_w6",
+    "channel_share_of_scar_area": 0.41008648116702673,
+    "channel_triangles": 226,
+    "true_inactive_scar_nodes": 119,
+    "true_K_own": 7.347565716296863,
+    "remote_pct_by_b": {
+     "0.05": 1.0960401028764915,
+     "0.1": 1.2346476027037772,
+     "0.2": 1.2145290618343598,
+     "0.4": 0.6005177370259328,
+     "0.7": 0.6134684767129343,
+     "1.0": 1.435041506335312
+    },
+    "min_remote_pct": 0.6005177370259328,
+    "b_at_min": 0.4,
+    "min_remote_ms": 1.3060900469671821,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.16703178882463843,
+    "min_egm_downslope_score": 0.12146956201506523
+   },
+   {
+    "case": "across_w2",
+    "channel_share_of_scar_area": 0.08444356089913878,
+    "channel_triangles": 48,
+    "true_inactive_scar_nodes": 246,
+    "true_K_own": 4.627327319591054,
+    "remote_pct_by_b": {
+     "0.05": 0.467528274614626,
+     "0.1": 0.6267535254234619,
+     "0.2": 0.6442792145495564,
+     "0.4": 0.3986390979877507,
+     "0.7": 1.2299712519473187,
+     "1.0": 2.050745349722791
+    },
+    "min_remote_pct": 0.3986390979877507,
+    "b_at_min": 0.4,
+    "min_remote_ms": 0.8670161197774786,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.05722229216085656,
+    "min_egm_downslope_score": 0.3131585277236268
+   },
+   {
+    "case": "across_w4",
+    "channel_share_of_scar_area": 0.2617722617166038,
+    "channel_triangles": 157,
+    "true_inactive_scar_nodes": 152,
+    "true_K_own": 6.013231334251266,
+    "remote_pct_by_b": {
+     "0.05": 0.06782708510599535,
+     "0.1": 0.15019258241372824,
+     "0.2": 0.17615333905727332,
+     "0.4": 0.5743251083064818,
+     "0.7": 1.6394612876405033,
+     "1.0": 2.4876223566658906
+    },
+    "min_remote_pct": 0.06782708510599535,
+    "b_at_min": 0.05,
+    "min_remote_ms": 0.1475198404804335,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.11077924032133224,
+    "min_egm_downslope_score": 0.09069686583830243
+   },
+   {
+    "case": "across_w6",
+    "channel_share_of_scar_area": 0.4116053883959722,
+    "channel_triangles": 238,
+    "true_inactive_scar_nodes": 119,
+    "true_K_own": 5.252671124696506,
+    "remote_pct_by_b": {
+     "0.05": 0.13880901616266814,
+     "0.1": 0.09753568481915485,
+     "0.2": 0.09226680910811869,
+     "0.4": 0.6154901197281211,
+     "0.7": 1.6975038937772162,
+     "1.0": 2.550039135611166
+    },
+    "min_remote_pct": 0.09226680910811869,
+    "b_at_min": 0.2,
+    "min_remote_ms": 0.20067477380161164,
+    "hidden_below_1pct": true,
+    "min_egm_amplitude_score": 0.18719286049918973,
+    "min_egm_downslope_score": 0.09418367261743875
+   }
+  ],
+  "n_scar_triangles": 558,
+  "timing_error_1pct_ms": 2.17494,
+  "reproduction_check": "case 'none' equals the slow-family solver run (0.468 0.627 0.644 0.399 1.230 2.051)",
+  "caveats": [
+   "one scar, one channel line per orientation and width",
+   "channel conductivity healthy (1.0) only",
+   "electrogram probe is the scar vertex nearest the scar centre, which may lie inside the channel",
+   "across_w2 does not conduct: identical to no channel"
+  ],
+  "status": "supplement",
+  "source_file": "results/kaggle_channel/all_cases.json",
+  "source": "results/kaggle_channel/all_cases.json",
+  "note": "Phase 4.5, design fixed before the run (results/phase4/design_45.md)"
  }
 }
