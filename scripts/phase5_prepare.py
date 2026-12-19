@@ -1,6 +1,6 @@
 """Phase 5, step 1: gather the saved files each figure reads and save the three fields not kept on disk.
 
-Runs on Kaggle with the earlier runs attached under KSRC. Nothing is trained: the new files come from the
+Runs on Kaggle from the code bundle (inputs in kaggle/phase5_packed). Nothing is trained: the new files come from the
 finite-difference solver, the surface solver, or the saved seed-0 checkpoints. See results/phase5/design.md.
 """
 import io, json, os, shutil, subprocess, sys, zipfile
@@ -9,41 +9,34 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-KSRC = Path(os.environ.get("KSRC", "/kaggle/input/notebooks/eswar08"))
+PACK = ROOT / "kaggle/phase5_packed"   # every saved result file this phase reads, copied from the earlier Kaggle runs (see sources below)
 IN = ROOT / "results/phase5/inputs"
-NB1, NB4, NB2 = "notebook1d06a2f0e9/KAN/results", "notebookb4eb22aa7f/KAN/results", "notebookae9b2ba60f/phase2_full.zip::"
 
-FILES = {
-    "boundary.json": f"{NB1}/planar_boundary_longrun/boundary.json",
-    "table1.json": f"{NB1}/planar_table1/table1.json",
-    "seed0.json": f"{NB1}/planar_table1/seed0.json",
-    "inverse.json": NB2 + "inverse_true_vs_alternative/summary.json",
-    "atrium.json": f"{NB4}/atrium_la_sim/summary.json",
-    "atrium_fields.npz": f"{NB4}/atrium_la_sim/fields.npz",
-    "slow_family.json": NB2 + "atrium_slow_conduction/summary.json",
-    "slow_twins.json": NB2 + "atrium_slow_twins/summary.json",
-    # Fix 1: Version 1 is the primary probe result, Version 2 exploratory. Both raw files are kept in the repository (Fix 2).
-    "probe_v1.json": "LOCAL::results/phase3_v1/results.json",
-    "probe_v2.json": "LOCAL::results/phase3_v2/results.json",
-    "atria10.json": "phase4-ten-atria/phase4_atria.json",
-    "atria_loader.json": "phase4-ten-atria/la_atria.json",
-    "geometries.json": f"{NB4}/planar_geometry_sweep/geometries.json",
-    "fk.json": f"{NB4}/planar_second_model/fk_family.json",
-    "noise.json": "notebooka138154bb5/results/noise_robustness/summary.json",
-    "mismatch.json": "notebooka138154bb5/results/mismatch_fix/summary.json",
+# input file -> the Kaggle run / repository file it came from (2026-12-19; nothing is retrained here)
+SOURCES = {
+    "boundary.json": "notebook1d06a2f0e9: planar_boundary_longrun/boundary.json",
+    "table1.json": "notebook1d06a2f0e9: planar_table1/table1.json",
+    "seed0.json": "notebook1d06a2f0e9: planar_table1/seed0.json",
+    "inverse.json": "notebooka5e38a1121 (part 3): inverse_true_vs_alternative/summary.json (adds d_relative_error)",
+    "atrium.json": "notebookb4eb22aa7f: atrium_la_sim/summary.json",
+    "atrium_fields.npz": "notebookb4eb22aa7f: atrium_la_sim/fields.npz",
+    "slow_family.json": "notebookae9b2ba60f, phase2_full.zip: atrium_slow_conduction/summary.json",
+    "slow_twins.json": "notebookae9b2ba60f, phase2_full.zip: atrium_slow_twins/summary.json",
+    "probe_v1.json": "results/phase3_v1/results.json (primary)",
+    "probe_v2.json": "results/phase3_v2/results.json (exploratory)",
+    "atria10.json": "phase4-ten-atria: phase4_atria.json",
+    "atria_loader.json": "phase4-ten-atria: la_atria.json",
+    "geometries.json": "notebooka5e38a1121 (part 3): planar_geometry_sweep/geometries.json (T=60 rule, 8 seeds)",
+    "fk.json": "notebookb4eb22aa7f: planar_second_model/fk_family.json",
+    "noise.json": "notebooka138154bb5: noise_robustness/summary.json",
+    "mismatch.json": "notebooka138154bb5: mismatch_fix/summary.json",
 }
 
 
 def gather() -> None:
     IN.mkdir(parents=True, exist_ok=True)
-    for name, src in FILES.items():
-        if src.startswith("LOCAL::"):
-            shutil.copyfile(ROOT / src[7:], IN / name)
-        elif "::" in src:
-            arc, member = src.split("::")
-            (IN / name).write_bytes(zipfile.ZipFile(KSRC / arc).read(member))
-        else:
-            shutil.copyfile(KSRC / src, IN / name)
+    for name, src in SOURCES.items():
+        shutil.copyfile(PACK / name, IN / name)
         print("GOT", name, (IN / name).stat().st_size, "<-", src, flush=True)
     v1, v2 = (json.loads((IN / f"probe_{v}.json").read_text()) for v in ("v1", "v2"))
     assert v1["test"] != v2["test"], "probe_v1.json and probe_v2.json must be different designs"
@@ -83,10 +76,9 @@ def planar_residuals() -> None:
             subprocess.run([sys.executable, str(ROOT / "scripts" / s)], check=True, cwd=ROOT)
     pt.CKPT_DIR = ROOT / "results/phase5/ckpt"
     pt.CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    z = zipfile.ZipFile(KSRC / "notebook1d06a2f0e9/results_corrections.zip")
-    for tag in ("ischemic", "healthy"):
+    for tag in ("ischemic", "healthy"):   # the seed-0 twins of Table 1, saved by notebook1d06a2f0e9
         name = f"{tag}_seed0_steps6000.pt"
-        (pt.CKPT_DIR / name).write_bytes(z.read(f"planar_table1/checkpoints/{name}"))
+        shutil.copyfile(PACK / "ckpt" / name, pt.CKPT_DIR / name)
     ref_i = load_reference(pt.ISCHEMIC_DIR)
     ref_h = load_reference(pt.HEALTHY_DIR, metadata_source=pt.ISCHEMIC_DIR / "metadata.json")
     tw_i, tw_h = pt.fit_or_load(ref_i, "ischemic", 0, 6000), pt.fit_or_load(ref_h, "healthy", 0, 6000)

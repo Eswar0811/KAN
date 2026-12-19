@@ -421,10 +421,12 @@ def table1():
              ["Inactive cells at T = 60", f"{[r['inactive'] for r in bd['inactive_vs_T'] if r['T'] == 60][0]:,}"]]
     for k, lab in (("n_seeds", "seeds"), ("true_iou_mean", "scar overlap (IoU), true field"),
                    ("alternative_iou_mean", "scar overlap (IoU), alternative field"),
-                   ("true_D_rel_err_mean", "conductivity error / healthy D, true field"),
-                   ("alternative_D_rel_err_mean", "conductivity error / healthy D, alternative field")):
+                   ("true_d_relative_error_mean", "relative L2 error of conductivity map (d_relative_error), true field"),
+                   ("alternative_d_relative_error_mean", "relative L2 error of conductivity map (d_relative_error), alternative field")):
         other.append([f"Inverse solver: {lab}", str(inv[k]) if k == "n_seeds" else f"{inv[k]:.3f}"])
     write_table("Table1b_planar", "Planar tissue, other values", ["Quantity", "Value"], other)
+    write_table("S0_inverse_other_metric", "Inverse solver, supplementary error metric (mean |D_pred - D_true| / healthy D; not the main metric)",
+                ["Quantity", "Value"], [["true field", f"{inv['true_D_rel_err_mean']:.3f}"], ["alternative field", f"{inv['alternative_D_rel_err_mean']:.3f}"]])
     R, AC, E = A["residual"], A["activation"], A["egm"]["scar"]
     write_table("Table1c_atrium", "Left atrium, tensor B, solver level", ["Quantity", "Value"], [
         ["Pearson r of activation time with the dataset", f"{AC['pearson_AT_forged_vs_dataset_eikonal']:.3f}"],
@@ -458,14 +460,18 @@ def fig6_exploratory():
 
 def supplement():
     g = load("geometries.json")
-    f = lambda r, k, d=2: "-" if r.get(k) is None else f"{r[k]:.{d}f}"  # noqa: E731
-    write_table("S1_geometries_Kcal", "Patch geometries, seed 0, including candidates rejected by the old T = 15 rule",
-                ["Geometry", "radius", "centre x", "old status", "inactive at T = 60", "K_own ref/fixed/adj",
-                 "K_cal fixed/adj", "Q_drop", "Q_gauge"],
-                [[r["tag"], r["radius"], r["centre_x"], r["status"], r.get("inactive_cells_T60", "-"),
-                  "/".join(f(r, "K_own_" + k) for k in ("reference", "fixed", "adjusted")),
-                  "/".join(f(r, "K_cal_" + k) for k in ("fixed", "adjusted")), f(r, "Q_drop_whole", 1),
-                  f(r, "Q_gauge", 1)] for r in g])
+    mi = lambda r, k, d=2: "-" if k not in r.get("metrics", {}) else (  # noqa: E731
+        f"{r['metrics'][k]['mean']:.{d}f}" + (f" [{r['metrics'][k]['lo']:.{d}f}, {r['metrics'][k]['hi']:.{d}f}]" if "lo" in r["metrics"][k] else ""))
+    write_table("S1_geometries", "Patch geometries (corrected equation). Block = cells inside the patch inactive at T = 60; the old T = 15 label is shown "
+                "as its own column. Four paper geometries: 8 twin seeds, mean [95% interval]; other candidates: seed 0 only, no interval.",
+                ["Geometry", "radius", "centre x", "block at T = 60", "old T = 15 label", "inactive in patch, T = 60", "seeds",
+                 "K_own reference", "K_own fixed", "K_own adjusted", "Q_drop (whole)", "Q_gauge", "diagnosis flipped"],
+                [[r["tag"], r["radius"], r["centre_x"], r["status"], r["t15_label"], r["inactive_in_patch_T60"], r.get("n_seeds", "-"),
+                  mi(r, "K_own_reference"), mi(r, "K_own_fixed"), mi(r, "K_own_adjusted"), mi(r, "Q_drop_whole", 1), mi(r, "Q_gauge", 1),
+                  (f"{r['diagnosis_flipped_n']} of {r['n_seeds']}" if r.get("n_seeds") else "-")] for r in g])
+    write_table("S1b_geometries_Kcal", "K_cal for the four paper geometries (8 seeds)",
+                ["Geometry", "K_cal fixed", "K_cal adjusted"],
+                [[r["tag"], mi(r, "K_cal_fixed"), mi(r, "K_cal_adjusted")] for r in g if r.get("n_seeds") == 8])
     fk = load("fk.json")
     write_table("S2_fenton_karma", f"{fk['model']}: reference inactive patch cells {fk['true']['inactive_patch_cells']}",
                 ["b", "inactive patch cells", "remote difference (% of true total)"],
