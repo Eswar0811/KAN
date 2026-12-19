@@ -25,20 +25,20 @@ simulated electroanatomical maps. Everything runs on synthetic (simulated) data 
 > `src/twin/residual.py`; `tests/test_conservative_diffusion.py` checks second-order accuracy
 > for varying D. Atrium scripts (`la_sim.py`, `la_sim_maps.py`) now default to tensor reading B
 > (in-surface inverse, anisotropy ratio capped at 4; `LA_TENSOR=A`/`C` restore the legacy
-> readings). **All numbers in the table below predate these corrections and must be
-> regenerated before they are quoted.**
+> readings). **The table below was regenerated on 2026-12-19 from the corrected runs** (Kaggle, eight planar seeds,
+> `results/paper_numbers.json`); older printed values no longer apply.
 
 
 | Quantity | Reference twin | Fixed-conductivity alternative | Adjusted alternative |
 |---|---|---|---|
-| PINN prediction of V (8 seeds): MAE / RMSE / R² | 0.0102 / 0.0228 / 0.9975 | 0.0052 / 0.0151 / 0.9990 (shared field) | same field |
-| Residual contrast K_own (planar, 8 seeds) | 2.23 [1.80, 2.67] | 21.47 [19.68, 23.25] | **1.77 [1.64, 1.90]** |
-| Reference-calibrated K_cal | 2.23 | 2.62 | **0.07** |
-| Residual drop Q_drop, whole domain / patch | | | 24.2× / 45.3× |
-| Gauge-sweep collapse Q_gauge | | | 49.3× |
-| Inverse solver patch IoU (6 seeds) | 0.611 | | **0.000** |
-| Atrium K_own / inactive scar nodes | 1.54 / 246 | 130 / 0 | **0.64 / 0** |
-| Electrogram vs true tissue, above scar / remote (r) | | | **0.26 / 0.998** |
+| PINN prediction of V (8 seeds): MAE / RMSE / R² | 0.0121 / 0.0277 / 0.9965 | 0.0052 / 0.0151 / 0.9990 (shared field) | same field |
+| Residual contrast K_own (planar, 8 seeds) | 2.51 [2.06, 2.97] | 21.49 [19.67, 23.30] | **1.77 [1.65, 1.90]** |
+| Reference-calibrated K_cal (supplement; not a detector) | 2.51 [2.06, 2.97] | 3.31 [2.63, 4.00] | **0.09 [0.06, 0.12]** |
+| Residual drop Q_drop, whole domain / patch | | | 24.3× / 45.5× |
+| Gauge-sweep collapse Q_gauge | | | 49.5× |
+| Inverse solver patch IoU (6 seeds) | 0.607 | | **0.000** |
+| Atrium (tensor B) K_own / inactive scar nodes | 4.63 / 246 | 717 / 0 | **1.28 / 0** |
+| Simulated electrogram vs true tissue, above scar / remote (r) | | | **0.71 / 1.00** |
 
 In short: the residual monitor rates the adjusted alternative twin as consistent, an
 independent inverse solver recovers healthy tissue from it, and least-residual fitting of the
@@ -115,7 +115,7 @@ python scripts/generate_healthy_counterpart.py
 ```
 
 The generator runs an automatic check that the patch produces a genuine conduction block
-(4854 inactive cells) before any twin is trained.
+(a core of 2,008 inactive cells at T = 60) before any twin is trained.
 
 **2. Residual blind spot, seeds and geometries**
 
