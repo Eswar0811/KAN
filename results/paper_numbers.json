@@ -138,7 +138,11 @@
    }
   },
   "presented_field_shows_no_block": "8 of 8",
-  "reference_shows_block": "8 of 8"
+  "reference_shows_block": "8 of 8",
+  "source_detail": "results/kaggle_rerun/planar_table1/table1.json",
+  "source_file": "results/kaggle_rerun/planar_table1/table1.json",
+  "status": "primary",
+  "note": "8 seeds, corrected equation"
  },
  "planar_boundary": {
   "source": "results/kaggle_rerun/planar_boundary_longrun/boundary.json",
@@ -188,7 +192,11 @@
    "0.15": 0.41416474210931487,
    "0.075": 0.37739122054642704,
    "0.0375": 0.360683781276729
-  }
+  },
+  "source_detail": "results/kaggle_rerun/planar_boundary_longrun/boundary.json",
+  "source_file": "results/kaggle_rerun/planar_boundary_longrun/boundary.json",
+  "status": "primary",
+  "note": "T=60 and 150, grid check"
  },
  "section_3_5": {
   "source": "results/kaggle_rerun2/section35_figs/_newfig_numbers.json",
@@ -196,7 +204,11 @@
   "best_conductivity": 1.0,
   "residual_naive": 0.0908921627412877,
   "residual_min": 0.0002160025849480403,
-  "blocked_cells": 4038
+  "blocked_cells": 4038,
+  "source_detail": "results/kaggle_rerun2/section35_figs/_newfig_numbers.json",
+  "source_file": "results/kaggle_rerun2/section35_figs/_newfig_numbers.json",
+  "status": "primary",
+  "note": "421-fold"
  },
  "inverse_solver": {
   "source": "results/kaggle_rerun/inverse_true_vs_alternative/summary.json",
@@ -224,7 +236,11 @@
   "mean_relative_conductivity_error_true_field": 0.24952741161944403,
   "mean_relative_conductivity_error_alternative_field": 0.35774406265546976,
   "error_definition": "mean over the grid of |D_pred - D_true| / D_healthy, D_true = true ischemic map",
-  "error_source": "results/kaggle_phase2_full/phase2_full.zip :: inverse_true_vs_alternative/summary.json (Kaggle run 383577550)"
+  "error_source": "results/kaggle_phase2_full/phase2_full.zip :: inverse_true_vs_alternative/summary.json (Kaggle run 383577550)",
+  "source_detail": "results/kaggle_rerun/inverse_true_vs_alternative/summary.json",
+  "source_file": "results/kaggle_rerun/inverse_true_vs_alternative/summary.json",
+  "status": "primary",
+  "note": "6 seeds"
  },
  "fenton_karma": {
   "source": "results/kaggle_rerun2/planar_second_model/fk_family.json",
@@ -242,11 +258,15 @@
    "0.4": 0.33421743186519637,
    "0.7": 1.1183748595341017,
    "1.0": 1.8377865645449685
-  }
+  },
+  "source_detail": "results/kaggle_rerun2/planar_second_model/fk_family.json",
+  "source_file": "results/kaggle_rerun2/planar_second_model/fk_family.json",
+  "status": "supplement",
+  "note": "second ionic model"
  },
  "geometries_seed0": {
   "source": "results/kaggle_rerun2/planar_geometry_sweep/geometries.json",
-  "note": "single twin seed (0); rule = some cells inside the patch inactive at T=60; the T=15 label is kept as a column only",
+  "note": "seed 0 only until Fix 6/7 is rerun",
   "four_paper_geometries": {
    "large_central": {
     "radius": 0.32,
@@ -364,7 +384,10 @@
     "inactive_in_patch_T60": 1282,
     "classification": "slowed_conduction"
    }
-  }
+  },
+  "source_detail": "results/kaggle_rerun2/planar_geometry_sweep/geometries.json",
+  "source_file": "results/kaggle_rerun2/planar_geometry_sweep/geometries.json",
+  "status": "supplement"
  },
  "atrium_tensor_B": {
   "source": "results/kaggle_rerun2/atrium_la_sim/summary.json",
@@ -403,15 +426,23 @@
    "interior_scar_nodes": 246,
    "pacing_node": 5582,
    "stim_nodes": 80
-  }
+  },
+  "source_detail": "results/kaggle_rerun2/atrium_la_sim/summary.json",
+  "source_file": "results/kaggle_rerun2/atrium_la_sim/summary.json",
+  "status": "primary",
+  "note": "solver level, tensor B"
  },
  "atrium_scar_conduction_velocity": {
-  "source": "results/kaggle_rerun2/atrium_la_sim/summary.json (fields.npz, act_heal) with la_sim_maps.py's cv_field formula; not a rerun of la_sim_maps.py",
+  "source": "results/kaggle_rerun2/atrium_la_sim/summary.json",
   "median_cv_scar_over_healthy_tissue_for_healthy_alternative": 0.8032472267082454,
-  "true_scar_elements_with_finite_activation": "11 / 558"
+  "true_scar_elements_with_finite_activation": "11 / 558",
+  "source_detail": "results/kaggle_rerun2/atrium_la_sim/summary.json (fields.npz, act_heal) with la_sim_maps.py's cv_field formula; not a rerun of la_sim_maps.py",
+  "source_file": "results/kaggle_rerun2/atrium_la_sim/summary.json",
+  "status": "primary",
+  "note": "re-derived from saved fields, not from la_sim_maps.py (replace in Fix 4)"
  },
  "slow_family_solver": {
-  "source": "results/kaggle_phase2_full/phase2_full.zip :: atrium_slow_conduction/summary.json (Kaggle run 383577550; healthy-total definition stored natively)",
+  "source": "results/kaggle_phase2_full/phase2_full.zip",
   "K_own_true_scar": 4.633437329067794,
   "t_healthy_total": 16.86,
   "t_true_total": 17.488,
@@ -464,10 +495,14 @@
     "egm_ptp_ratio_vs_true": 2.722009078176553,
     "egm_downslope_ratio_vs_true": 8.429949219775052
    }
-  }
+  },
+  "source_detail": "results/kaggle_phase2_full/phase2_full.zip :: atrium_slow_conduction/summary.json (Kaggle run 383577550; healthy-total definition stored natively)",
+  "source_file": "results/kaggle_phase2_full/phase2_full.zip",
+  "status": "primary",
+  "note": "member atrium_slow_conduction/summary.json"
  },
  "probe_budget_heldout": {
-  "source": "Kaggle eswar08/phase3-probe-budget Version 1 (run 383644730), copied from the log; see results/phase3/readout.md",
+  "source": "results/phase3_v1/results.json",
   "design": "results/phase3/design.md",
   "criterion": "95% power on the worst held-out alternative (b=0.03,0.07,0.15,0.3,0.55) at 5% false alarm; healthy-total normalisation; null = not reached with 300 probes",
   "activation_no_position_error": [
@@ -577,10 +612,14 @@
     "worst_test_power": 1.0,
     "false_alarm": 0.05
    }
-  ]
+  ],
+  "source_detail": "Kaggle eswar08/phase3-probe-budget Version 1 (run 383644730), copied from the log; see results/phase3/readout.md",
+  "source_file": "results/phase3_v1/results.json",
+  "status": "primary",
+  "note": "Version 1: design b 0.05-0.7, test b 0.03-0.55, fixed before the run"
  },
  "probe_budget_heldout_v2": {
-  "source": "Kaggle eswar08/phase3-probe-budget Version 2 (run 383662974), copied from the log; see results/phase3/readout_v2.md",
+  "source": "results/phase3_v2/results.json",
   "design": "results/phase3/design_v2.md (chosen after seeing version 1; report both)",
   "criterion": "95% power on the worst held-out alternative (b=0.04,0.085,0.125,0.25,0.35,0.475,0.625) at 5% false alarm; primary rule 'designed'; null = not reached with 300 probes",
   "activation_no_position_error": [
@@ -694,11 +733,15 @@
     "worst_test_power": 0.997,
     "false_alarm": 0.04
    }
-  ]
+  ],
+  "source_detail": "Kaggle eswar08/phase3-probe-budget Version 2 (run 383662974), copied from the log; see results/phase3/readout_v2.md",
+  "source_file": "results/phase3_v2/results.json",
+  "status": "exploratory",
+  "note": "Version 2: designed after Version 1's result was known"
  },
  "_pending": [],
  "slow_family_neural_twins": {
-  "source": "results/kaggle_phase2_full/phase2_full.zip :: atrium_slow_twins/summary.json (96 twins trained in Kaggle run 383332386, re-scored from checkpoints in run 383577550)",
+  "source": "results/kaggle_phase2_full/phase2_full.zip",
   "steps": 20000,
   "n_seeds": 8,
   "n_fits": 96,
@@ -1255,7 +1298,11 @@
      }
     }
    }
-  }
+  },
+  "source_detail": "results/kaggle_phase2_full/phase2_full.zip :: atrium_slow_twins/summary.json (96 twins trained in Kaggle run 383332386, re-scored from checkpoints in run 383577550)",
+  "source_file": "results/kaggle_phase2_full/phase2_full.zip",
+  "status": "primary",
+  "note": "member atrium_slow_twins/summary.json; 20000 steps chosen by the pilot rule before the run"
  },
  "phase4_scar_variation": {
   "source": "results/phase4/scar_variation.json",
@@ -1362,7 +1409,10 @@
     "remote_pct_b04": 0.005,
     "remote_pct_b1": 0.007
    }
-  }
+  },
+  "source_detail": "results/phase4/scar_variation.json",
+  "source_file": "results/phase4/scar_variation.json",
+  "status": "supplement"
  },
  "phase4_baselines": {
   "source": "results/phase4/baselines.json",
@@ -1575,7 +1625,10 @@
      "p90_sd_pct": 0.1297
     }
    }
-  }
+  },
+  "source_detail": "results/phase4/baselines.json",
+  "source_file": "results/phase4/baselines.json",
+  "status": "primary"
  },
  "phase4_ten_atria": {
   "source": "results/phase4/ten_atria.json",
@@ -1609,6 +1662,252 @@
    },
    "above_fibernet_b04_0.399pct": 8,
    "atria_with_all_orifices_matched": 4
-  }
+  },
+  "source_detail": "results/phase4/ten_atria.json",
+  "source_file": "results/phase4/ten_atria.json",
+  "status": "primary"
+ },
+ "probe_budget_1pct_heldout": {
+  "value": ">300",
+  "meaning": "probes needed for 95% power at 5% false alarm, activation-time probes, 1% timing error, no position error",
+  "power_with_15_designed_probes": 0.167,
+  "power_with_300_designed_probes": 0.7418,
+  "false_alarm_at_300": 0.0501,
+  "design_set_budget": 14,
+  "missed_alternative": "b = 0.3",
+  "timing_error_ms": 2.17494,
+  "design_b": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.7
+  ],
+  "test_b": [
+   0.03,
+   0.07,
+   0.15,
+   0.3,
+   0.55
+  ],
+  "worst_case_over_test_b": true,
+  "source_file": "results/phase3_v1/results.json",
+  "source": "results/phase3_v1/results.json",
+  "status": "primary",
+  "note": "design fixed before the run (results/phase3/design.md); the headline probe result",
+  "source_detail": "results/phase3_v1/results.json"
+ },
+ "probe_budget_1pct_exploratory": {
+  "value": 29,
+  "meaning": "same criterion, Version 2 placement (designed after Version 1's result was known)",
+  "power_with_15_designed_probes": 0.8143,
+  "false_alarm_at_m": 0.0489,
+  "timing_error_ms": 2.17494,
+  "design_b": [
+   0.03,
+   0.05,
+   0.07,
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.4,
+   0.55,
+   0.7
+  ],
+  "test_b": [
+   0.04,
+   0.085,
+   0.125,
+   0.25,
+   0.35,
+   0.475,
+   0.625
+  ],
+  "source_file": "results/phase3_v2/results.json",
+  "source": "results/phase3_v2/results.json",
+  "status": "exploratory",
+  "note": "all test b lie inside the design range 0.03-0.7, so it is an easier test; report as exploratory",
+  "source_detail": "results/phase3_v2/results.json"
+ },
+ "remote_separation_neural_twins": {
+  "comparisons": 6,
+  "intervals_overlap_in": 0,
+  "alternative_higher_in_all_seeds_in": 6,
+  "diff_pp_range": [
+   0.14748212573949698,
+   0.35842239395741915
+  ],
+  "diff_ms_range": [
+   0.32076477455586155,
+   0.7795472015137491
+  ],
+  "largest_diff_below_1pct_timing_error": true,
+  "ms_per_pct_of_healthy_total": 2.17494,
+  "by_network": {
+   "mlp": {
+    "reference": {
+     "mean": 0.4584950807332181,
+     "lo": 0.44573031782675326,
+     "hi": 0.47125984363968293
+    },
+    "b=0.2": {
+     "alternative": {
+      "mean": 0.8125481362135473,
+      "lo": 0.7734653453812712,
+      "hi": 0.8516309270458233
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.3540530554803293,
+     "diff_pp_paired_ci": [
+      0.309222725884492,
+      0.39888338507616655
+     ],
+     "diff_ms_paired_mean": 0.7700441524863874,
+     "diff_ms_paired_ci": [
+      0.672540875435217,
+      0.8675474295375576
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    },
+    "b=0.4": {
+     "alternative": {
+      "mean": 0.6406023601284877,
+      "lo": 0.6252697997738534,
+      "hi": 0.655934920483122
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.1821072793952697,
+     "diff_pp_paired_ci": [
+      0.1587740893550128,
+      0.20544046943552657
+     ],
+     "diff_ms_paired_mean": 0.3960724062479478,
+     "diff_ms_paired_ci": [
+      0.3453241179017915,
+      0.4468206945941041
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    }
+   },
+   "chebykan": {
+    "reference": {
+     "mean": 0.354498041675433,
+     "lo": 0.3454391697569232,
+     "hi": 0.36355691359394277
+    },
+    "b=0.2": {
+     "alternative": {
+      "mean": 0.712920435632852,
+      "lo": 0.6949519743570528,
+      "hi": 0.7308888969086512
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.35842239395741915,
+     "diff_pp_paired_ci": [
+      0.3395346278149031,
+      0.3773101600999352
+     ],
+     "diff_ms_paired_mean": 0.7795472015137491,
+     "diff_ms_paired_ci": [
+      0.7384674434197454,
+      0.820626959607753
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    },
+    "b=0.4": {
+     "alternative": {
+      "mean": 0.5088010362085836,
+      "lo": 0.4999743804810643,
+      "hi": 0.517627691936103
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.15430299453315066,
+     "diff_pp_paired_ci": [
+      0.14094864322213466,
+      0.16765734584416667
+     ],
+     "diff_ms_paired_mean": 0.33559975492993066,
+     "diff_ms_paired_ci": [
+      0.30655484208954953,
+      0.36464466777031185
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    }
+   },
+   "bspline_kan": {
+    "reference": {
+     "mean": 0.36417826731080416,
+     "lo": 0.3553683477638325,
+     "hi": 0.3729881868577758
+    },
+    "b=0.2": {
+     "alternative": {
+      "mean": 0.7223465826853448,
+      "lo": 0.7097786946260034,
+      "hi": 0.7349144707446862
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.35816831537454075,
+     "diff_pp_paired_ci": [
+      0.34121796466607246,
+      0.37511866608300903
+     ],
+     "diff_ms_paired_mean": 0.7789945958407036,
+     "diff_ms_paired_ci": [
+      0.7421286000708276,
+      0.8158605916105797
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    },
+    "b=0.4": {
+     "alternative": {
+      "mean": 0.5116603930503011,
+      "lo": 0.5018343684683156,
+      "hi": 0.5214864176322865
+     },
+     "intervals_overlap": false,
+     "diff_pp_paired_mean": 0.14748212573949698,
+     "diff_pp_paired_ci": [
+      0.13432285204540284,
+      0.16064139943359113
+     ],
+     "diff_ms_paired_mean": 0.32076477455586155,
+     "diff_ms_paired_ci": [
+      0.29214414382762843,
+      0.3493854052840947
+     ],
+     "alternative_higher_than_reference_in_seeds": 8
+    }
+   }
+  },
+  "reading": "alternative twin's remote error is larger than the reference twin's in every comparison and every seed (paired); the difference is below the 1% timing error assumed in the probe study",
+  "source_file": "results/phase2/remote_separation.json",
+  "source": "results/phase2/remote_separation.json",
+  "status": "primary",
+  "note": "from the 96 Phase 2 twins; remote = non-scar nodes >= 5 mm from the scar, % of the healthy total activation time",
+  "source_detail": "results/phase2/remote_separation.json"
+ },
+ "fitting_error_vs_signal": {
+  "solver_remote_signal_b0.4_pct": 0.3986390979877507,
+  "by_network": {
+   "mlp": {
+    "reference_twin_remote_error_pct": 0.4584950807332181,
+    "exceeds_signal": true
+   },
+   "chebykan": {
+    "reference_twin_remote_error_pct": 0.354498041675433,
+    "exceeds_signal": false
+   },
+   "bspline_kan": {
+    "reference_twin_remote_error_pct": 0.36417826731080416,
+    "exceeds_signal": false
+   }
+  },
+  "source_file": "results/phase2/remote_separation.json",
+  "source": "results/phase2/remote_separation.json",
+  "status": "primary",
+  "note": "signal from results/phase3_v1/results.json (remote_rms_pct_check['0.4']); only the MLP exceeds it",
+  "source_detail": "results/phase2/remote_separation.json"
  }
 }

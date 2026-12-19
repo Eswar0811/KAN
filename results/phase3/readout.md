@@ -1,5 +1,8 @@
 # Phase 3 results: probe budget with a held-out test
 
+**Status: PRIMARY.** Design and test sets were fixed before the run (design.md). This is the headline probe result.
+Raw files: results/phase3_v1/ (results.json, report.md; checksums in results/phase3_checksums.txt).
+
 Run: Kaggle notebook eswar08/phase3-probe-budget, Version 1 (run 383644730), CPU, succeeded in 338.7 s on 2026-12-16.
 Design: design.md (fixed before the run). The typed script passed its hash check (e2a4a1ecf554).
 Numbers below are copied from the run log. results.json and report.md are in the run output (not yet downloaded).

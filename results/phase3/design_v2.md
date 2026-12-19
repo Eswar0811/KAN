@@ -1,5 +1,7 @@
 # Phase 3 version 2: design, fixed before the run (2026-12-16)
 
+**Status: EXPLORATORY.** Fixed before this run, but after Version 1's result was known. Version 1 is the primary result.
+
 This is a follow-up chosen AFTER seeing version 1. Version 1 stays on record and is reported with it.
 
 Why: in version 1 the designed probes missed b=0.3, which lay between two design values, and random probes near the

@@ -3,6 +3,10 @@
 Reads only saved result files (results/kaggle_rerun*, later phases add theirs); computes nothing new except
 re-derivations that are labelled as such (remote differences on the agreed definition, scar conduction velocity).
 Write the paper from this file only.   Run:  python scripts/build_paper_numbers.py
+
+This script makes the Phase-1 sections only. Later sections (inverse D error, slow-family twins, probe budget, Phase 4) were
+added to the file by other steps, so by default this writes results/paper_numbers.phase1_rebuild.json and leaves the real
+file alone. Pass --force to overwrite sections in results/paper_numbers.json (diff it first).
 """
 from __future__ import annotations
 
@@ -13,7 +17,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 R1, R2 = ROOT / "results/kaggle_rerun", ROOT / "results/kaggle_rerun2"
-OUT = ROOT / "results/paper_numbers.json"
+import sys
+OUT_REAL = ROOT / "results/paper_numbers.json"
+FORCE = "--force" in sys.argv
+OUT = OUT_REAL if FORCE else ROOT / "results/paper_numbers.phase1_rebuild.json"
 
 
 def J(p: Path):
@@ -24,7 +31,7 @@ def src(p: Path) -> str:
     return str(p.relative_to(ROOT))
 
 
-N: dict = {}
+N: dict = json.loads(OUT_REAL.read_text()) if OUT_REAL.exists() else {}   # merge: keep sections other scripts added
 pending: list[str] = []
 
 # ---------------------------------------------------------------- planar, 8 seeds
@@ -136,15 +143,13 @@ N["slow_family_solver"] = {"source": src(f) + " + atrium_family.npz (remote perc
                            "non-scar nodes >= 5 mm from the scar, divided by the healthy total)",
                            "K_own_true_scar": sl["true_scar"]["K_own"], "t_healthy_total": t_heal, "t_true_total": t_true, "by_b": rows}
 
-# ---------------------------------------------------------------- probe budget (provisional until Phase 3)
-f = R2 / "probe_budget/probe_budget.json"
-pb = J(f)
-N["probe_budget_PROVISIONAL"] = {"source": src(f), "status": "provisional: no held-out test, 200 random draws, normalised by the scarred total",
-                                 "rows": pb["rows"], "worst_case": pb["worst_case"]}
-pending.append("probe_budget: provisional until Phase 3 (held-out test, 500+ draws, false-alarm check, healthy-total normalisation).")
-pending.append("slow_family_solver: rerun scripts/atrium_slow_conduction.py on Kaggle so the saved summary.json carries the healthy-total "
-               "columns natively (values here are re-derived from the saved arrays and agree with the guide to the last digit).")
+# probe budget: the provisional 200-draw block is superseded by the held-out sections (Phase 3), which other scripts add.
+N.pop("probe_budget_PROVISIONAL", None)
+pending = []
 
 N["_pending"] = pending
 OUT.write_text(json.dumps(N, indent=1))
 print("wrote", OUT, "| pending:", len(pending))
+if FORCE:
+    import subprocess  # re-apply the Fix-0 fields (status, source_file)
+    subprocess.run([sys.executable, str(ROOT / "scripts/annotate_paper_numbers.py")], check=True)

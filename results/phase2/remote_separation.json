@@ -1,0 +1,155 @@
+{
+ "source": "results/kaggle_phase2_full/phase2_full.zip",
+ "summary": {
+  "comparisons": 6,
+  "intervals_overlap_in": 0,
+  "alternative_higher_in_all_seeds_in": 6,
+  "diff_pp_range": [
+   0.14748212573949698,
+   0.35842239395741915
+  ],
+  "diff_ms_range": [
+   0.32076477455586155,
+   0.7795472015137491
+  ],
+  "largest_diff_below_1pct_timing_error": true,
+  "ms_per_pct_of_healthy_total": 2.17494
+ },
+ "by_network": {
+  "mlp": {
+   "reference": {
+    "mean": 0.4584950807332181,
+    "lo": 0.44573031782675326,
+    "hi": 0.47125984363968293
+   },
+   "b=0.2": {
+    "alternative": {
+     "mean": 0.8125481362135473,
+     "lo": 0.7734653453812712,
+     "hi": 0.8516309270458233
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.3540530554803293,
+    "diff_pp_paired_ci": [
+     0.309222725884492,
+     0.39888338507616655
+    ],
+    "diff_ms_paired_mean": 0.7700441524863874,
+    "diff_ms_paired_ci": [
+     0.672540875435217,
+     0.8675474295375576
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   },
+   "b=0.4": {
+    "alternative": {
+     "mean": 0.6406023601284877,
+     "lo": 0.6252697997738534,
+     "hi": 0.655934920483122
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.1821072793952697,
+    "diff_pp_paired_ci": [
+     0.1587740893550128,
+     0.20544046943552657
+    ],
+    "diff_ms_paired_mean": 0.3960724062479478,
+    "diff_ms_paired_ci": [
+     0.3453241179017915,
+     0.4468206945941041
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   }
+  },
+  "chebykan": {
+   "reference": {
+    "mean": 0.354498041675433,
+    "lo": 0.3454391697569232,
+    "hi": 0.36355691359394277
+   },
+   "b=0.2": {
+    "alternative": {
+     "mean": 0.712920435632852,
+     "lo": 0.6949519743570528,
+     "hi": 0.7308888969086512
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.35842239395741915,
+    "diff_pp_paired_ci": [
+     0.3395346278149031,
+     0.3773101600999352
+    ],
+    "diff_ms_paired_mean": 0.7795472015137491,
+    "diff_ms_paired_ci": [
+     0.7384674434197454,
+     0.820626959607753
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   },
+   "b=0.4": {
+    "alternative": {
+     "mean": 0.5088010362085836,
+     "lo": 0.4999743804810643,
+     "hi": 0.517627691936103
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.15430299453315066,
+    "diff_pp_paired_ci": [
+     0.14094864322213466,
+     0.16765734584416667
+    ],
+    "diff_ms_paired_mean": 0.33559975492993066,
+    "diff_ms_paired_ci": [
+     0.30655484208954953,
+     0.36464466777031185
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   }
+  },
+  "bspline_kan": {
+   "reference": {
+    "mean": 0.36417826731080416,
+    "lo": 0.3553683477638325,
+    "hi": 0.3729881868577758
+   },
+   "b=0.2": {
+    "alternative": {
+     "mean": 0.7223465826853448,
+     "lo": 0.7097786946260034,
+     "hi": 0.7349144707446862
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.35816831537454075,
+    "diff_pp_paired_ci": [
+     0.34121796466607246,
+     0.37511866608300903
+    ],
+    "diff_ms_paired_mean": 0.7789945958407036,
+    "diff_ms_paired_ci": [
+     0.7421286000708276,
+     0.8158605916105797
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   },
+   "b=0.4": {
+    "alternative": {
+     "mean": 0.5116603930503011,
+     "lo": 0.5018343684683156,
+     "hi": 0.5214864176322865
+    },
+    "intervals_overlap": false,
+    "diff_pp_paired_mean": 0.14748212573949698,
+    "diff_pp_paired_ci": [
+     0.13432285204540284,
+     0.16064139943359113
+    ],
+    "diff_ms_paired_mean": 0.32076477455586155,
+    "diff_ms_paired_ci": [
+     0.29214414382762843,
+     0.3493854052840947
+    ],
+    "alternative_higher_than_reference_in_seeds": 8
+   }
+  }
+ }
+}

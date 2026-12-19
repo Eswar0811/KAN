@@ -45,6 +45,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+from src.evaluation.optical_metrics import relative_l2  # noqa: E402  (the metric behind d_relative_error in scripts/run_inverse_recovery.py)
 from src.generators.ischemic_patch import build_circular_patch_D, circular_patch_mask  # noqa: E402
 from src.models.inverse_losses import InverseLossWeights, inverse_total_loss  # noqa: E402
 from src.models.inverse_pinn import InverseRecoveryModel  # noqa: E402
@@ -107,7 +108,10 @@ def train_and_score(ref, seed: int, steps: int, label: str, true_patch: np.ndarr
             "D_outside_mean": float(D_pred[~true_patch].mean()),
             # mean over the grid of |D_pred - D_true| / D_healthy, D_true = the TRUE ischemic conductivity map
             # (for the alternative field this measures how far the recovered map is from the real tissue)
-            "D_rel_err_mean": float(np.mean(np.abs(D_pred - D_true)) / D_healthy),
+            "D_rel_err_mean": float(np.mean(np.abs(D_pred - D_true)) / D_healthy),   # supplement only (Fix 5)
+            # PRIMARY (Fix 5): relative L2 error of the recovered conductivity map, as in run_inverse_recovery.py / evaluate_recovery
+            "d_relative_error": relative_l2(D_pred.flatten(), D_true.flatten()),
+            "_D_pred": D_pred,
             "predicted_ischemic_cells": int(pred_patch.sum()),
             "train_seconds": time.time() - t0}
 
@@ -121,6 +125,10 @@ def aggregate() -> None:
          "alternative_iou_mean": float(np.mean([r["alternative"]["patch_iou"] for r in rows])),
          "true_D_rel_err_mean": float(np.mean([r["true"]["D_rel_err_mean"] for r in rows])) if "D_rel_err_mean" in rows[0]["true"] else None,
          "alternative_D_rel_err_mean": float(np.mean([r["alternative"]["D_rel_err_mean"] for r in rows])) if "D_rel_err_mean" in rows[0]["alternative"] else None,
+         "true_d_relative_error_mean": float(np.mean([r["true"]["d_relative_error"] for r in rows])) if "d_relative_error" in rows[0]["true"] else None,
+         "alternative_d_relative_error_mean": float(np.mean([r["alternative"]["d_relative_error"] for r in rows])) if "d_relative_error" in rows[0]["alternative"] else None,
+         "true_d_relative_error": [r["true"].get("d_relative_error") for r in rows],
+         "alternative_d_relative_error": [r["alternative"].get("d_relative_error") for r in rows],
          "true_iou": [r["true"]["patch_iou"] for r in rows], "alternative_iou": [r["alternative"]["patch_iou"] for r in rows]}
     (OUT_DIR / "summary.json").write_text(json.dumps(s, indent=2))
     print(json.dumps(s, indent=2))
@@ -153,6 +161,9 @@ def main() -> None:
     res = {"seed": args.seed, "steps": args.steps, "operator": "div(D grad V) (physics_residual with grad_D)",
            "true": train_and_score(ref_i, args.seed, args.steps, "true", patch, d["healthy_D"], D_true),
            "alternative": train_and_score(ref_h, args.seed, args.steps, "alternative", patch, d["healthy_D"], D_true)}
+    # keep the recovered maps so the metric can be re-evaluated without retraining (Fix 5)
+    np.savez_compressed(OUT_DIR / f"seed{args.seed}_D_pred.npz", D_true=D_true, D_pred_true_field=res["true"].pop("_D_pred"),
+                        D_pred_alternative_field=res["alternative"].pop("_D_pred"))
     out = OUT_DIR / (f"seed{args.seed}.json" if args.steps == CFG["trainer"]["max_epochs_adam"] else f"smoke_seed{args.seed}.json")
     out.write_text(json.dumps(res, indent=2))
     print(f"seed {args.seed}: patch IoU true {res['true']['patch_iou']:.3f}, alternative {res['alternative']['patch_iou']:.3f}  -> {out}")

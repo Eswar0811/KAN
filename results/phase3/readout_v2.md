@@ -1,5 +1,9 @@
 # Phase 3 version 2 results (follow-up chosen after seeing version 1)
 
+**Status: EXPLORATORY.** Designed after Version 1's result was known, and an easier test (all held-out b lie inside the
+design range). Report it as exploratory next to Version 1, never as the planned result.
+Raw files: results/phase3_v2/ (results.json, report.md; checksums in results/phase3_checksums.txt).
+
 Run: Kaggle notebook eswar08/phase3-probe-budget, Version 2 (run 383662974), CPU, succeeded in 659.2 s on 2026-12-16.
 Design: design_v2.md (fixed before the run). The log shows "version 2 text ok" (hash fa64d87a16a3).
 Version 1 (readout.md) stays on record and is reported with this. Numbers are copied from the run log.
@@ -9,7 +13,7 @@ Version 1 (readout.md) stays on record and is reported with this. Numbers are co
 - Measured false-alarm rates 0.040 to 0.057.
 
 ## Activation-time probes
-| position error | timing error (ms) | designed (PRIMARY) | power / false alarm / plain chi2 false alarm | design set | designed, 5 mm apart | random near (p10-p90) | random anywhere (p10-p90) | power at 15 designed |
+| position error | timing error (ms) | designed (exploratory) | power / false alarm / plain chi2 false alarm | design set | designed, 5 mm apart | random near (p10-p90) | random anywhere (p10-p90) | power at 15 designed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 mm | 0.5% (1.1) | 4 | 0.954 / 0.047 / 0.048 | 4 | 3 | 10 (6-15) | 70 (45-95) | 1.000 |
 | 0 mm | 1% (2.2) | 29 | 0.962 / 0.049 / 0.054 | 33 | >300 | 81 (66-96) | >300 (>300->300) | 0.814 |
