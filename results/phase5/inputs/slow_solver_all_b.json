@@ -1,0 +1,58 @@
+{
+ "0.00025": {
+  "inactive_scar": 246,
+  "inactive_elsewhere": 0,
+  "K_own": 2.170617558069932,
+  "remote_rms_pct": 1.4339803263278589e-06,
+  "amp": 0.0,
+  "slope": 0.0
+ },
+ "0.05": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 5.436388761290161,
+  "remote_rms_pct": 0.467712673834988,
+  "amp": 0.10616289346119227,
+  "slope": -0.11472892843699578
+ },
+ "0.1": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 3.800897955036333,
+  "remote_rms_pct": 0.626867384079153,
+  "amp": 0.11330492536999803,
+  "slope": 0.45289489575929087
+ },
+ "0.2": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 2.636563928485154,
+  "remote_rms_pct": 0.6444516465227996,
+  "amp": 0.16453775407439816,
+  "slope": 0.8178746905916894
+ },
+ "0.4": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 1.9291996424250248,
+  "remote_rms_pct": 0.3985991272361505,
+  "amp": 0.41391582112967434,
+  "slope": 1.2378346936525693
+ },
+ "0.7": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 1.454202771718643,
+  "remote_rms_pct": 1.2301425992479862,
+  "amp": 0.6813253996227432,
+  "slope": 1.5303015108237088
+ },
+ "1.0": {
+  "inactive_scar": 0,
+  "inactive_elsewhere": 0,
+  "K_own": 1.178048323838122,
+  "remote_rms_pct": 2.0512985440929348,
+  "amp": 0.86315943594707,
+  "slope": 1.6751359446699976
+ }
+}
