@@ -1,0 +1,1477 @@
+{
+ "atlas": {
+  "n_points": 8843,
+  "n_boundary_loops": 5,
+  "identity_max_abs_dD": 2.2805368704581497e-13,
+  "tensor_reading": "inverse_in_surface"
+ },
+ "n_retained": 27,
+ "n_excluded": 3,
+ "excluded": {
+  "5BHTH9RHH3PQT913I59W": {
+   "reason": "failed quality after pymeshfix repair",
+   "quality_min": 0.01825593195656995,
+   "non_manifold_edges": 0,
+   "boundary_edges": 0
+  },
+  "6799D6LEBH3NSRV1KH27": {
+   "reason": "failed quality after pymeshfix repair",
+   "quality_min": 0.05685443351237536,
+   "non_manifold_edges": 0,
+   "boundary_edges": 0
+  },
+  "7FUCNXB39F78WTOP5K71": {
+   "reason": "failed quality after pymeshfix repair",
+   "quality_min": 0.2929764063888913,
+   "non_manifold_edges": 0,
+   "boundary_edges": 0
+  }
+ },
+ "n_loops_match_atlas": 12,
+ "cv_ratios": [
+  1.7178359173699602,
+  1.5935767320880576,
+  1.4622082971300991,
+  1.7914832999338515,
+  1.4706528358712616,
+  1.6866544816159055,
+  1.8095065884309487,
+  1.4138156413075977,
+  1.7097595641294958,
+  1.455921329940758
+ ],
+ "n_scar_verified": 10,
+ "gate2": {
+  "ge_20_retained": true,
+  "median_area_60_to_150_cm2": true,
+  "all_retained_clipped_loops_match_atlas": false
+ },
+ "gate3": {
+  "identity_reproduces_tensors": true,
+  "cv_ratio_1p7_2p3_on_ge5_atria": false,
+  "all_simulated_scars_verified": true
+ },
+ "cases": {
+  "06SR5RBREL16DQ6M8LWS": {
+   "phase2_passed": true,
+   "area_cm2": 86.92086183236684,
+   "registration": {
+    "rigid_mean_mm": 2.2327128010625223,
+    "deformable_mean_mm": 1.6251090008224935,
+    "patient_to_atlas_mean_mm": 2.8895009782787384
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_1",
+     "n_vertices": 53,
+     "perimeter_mm": 54.20015464012343
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 21,
+     "perimeter_mm": 22.849162763803832
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 54,
+     "perimeter_mm": 56.23860567397953
+    },
+    {
+     "label": "mv",
+     "n_vertices": 60,
+     "perimeter_mm": 58.39437701152317
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 39,
+     "perimeter_mm": 39.039059860704256
+    }
+   ],
+   "n_removed_vertices": 981,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.3596950984389261,
+    "non_manifold_edges": 0,
+    "boundary_edges": 227
+   },
+   "scar_triangles": 827,
+   "pacing_node": 2395,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 20.300039479333332,
+    "cv": {
+     "n_along": 1529,
+     "n_across": 6932,
+     "cv_along": 1.1808162902685893,
+     "cv_across": 0.6873859594672125,
+     "ratio": 1.7178359173699602
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 827,
+      "scar_nodes": 478,
+      "blocked_in_scar": 352,
+      "blocked_total": 352
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 35.283695936203
+  },
+  "0RZDK210BSMWAA6467LU": {
+   "phase2_passed": true,
+   "area_cm2": 120.68420177297465,
+   "registration": {
+    "rigid_mean_mm": 2.800091673579655,
+    "deformable_mean_mm": 1.899732159263492,
+    "patient_to_atlas_mean_mm": 3.2294254893723595
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_3",
+     "n_vertices": 68,
+     "perimeter_mm": 64.94915630476056
+    },
+    {
+     "label": "mv",
+     "n_vertices": 125,
+     "perimeter_mm": 124.96925032373603
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 67,
+     "perimeter_mm": 66.93339548666728
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 51,
+     "perimeter_mm": 50.61154074490908
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 38,
+     "perimeter_mm": 38.03936954309768
+    }
+   ],
+   "n_removed_vertices": 1576,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.3089792092336709,
+    "non_manifold_edges": 0,
+    "boundary_edges": 349
+   },
+   "scar_triangles": 925,
+   "pacing_node": 1678,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 23.12121808542601,
+    "cv": {
+     "n_along": 2102,
+     "n_across": 7891,
+     "cv_along": 1.2099877366414904,
+     "cv_across": 0.7592905394998131,
+     "ratio": 1.5935767320880576
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 925,
+      "scar_nodes": 521,
+      "blocked_in_scar": 404,
+      "blocked_total": 404
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 53.10312843322754
+  },
+  "1D7CUD1955YZPGK8XHJX": {
+   "phase2_passed": true,
+   "area_cm2": 106.34623330568748,
+   "registration": {
+    "rigid_mean_mm": 1.9842275512369558,
+    "deformable_mean_mm": 1.6768451491572856,
+    "patient_to_atlas_mean_mm": 2.962551730401251
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "pv_4",
+     "n_vertices": 47,
+     "perimeter_mm": 46.70610339186568
+    },
+    {
+     "label": "mv",
+     "n_vertices": 102,
+     "perimeter_mm": 100.13090938931686
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 54,
+     "perimeter_mm": 53.42515451198771
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 40,
+     "perimeter_mm": 39.19801553689521
+    }
+   ],
+   "n_removed_vertices": 1004,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.32353868129539726,
+    "non_manifold_edges": 0,
+    "boundary_edges": 243
+   },
+   "scar_triangles": 919,
+   "pacing_node": 9335,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 27.740897944528307,
+    "cv": {
+     "n_along": 1912,
+     "n_across": 7187,
+     "cv_along": 1.1360702309364399,
+     "cv_across": 0.7769551254538933,
+     "ratio": 1.4622082971300991
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 919,
+      "scar_nodes": 521,
+      "blocked_in_scar": 400,
+      "blocked_total": 400
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 56.04526615142822
+  },
+  "1GU15S0GJ6PFNARO469W": {
+   "phase2_passed": true,
+   "area_cm2": 78.70571372300508,
+   "registration": {
+    "rigid_mean_mm": 2.250634230883389,
+    "deformable_mean_mm": 1.8528091238777946,
+    "patient_to_atlas_mean_mm": 2.8992130294259755
+   },
+   "n_loops": 2,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 92,
+     "perimeter_mm": 90.1741613124509
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 46,
+     "perimeter_mm": 44.90141573059413
+    }
+   ],
+   "n_removed_vertices": 286,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.35437506906816657,
+    "non_manifold_edges": 0,
+    "boundary_edges": 138
+   },
+   "scar_triangles": 658,
+   "pacing_node": 975,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 22.78352011446608,
+    "cv": {
+     "n_along": 1551,
+     "n_across": 6357,
+     "cv_along": 1.141868737778535,
+     "cv_across": 0.6373873191118763,
+     "ratio": 1.7914832999338515
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 658,
+      "scar_nodes": 372,
+      "blocked_in_scar": 288,
+      "blocked_total": 288
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 36.173423290252686
+  },
+  "1MHBF3G6DCPWHSKG7XCP": {
+   "phase2_passed": true,
+   "area_cm2": 83.84813513685346,
+   "registration": {
+    "rigid_mean_mm": 2.1187640560262846,
+    "deformable_mean_mm": 1.5750010109810508,
+    "patient_to_atlas_mean_mm": 2.611926306194707
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_3",
+     "n_vertices": 49,
+     "perimeter_mm": 49.00513573107655
+    },
+    {
+     "label": "mv",
+     "n_vertices": 122,
+     "perimeter_mm": 120.18568594715644
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 51,
+     "perimeter_mm": 51.7478936551802
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 22,
+     "perimeter_mm": 21.350631354940315
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 32,
+     "perimeter_mm": 31.832152279286007
+    }
+   ],
+   "n_removed_vertices": 1340,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.32605051563119575,
+    "non_manifold_edges": 0,
+    "boundary_edges": 276
+   },
+   "scar_triangles": 637,
+   "pacing_node": 408,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 20.535762419772134,
+    "cv": {
+     "n_along": 1088,
+     "n_across": 5939,
+     "cv_along": 1.1160164322097796,
+     "cv_across": 0.7588578384977008,
+     "ratio": 1.4706528358712616
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 637,
+      "scar_nodes": 371,
+      "blocked_in_scar": 268,
+      "blocked_total": 268
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 34.231940269470215
+  },
+  "23X6SY44VT9KFHR7S7OC": {
+   "phase2_passed": true,
+   "area_cm2": 102.63414852934874,
+   "registration": {
+    "rigid_mean_mm": 2.633489679429288,
+    "deformable_mean_mm": 1.7857727890582886,
+    "patient_to_atlas_mean_mm": 2.7244759531720053
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "pv_1",
+     "n_vertices": 31,
+     "perimeter_mm": 32.651707617241996
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 31,
+     "perimeter_mm": 31.831479015279914
+    },
+    {
+     "label": "mv",
+     "n_vertices": 28,
+     "perimeter_mm": 27.849733032755992
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 38,
+     "perimeter_mm": 37.68466730698767
+    }
+   ],
+   "n_removed_vertices": 248,
+   "clip_radius_factor": 1.2,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.32880325087207884,
+    "non_manifold_edges": 0,
+    "boundary_edges": 128
+   },
+   "scar_triangles": 713,
+   "pacing_node": 3523,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 22.768221948134183,
+    "cv": {
+     "n_along": 2363,
+     "n_across": 9188,
+     "cv_along": 1.1735983326094506,
+     "cv_across": 0.6958143149064415,
+     "ratio": 1.6866544816159055
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 713,
+      "scar_nodes": 405,
+      "blocked_in_scar": 311,
+      "blocked_total": 311
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 42.58243203163147
+  },
+  "2XL5HSFSE93RMOJDRGR4": {
+   "phase2_passed": false,
+   "repaired": {
+    "quality_min": 0.31280569888234433,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0
+   },
+   "area_cm2": 98.7584138264634,
+   "registration": {
+    "rigid_mean_mm": 2.9371286938010988,
+    "deformable_mean_mm": 1.8591513344163917,
+    "patient_to_atlas_mean_mm": 2.843410574791332
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "pv_2",
+     "n_vertices": 48,
+     "perimeter_mm": 47.251040704167494
+    },
+    {
+     "label": "mv",
+     "n_vertices": 92,
+     "perimeter_mm": 94.38185650660284
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 57,
+     "perimeter_mm": 55.30284321554385
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 36,
+     "perimeter_mm": 34.68011076776945
+    }
+   ],
+   "n_removed_vertices": 1077,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.31280569888234433,
+    "non_manifold_edges": 0,
+    "boundary_edges": 233
+   },
+   "scar_triangles": 803,
+   "pacing_node": 5533,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 23.214698752720775,
+    "cv": {
+     "n_along": 2000,
+     "n_across": 6879,
+     "cv_along": 1.2409063336647692,
+     "cv_across": 0.6857705529222629,
+     "ratio": 1.8095065884309487
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 803,
+      "scar_nodes": 465,
+      "blocked_in_scar": 340,
+      "blocked_total": 340
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 54.12169075012207
+  },
+  "38CWS74285MFGZZXR09Z": {
+   "phase2_passed": true,
+   "area_cm2": 87.74167425831867,
+   "registration": {
+    "rigid_mean_mm": 2.0131287431146743,
+    "deformable_mean_mm": 1.7607052578923623,
+    "patient_to_atlas_mean_mm": 2.494619889379791
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 97,
+     "perimeter_mm": 96.8924011025702
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 23,
+     "perimeter_mm": 21.26875483370199
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 36,
+     "perimeter_mm": 37.6872113793425
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 26,
+     "perimeter_mm": 23.78601790408373
+    }
+   ],
+   "n_removed_vertices": 971,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.34510649878843436,
+    "non_manifold_edges": 0,
+    "boundary_edges": 182
+   },
+   "scar_triangles": 751,
+   "pacing_node": 8684,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 19.41819304463858,
+    "cv": {
+     "n_along": 1333,
+     "n_across": 6850,
+     "cv_along": 1.150102386844832,
+     "cv_across": 0.8134740861836378,
+     "ratio": 1.4138156413075977
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 751,
+      "scar_nodes": 431,
+      "blocked_in_scar": 322,
+      "blocked_total": 322
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 36.434247732162476
+  },
+  "3C2QTUNI0852XV7ZH4Q1": {
+   "phase2_passed": true,
+   "area_cm2": 83.21237107452444,
+   "registration": {
+    "rigid_mean_mm": 2.206551161443858,
+    "deformable_mean_mm": 1.847952381828618,
+    "patient_to_atlas_mean_mm": 2.639389073563497
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "pv_2",
+     "n_vertices": 48,
+     "perimeter_mm": 46.1357876194717
+    },
+    {
+     "label": "mv",
+     "n_vertices": 129,
+     "perimeter_mm": 127.62975595724119
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 21,
+     "perimeter_mm": 22.51951646473051
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 39,
+     "perimeter_mm": 37.259347320494285
+    }
+   ],
+   "n_removed_vertices": 1061,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3252937128898512,
+    "non_manifold_edges": 0,
+    "boundary_edges": 237
+   },
+   "scar_triangles": 662,
+   "pacing_node": 2631,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 18.69046188456374,
+    "cv": {
+     "n_along": 1243,
+     "n_across": 6913,
+     "cv_along": 1.282161462688481,
+     "cv_across": 0.7499074662824177,
+     "ratio": 1.7097595641294958
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 662,
+      "scar_nodes": 378,
+      "blocked_in_scar": 286,
+      "blocked_total": 286
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 35.7899055480957
+  },
+  "3DA0T2V6JJ2NLUAV6FWM": {
+   "phase2_passed": true,
+   "area_cm2": 132.5433706845803,
+   "registration": {
+    "rigid_mean_mm": 3.0107359866897005,
+    "deformable_mean_mm": 2.579406442033795,
+    "patient_to_atlas_mean_mm": 5.454169310503164
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_3",
+     "n_vertices": 59,
+     "perimeter_mm": 60.638893822103284
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 64,
+     "perimeter_mm": 63.64974148660551
+    },
+    {
+     "label": "mv",
+     "n_vertices": 176,
+     "perimeter_mm": 181.73906497476955
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 41,
+     "perimeter_mm": 38.736299032309354
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 91,
+     "perimeter_mm": 90.40077046188263
+    }
+   ],
+   "n_removed_vertices": 2360,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.36054106816395914,
+    "non_manifold_edges": 0,
+    "boundary_edges": 431
+   },
+   "scar_triangles": 940,
+   "pacing_node": 10452,
+   "sim": {
+    "activated_fraction": 1.0,
+    "total_activation_time": 33.64485848108663,
+    "cv": {
+     "n_along": 2690,
+     "n_across": 8407,
+     "cv_along": 1.130864487171848,
+     "cv_across": 0.776734610528622,
+     "ratio": 1.455921329940758
+    },
+    "scar_attempts": [
+     {
+      "scar": "atlas_scar",
+      "triangles": 940,
+      "scar_nodes": 526,
+      "blocked_in_scar": 416,
+      "blocked_total": 416
+     }
+    ],
+    "scar_verified": true
+   },
+   "runtime_s": 44.32443571090698
+  },
+  "4498CA6DZWELOXCBRYRF": {
+   "phase2_passed": true,
+   "area_cm2": 115.40535964611436,
+   "registration": {
+    "rigid_mean_mm": 2.6553703555371517,
+    "deformable_mean_mm": 1.7087047963835342,
+    "patient_to_atlas_mean_mm": 2.89518981201717
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_3",
+     "n_vertices": 57,
+     "perimeter_mm": 56.84036779998632
+    },
+    {
+     "label": "mv",
+     "n_vertices": 84,
+     "perimeter_mm": 84.17167033407901
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 62,
+     "perimeter_mm": 61.02045258468128
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 31,
+     "perimeter_mm": 31.00927611753246
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 24,
+     "perimeter_mm": 23.71959546618513
+    }
+   ],
+   "n_removed_vertices": 1344,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.33482697288860314,
+    "non_manifold_edges": 0,
+    "boundary_edges": 258
+   },
+   "scar_triangles": 767,
+   "pacing_node": 15,
+   "runtime_s": 14.865731716156006
+  },
+  "45C45I6IXAFGNRO067W9": {
+   "phase2_passed": true,
+   "area_cm2": 96.6905130818599,
+   "registration": {
+    "rigid_mean_mm": 2.7974598255253276,
+    "deformable_mean_mm": 2.2307032109543483,
+    "patient_to_atlas_mean_mm": 4.1067375348963555
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 155,
+     "perimeter_mm": 156.90371684611483
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 69,
+     "perimeter_mm": 72.2689693503655
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 42,
+     "perimeter_mm": 40.750391423034046
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 37,
+     "perimeter_mm": 36.42628206843015
+    }
+   ],
+   "n_removed_vertices": 1151,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.30912005229498934,
+    "non_manifold_edges": 0,
+    "boundary_edges": 303
+   },
+   "scar_triangles": 696,
+   "pacing_node": 2090,
+   "runtime_s": 15.721965312957764
+  },
+  "4CHFJGF6ZUM7CMZTNFQF": {
+   "phase2_passed": true,
+   "area_cm2": 139.22043796618107,
+   "registration": {
+    "rigid_mean_mm": 2.9335912792481094,
+    "deformable_mean_mm": 1.7178732080342831,
+    "patient_to_atlas_mean_mm": 2.637132882558036
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 121,
+     "perimeter_mm": 121.93481381290066
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 33,
+     "perimeter_mm": 32.709950277610986
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 39,
+     "perimeter_mm": 38.2530671388099
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 12,
+     "perimeter_mm": 12.523457706056286
+    }
+   ],
+   "n_removed_vertices": 587,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.33346042277450927,
+    "non_manifold_edges": 0,
+    "boundary_edges": 205
+   },
+   "scar_triangles": 1334,
+   "pacing_node": 4356,
+   "runtime_s": 15.795210838317871
+  },
+  "4EPVTT1HPA8U60CDUKXE": {
+   "phase2_passed": true,
+   "area_cm2": 175.96466344059266,
+   "registration": {
+    "rigid_mean_mm": 2.931339566012529,
+    "deformable_mean_mm": 1.8555621848225323,
+    "patient_to_atlas_mean_mm": 2.8299889635807536
+   },
+   "n_loops": 3,
+   "loops": [
+    {
+     "label": "pv_4",
+     "n_vertices": 73,
+     "perimeter_mm": 70.66165862155454
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 81,
+     "perimeter_mm": 80.01024379943493
+    },
+    {
+     "label": "mv",
+     "n_vertices": 47,
+     "perimeter_mm": 45.251631960208414
+    }
+   ],
+   "n_removed_vertices": 885,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3322768354446364,
+    "non_manifold_edges": 0,
+    "boundary_edges": 201
+   },
+   "scar_triangles": 1461,
+   "pacing_node": 8146,
+   "runtime_s": 16.541585683822632
+  },
+  "57SGAJMLCTCH92QUA0EE": {
+   "phase2_passed": true,
+   "area_cm2": 77.7663488204384,
+   "registration": {
+    "rigid_mean_mm": 2.0252901225047273,
+    "deformable_mean_mm": 1.516855603756355,
+    "patient_to_atlas_mean_mm": 2.1720443264963087
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 129,
+     "perimeter_mm": 123.92851647973703
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 31,
+     "perimeter_mm": 32.92260710431709
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 19,
+     "perimeter_mm": 18.319345881451827
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 19,
+     "perimeter_mm": 20.226492487676968
+    }
+   ],
+   "n_removed_vertices": 887,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.32501062134287495,
+    "non_manifold_edges": 0,
+    "boundary_edges": 198
+   },
+   "scar_triangles": 648,
+   "pacing_node": 7678,
+   "runtime_s": 14.766223430633545
+  },
+  "5FKQL4K14KCB72Y8YMC2": {
+   "phase2_passed": true,
+   "area_cm2": 88.84901745605643,
+   "registration": {
+    "rigid_mean_mm": 2.4959539597940688,
+    "deformable_mean_mm": 1.5183695361599578,
+    "patient_to_atlas_mean_mm": 1.985046661919787
+   },
+   "n_loops": 3,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 83,
+     "perimeter_mm": 83.3531804126343
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 45,
+     "perimeter_mm": 45.658402582839095
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 33,
+     "perimeter_mm": 34.18469932249111
+    }
+   ],
+   "n_removed_vertices": 609,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3589753376172752,
+    "non_manifold_edges": 0,
+    "boundary_edges": 161
+   },
+   "scar_triangles": 922,
+   "pacing_node": 696,
+   "runtime_s": 14.861302137374878
+  },
+  "5HH0WPWIY06DLAFOBQ4M": {
+   "phase2_passed": true,
+   "area_cm2": 77.78236363949807,
+   "registration": {
+    "rigid_mean_mm": 1.8451140523408296,
+    "deformable_mean_mm": 1.7274005410157327,
+    "patient_to_atlas_mean_mm": 3.4334019980320476
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 136,
+     "perimeter_mm": 136.88686263132124
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 28,
+     "perimeter_mm": 26.932557087680642
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 62,
+     "perimeter_mm": 59.722290245627235
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 21,
+     "perimeter_mm": 21.528595813200457
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 10,
+     "perimeter_mm": 9.587923443423026
+    }
+   ],
+   "n_removed_vertices": 1567,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.33542912463401553,
+    "non_manifold_edges": 0,
+    "boundary_edges": 257
+   },
+   "scar_triangles": 578,
+   "pacing_node": 7166,
+   "runtime_s": 14.230261325836182
+  },
+  "5QFK2PMHNX7UALK52NNA": {
+   "phase2_passed": true,
+   "area_cm2": 107.5221457751531,
+   "registration": {
+    "rigid_mean_mm": 2.614299740789777,
+    "deformable_mean_mm": 1.8048120599173652,
+    "patient_to_atlas_mean_mm": 2.624416655538443
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_1",
+     "n_vertices": 54,
+     "perimeter_mm": 52.654445766710786
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 56,
+     "perimeter_mm": 56.11618920716794
+    },
+    {
+     "label": "mv",
+     "n_vertices": 90,
+     "perimeter_mm": 88.83953201183942
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 38,
+     "perimeter_mm": 37.28135114686334
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 61,
+     "perimeter_mm": 63.09914251876807
+    }
+   ],
+   "n_removed_vertices": 1360,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.33898204539756593,
+    "non_manifold_edges": 0,
+    "boundary_edges": 299
+   },
+   "scar_triangles": 800,
+   "pacing_node": 9799,
+   "runtime_s": 14.486424684524536
+  },
+  "5UB5KFD2PK38Z4LS6W80": {
+   "phase2_passed": false,
+   "repaired": {
+    "quality_min": 0.328329716391387,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0
+   },
+   "area_cm2": 122.56295866356938,
+   "registration": {
+    "rigid_mean_mm": 2.603869819791596,
+    "deformable_mean_mm": 1.7164207094560702,
+    "patient_to_atlas_mean_mm": 2.682488881360643
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 142,
+     "perimeter_mm": 137.99185149086364
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 64,
+     "perimeter_mm": 59.706492639630916
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 49,
+     "perimeter_mm": 47.47105965984649
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 49,
+     "perimeter_mm": 45.66291695381953
+    }
+   ],
+   "n_removed_vertices": 1471,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.328329716391387,
+    "non_manifold_edges": 0,
+    "boundary_edges": 304
+   },
+   "scar_triangles": 876,
+   "pacing_node": 7467,
+   "runtime_s": 15.963881969451904
+  },
+  "78NJ5YFQF72BGC8RO51C": {
+   "phase2_passed": true,
+   "area_cm2": 76.2173699049672,
+   "registration": {
+    "rigid_mean_mm": 2.175610154938786,
+    "deformable_mean_mm": 1.5324461880608506,
+    "patient_to_atlas_mean_mm": 2.1105902928250453
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 105,
+     "perimeter_mm": 99.54846601617972
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 25,
+     "perimeter_mm": 26.755646503465318
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 30,
+     "perimeter_mm": 29.55579634090215
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 34,
+     "perimeter_mm": 33.48307956935092
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 9,
+     "perimeter_mm": 8.990966877817003
+    }
+   ],
+   "n_removed_vertices": 1099,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.3383154113229277,
+    "non_manifold_edges": 0,
+    "boundary_edges": 203
+   },
+   "scar_triangles": 601,
+   "pacing_node": 7049,
+   "runtime_s": 14.429685592651367
+  },
+  "8GYK8A9MBRC9TV0FVSRA": {
+   "phase2_passed": true,
+   "area_cm2": 117.54558635579127,
+   "registration": {
+    "rigid_mean_mm": 2.747079666438606,
+    "deformable_mean_mm": 1.9257104498974364,
+    "patient_to_atlas_mean_mm": 3.4023059531286606
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 108,
+     "perimeter_mm": 105.64456078777636
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 82,
+     "perimeter_mm": 78.29615309459821
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 52,
+     "perimeter_mm": 52.97220966167698
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 35,
+     "perimeter_mm": 34.64500966877896
+    }
+   ],
+   "n_removed_vertices": 1454,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3076554436343646,
+    "non_manifold_edges": 0,
+    "boundary_edges": 277
+   },
+   "scar_triangles": 837,
+   "pacing_node": 12061,
+   "runtime_s": 15.870735168457031
+  },
+  "8M99G0JLAXG9GLPV0O8G": {
+   "phase2_passed": true,
+   "area_cm2": 55.982189163618926,
+   "registration": {
+    "rigid_mean_mm": 2.2430756493857524,
+    "deformable_mean_mm": 1.6469849857302774,
+    "patient_to_atlas_mean_mm": 2.1716214008487253
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 155,
+     "perimeter_mm": 151.8429505147676
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 34,
+     "perimeter_mm": 33.68678457487581
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 32,
+     "perimeter_mm": 32.985706094905254
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 32,
+     "perimeter_mm": 29.989430178301838
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 11,
+     "perimeter_mm": 9.537891634796786
+    }
+   ],
+   "n_removed_vertices": 692,
+   "clip_radius_factor": 1.8,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.3216186924423842,
+    "non_manifold_edges": 0,
+    "boundary_edges": 264
+   },
+   "scar_triangles": 436,
+   "pacing_node": 876,
+   "runtime_s": 14.277993202209473
+  },
+  "8RE90C8H5DKF4V6HO8UU": {
+   "phase2_passed": true,
+   "area_cm2": 97.30988165677925,
+   "registration": {
+    "rigid_mean_mm": 2.391880515990051,
+    "deformable_mean_mm": 1.9290468127494218,
+    "patient_to_atlas_mean_mm": 2.965524844206734
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 136,
+     "perimeter_mm": 140.0324750798103
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 44,
+     "perimeter_mm": 43.81789382493919
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 39,
+     "perimeter_mm": 36.20906071390247
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 31,
+     "perimeter_mm": 27.90518289391248
+    }
+   ],
+   "n_removed_vertices": 1397,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3144643907025566,
+    "non_manifold_edges": 0,
+    "boundary_edges": 250
+   },
+   "scar_triangles": 828,
+   "pacing_node": 4330,
+   "runtime_s": 15.23587155342102
+  },
+  "8ZG2TRZ81MAWHZPN9KKG": {
+   "phase2_passed": true,
+   "area_cm2": 95.96851421128196,
+   "registration": {
+    "rigid_mean_mm": 2.013835851592101,
+    "deformable_mean_mm": 1.9312202099224007,
+    "patient_to_atlas_mean_mm": 3.737511882088965
+   },
+   "n_loops": 4,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 172,
+     "perimeter_mm": 166.15972085436016
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 31,
+     "perimeter_mm": 29.051811228152513
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 32,
+     "perimeter_mm": 31.04366767033324
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 70,
+     "perimeter_mm": 68.16344453379138
+    }
+   ],
+   "n_removed_vertices": 1842,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": false,
+   "clipped_quality": {
+    "quality_min": 0.3504112273497551,
+    "non_manifold_edges": 0,
+    "boundary_edges": 305
+   },
+   "scar_triangles": 663,
+   "pacing_node": 8852,
+   "runtime_s": 14.93537163734436
+  },
+  "9DCM2IB45SK6YKQNYUQY": {
+   "phase2_passed": true,
+   "area_cm2": 164.2273915287193,
+   "registration": {
+    "rigid_mean_mm": 3.1412859966573583,
+    "deformable_mean_mm": 2.473370590274515,
+    "patient_to_atlas_mean_mm": 4.961383439108156
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 201,
+     "perimeter_mm": 199.42718995050825
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 87,
+     "perimeter_mm": 85.53155570326854
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 93,
+     "perimeter_mm": 93.86358940478115
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 55,
+     "perimeter_mm": 54.42636142256959
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 9,
+     "perimeter_mm": 8.226141432959537
+    }
+   ],
+   "n_removed_vertices": 2864,
+   "clip_radius_factor": 1.8,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.31768152286731016,
+    "non_manifold_edges": 0,
+    "boundary_edges": 445
+   },
+   "scar_triangles": 1038,
+   "pacing_node": 3029,
+   "runtime_s": 16.542482614517212
+  },
+  "9DHWWP5Y66VDMPXISZ13": {
+   "phase2_passed": true,
+   "area_cm2": 107.90374088921594,
+   "registration": {
+    "rigid_mean_mm": 2.5010916828304195,
+    "deformable_mean_mm": 1.7585111538332652,
+    "patient_to_atlas_mean_mm": 3.1271719016156863
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "mv",
+     "n_vertices": 67,
+     "perimeter_mm": 67.59011675864319
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 69,
+     "perimeter_mm": 71.509751810389
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 28,
+     "perimeter_mm": 28.13268617074756
+    },
+    {
+     "label": "pv_3",
+     "n_vertices": 28,
+     "perimeter_mm": 27.80793303138249
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 9,
+     "perimeter_mm": 9.608703884923864
+    }
+   ],
+   "n_removed_vertices": 1809,
+   "clip_radius_factor": 2.2,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.346936961100017,
+    "non_manifold_edges": 0,
+    "boundary_edges": 201
+   },
+   "scar_triangles": 786,
+   "pacing_node": 4652,
+   "runtime_s": 15.099010944366455
+  },
+  "9DQYTIU00I4JC0OEOKQQ": {
+   "phase2_passed": true,
+   "area_cm2": 108.00251309636074,
+   "registration": {
+    "rigid_mean_mm": 2.418884768283617,
+    "deformable_mean_mm": 1.753135876808615,
+    "patient_to_atlas_mean_mm": 3.0341937404097536
+   },
+   "n_loops": 5,
+   "loops": [
+    {
+     "label": "pv_3",
+     "n_vertices": 57,
+     "perimeter_mm": 56.203887450232216
+    },
+    {
+     "label": "pv_1",
+     "n_vertices": 57,
+     "perimeter_mm": 55.07180539582048
+    },
+    {
+     "label": "pv_2",
+     "n_vertices": 67,
+     "perimeter_mm": 66.4838375307621
+    },
+    {
+     "label": "mv",
+     "n_vertices": 124,
+     "perimeter_mm": 128.56851707312168
+    },
+    {
+     "label": "pv_4",
+     "n_vertices": 9,
+     "perimeter_mm": 8.963970113356885
+    }
+   ],
+   "n_removed_vertices": 1536,
+   "clip_radius_factor": 1.5,
+   "loops_match_atlas": true,
+   "clipped_quality": {
+    "quality_min": 0.35430094873773743,
+    "non_manifold_edges": 0,
+    "boundary_edges": 314
+   },
+   "scar_triangles": 748,
+   "pacing_node": 10916,
+   "runtime_s": 14.696065187454224
+  }
+ }
+}

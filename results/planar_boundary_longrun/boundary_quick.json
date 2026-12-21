@@ -1,0 +1,80 @@
+{
+  "config": {
+    "healthy_D": 1.0,
+    "ischemic_D": 0.00025,
+    "patch_radius": 0.32,
+    "patch_center": [
+      0.5,
+      0.5
+    ],
+    "interface_width": 0.6
+  },
+  "stimulus": {
+    "amplitude": 1.0,
+    "width_frac": 0.05,
+    "t_on": 0.0,
+    "t_off": 2.0
+  },
+  "activation_threshold": 0.5,
+  "operator": "div(D grad V), conservative (mesh_utils.divergence_diffusion_no_flux)",
+  "inactive_vs_T": [
+    {
+      "T": 15.0,
+      "inactive": 3954,
+      "inside_patch": 3024,
+      "outside_patch": 930,
+      "inactive_share_of_patch": 0.581986143187067
+    },
+    {
+      "T": 20.0,
+      "inactive": 2456,
+      "inside_patch": 2456,
+      "outside_patch": 0,
+      "inactive_share_of_patch": 0.472671285604311
+    },
+    {
+      "T": 30.0,
+      "inactive": 2152,
+      "inside_patch": 2152,
+      "outside_patch": 0,
+      "inactive_share_of_patch": 0.41416474210931487
+    }
+  ],
+  "boundary": {
+    "T": 30.0,
+    "D_star": 0.00025,
+    "n_blocked": 2152,
+    "D": [
+      0.00024999999999999995,
+      0.00025,
+      0.0008175607011307293,
+      0.0026736220001334823,
+      0.0087433931079507,
+      0.028593018398391054,
+      0.09350611267692975,
+      0.30578769216063906,
+      1.0
+    ],
+    "inactive_fraction": [
+      1.0,
+      1.0,
+      0.9405204460966543,
+      0.7527881040892194,
+      0.36338289962825276,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "D_c_q1.0": 0.00025,
+    "fold_q1.0": 1.0,
+    "D_c_q0.999": 0.00025,
+    "fold_q0.999": 1.0,
+    "D_c_q0.99": 0.00025,
+    "fold_q0.99": 1.0,
+    "D_c_q0.95": 0.00025,
+    "fold_q0.95": 1.0,
+    "D_all_activate": 0.028593018398391054,
+    "note": "D_c_q is the largest swept D at which at least a fraction q of the blocked set stays inactive. When it equals D*, the fold value is 1 and carries no information; do not print it."
+  }
+}

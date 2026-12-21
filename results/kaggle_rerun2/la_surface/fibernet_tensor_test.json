@@ -1,0 +1,65 @@
+{
+ "eig_in_plane": {
+  "lam1_p5_50_95": [
+   0.5117,
+   1.0,
+   1.0221
+  ],
+  "lam2_p5_50_95": [
+   0.181,
+   0.4444,
+   0.4543
+  ],
+  "ratio_lam1_lam2_p5_50_95": [
+   1.543,
+   2.248,
+   4.137
+  ]
+ },
+ "dataset_map_cv_ratio_vs_axis_A": {
+  "n_along": 2184,
+  "n_across": 4259,
+  "cv_along": 0.11325861408974341,
+  "cv_across": 0.07996109838763249,
+  "ratio": 1.4164214395941943
+ },
+ "A_diff_over_25": {
+  "dt": 0.004,
+  "activated": 1.0,
+  "pearson_r": 0.9949193046068653,
+  "nrmse_affine": 0.10067560439645495,
+  "cv_ratio_vs_axis_A": {
+   "n_along": 1712,
+   "n_across": 4605,
+   "cv_along": 1.1988917655861948,
+   "cv_across": 0.8613249166709811,
+   "ratio": 1.3919158059654293
+  }
+ },
+ "B_inverse": {
+  "dt": 0.0031885903246389544,
+  "activated": 1.0,
+  "pearson_r": 0.9628266213836392,
+  "nrmse_affine": 0.2701201531818139,
+  "cv_ratio_vs_axis_A": {
+   "n_along": 4107,
+   "n_across": 2531,
+   "cv_along": 1.0933706253657802,
+   "cv_across": 1.367948101525814,
+   "ratio": 0.7992778557506903
+  }
+ },
+ "C_fibers_field": {
+  "dt": 0.004,
+  "activated": 1.0,
+  "pearson_r": 0.993226832267343,
+  "nrmse_affine": 0.11619147844906355,
+  "cv_ratio_vs_axis_A": {
+   "n_along": 1426,
+   "n_across": 5275,
+   "cv_along": 1.2406017042419986,
+   "cv_across": 0.702057945336073,
+   "ratio": 1.7670930333935986
+  }
+ }
+}

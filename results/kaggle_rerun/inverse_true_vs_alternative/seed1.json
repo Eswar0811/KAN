@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "steps": 6000,
+  "operator": "div(D grad V) (physics_residual with grad_D)",
+  "true": {
+    "patch_iou": 0.7003650214251707,
+    "D_in_patch_mean": 0.26031795144081116,
+    "D_outside_mean": 0.8191863298416138,
+    "predicted_ischemic_cells": 5518,
+    "train_seconds": 153.44147443771362
+  },
+  "alternative": {
+    "patch_iou": 0.0,
+    "D_in_patch_mean": 1.0219303369522095,
+    "D_outside_mean": 1.0741993188858032,
+    "predicted_ischemic_cells": 0,
+    "train_seconds": 154.35284543037415
+  }
+}
