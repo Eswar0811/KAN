@@ -1,0 +1,565 @@
+{
+ "source": "Kaggle eswar08/phase4-scar-variation v1 log; script scripts/phase4_scar_variation.py",
+ "cases": {
+  "original": {
+   "radius_mm": 9.21,
+   "scar_nodes": 314,
+   "true_inactive_scar_nodes": 246,
+   "true_K_own": 4.63,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 24.64,
+     "remote_AT_rms_pct_of_healthy_total": 0.468,
+     "egm_amplitude_score_abs_ln": 0.294,
+     "egm_downslope_score_abs_ln": 0.313
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 13.72,
+     "remote_AT_rms_pct_of_healthy_total": 0.627,
+     "egm_amplitude_score_abs_ln": 0.06,
+     "egm_downslope_score_abs_ln": 0.485
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 7.01,
+     "remote_AT_rms_pct_of_healthy_total": 0.644,
+     "egm_amplitude_score_abs_ln": 0.057,
+     "egm_downslope_score_abs_ln": 0.964
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.72,
+     "remote_AT_rms_pct_of_healthy_total": 0.399,
+     "egm_amplitude_score_abs_ln": 0.397,
+     "egm_downslope_score_abs_ln": 1.481
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 2.03,
+     "remote_AT_rms_pct_of_healthy_total": 1.23,
+     "egm_amplitude_score_abs_ln": 0.782,
+     "egm_downslope_score_abs_ln": 1.903
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.28,
+     "remote_AT_rms_pct_of_healthy_total": 2.051,
+     "egm_amplitude_score_abs_ln": 1.001,
+     "egm_downslope_score_abs_ln": 2.132
+    }
+   ]
+  },
+  "L1_r0.6": {
+   "radius_mm": 4.71,
+   "scar_nodes": 93,
+   "true_inactive_scar_nodes": 62,
+   "true_K_own": 6.74,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 20.77,
+     "remote_AT_rms_pct_of_healthy_total": 0.203,
+     "egm_amplitude_score_abs_ln": 0.105,
+     "egm_downslope_score_abs_ln": 0.394
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 12.07,
+     "remote_AT_rms_pct_of_healthy_total": 0.257,
+     "egm_amplitude_score_abs_ln": 0.03,
+     "egm_downslope_score_abs_ln": 0.141
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 6.02,
+     "remote_AT_rms_pct_of_healthy_total": 0.214,
+     "egm_amplitude_score_abs_ln": 0.039,
+     "egm_downslope_score_abs_ln": 0.253
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.03,
+     "remote_AT_rms_pct_of_healthy_total": 0.114,
+     "egm_amplitude_score_abs_ln": 0.175,
+     "egm_downslope_score_abs_ln": 0.761
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.72,
+     "remote_AT_rms_pct_of_healthy_total": 0.384,
+     "egm_amplitude_score_abs_ln": 0.398,
+     "egm_downslope_score_abs_ln": 1.089
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.16,
+     "remote_AT_rms_pct_of_healthy_total": 0.611,
+     "egm_amplitude_score_abs_ln": 0.521,
+     "egm_downslope_score_abs_ln": 1.257
+    }
+   ]
+  },
+  "L1_r1.0": {
+   "radius_mm": 8.19,
+   "scar_nodes": 250,
+   "true_inactive_scar_nodes": 198,
+   "true_K_own": 5.21,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 24.74,
+     "remote_AT_rms_pct_of_healthy_total": 0.442,
+     "egm_amplitude_score_abs_ln": 0.237,
+     "egm_downslope_score_abs_ln": 0.334
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 13.54,
+     "remote_AT_rms_pct_of_healthy_total": 0.593,
+     "egm_amplitude_score_abs_ln": 0.051,
+     "egm_downslope_score_abs_ln": 0.48
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 6.76,
+     "remote_AT_rms_pct_of_healthy_total": 0.613,
+     "egm_amplitude_score_abs_ln": 0.036,
+     "egm_downslope_score_abs_ln": 0.928
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.51,
+     "remote_AT_rms_pct_of_healthy_total": 0.353,
+     "egm_amplitude_score_abs_ln": 0.315,
+     "egm_downslope_score_abs_ln": 1.444
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.95,
+     "remote_AT_rms_pct_of_healthy_total": 0.928,
+     "egm_amplitude_score_abs_ln": 0.679,
+     "egm_downslope_score_abs_ln": 1.845
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.26,
+     "remote_AT_rms_pct_of_healthy_total": 1.568,
+     "egm_amplitude_score_abs_ln": 0.884,
+     "egm_downslope_score_abs_ln": 2.065
+    }
+   ]
+  },
+  "L1_r1.4": {
+   "radius_mm": 11.67,
+   "scar_nodes": 475,
+   "true_inactive_scar_nodes": 402,
+   "true_K_own": 3.99,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 29.73,
+     "remote_AT_rms_pct_of_healthy_total": 0.651,
+     "egm_amplitude_score_abs_ln": 0.427,
+     "egm_downslope_score_abs_ln": 0.184
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 16.8,
+     "remote_AT_rms_pct_of_healthy_total": 0.898,
+     "egm_amplitude_score_abs_ln": 0.117,
+     "egm_downslope_score_abs_ln": 0.913
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 8.72,
+     "remote_AT_rms_pct_of_healthy_total": 0.974,
+     "egm_amplitude_score_abs_ln": 0.173,
+     "egm_downslope_score_abs_ln": 1.424
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 4.34,
+     "remote_AT_rms_pct_of_healthy_total": 0.589,
+     "egm_amplitude_score_abs_ln": 0.609,
+     "egm_downslope_score_abs_ln": 1.956
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 2.24,
+     "remote_AT_rms_pct_of_healthy_total": 1.756,
+     "egm_amplitude_score_abs_ln": 1.009,
+     "egm_downslope_score_abs_ln": 2.377
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.39,
+     "remote_AT_rms_pct_of_healthy_total": 3.001,
+     "egm_amplitude_score_abs_ln": 1.246,
+     "egm_downslope_score_abs_ln": 2.62
+    }
+   ]
+  },
+  "L2_r0.6": {
+   "radius_mm": 3.22,
+   "scar_nodes": 48,
+   "true_inactive_scar_nodes": 31,
+   "true_K_own": 9.79,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 27.35,
+     "remote_AT_rms_pct_of_healthy_total": 0.015,
+     "egm_amplitude_score_abs_ln": 0.081,
+     "egm_downslope_score_abs_ln": 0.177
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 14.73,
+     "remote_AT_rms_pct_of_healthy_total": 0.017,
+     "egm_amplitude_score_abs_ln": 0.136,
+     "egm_downslope_score_abs_ln": 0.172
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 6.25,
+     "remote_AT_rms_pct_of_healthy_total": 0.006,
+     "egm_amplitude_score_abs_ln": 0.219,
+     "egm_downslope_score_abs_ln": 0.422
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 2.68,
+     "remote_AT_rms_pct_of_healthy_total": 0.044,
+     "egm_amplitude_score_abs_ln": 0.351,
+     "egm_downslope_score_abs_ln": 0.82
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.4,
+     "remote_AT_rms_pct_of_healthy_total": 0.089,
+     "egm_amplitude_score_abs_ln": 0.445,
+     "egm_downslope_score_abs_ln": 1.023
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 0.94,
+     "remote_AT_rms_pct_of_healthy_total": 0.119,
+     "egm_amplitude_score_abs_ln": 0.482,
+     "egm_downslope_score_abs_ln": 1.105
+    }
+   ]
+  },
+  "L2_r1.0": {
+   "radius_mm": 5.72,
+   "scar_nodes": 124,
+   "true_inactive_scar_nodes": 98,
+   "true_K_own": 7.8,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 38.78,
+     "remote_AT_rms_pct_of_healthy_total": 0.03,
+     "egm_amplitude_score_abs_ln": 0.073,
+     "egm_downslope_score_abs_ln": 0.17
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 20.79,
+     "remote_AT_rms_pct_of_healthy_total": 0.041,
+     "egm_amplitude_score_abs_ln": 0.127,
+     "egm_downslope_score_abs_ln": 0.362
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 8.43,
+     "remote_AT_rms_pct_of_healthy_total": 0.037,
+     "egm_amplitude_score_abs_ln": 0.229,
+     "egm_downslope_score_abs_ln": 0.409
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 2.99,
+     "remote_AT_rms_pct_of_healthy_total": 0.037,
+     "egm_amplitude_score_abs_ln": 0.437,
+     "egm_downslope_score_abs_ln": 0.99
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.41,
+     "remote_AT_rms_pct_of_healthy_total": 0.139,
+     "egm_amplitude_score_abs_ln": 0.654,
+     "egm_downslope_score_abs_ln": 1.355
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 0.9,
+     "remote_AT_rms_pct_of_healthy_total": 0.217,
+     "egm_amplitude_score_abs_ln": 0.757,
+     "egm_downslope_score_abs_ln": 1.52
+    }
+   ]
+  },
+  "L2_r1.4": {
+   "radius_mm": 8.18,
+   "scar_nodes": 237,
+   "true_inactive_scar_nodes": 199,
+   "true_K_own": 6.8,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 42.86,
+     "remote_AT_rms_pct_of_healthy_total": 0.038,
+     "egm_amplitude_score_abs_ln": 0.072,
+     "egm_downslope_score_abs_ln": 0.25
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 25.87,
+     "remote_AT_rms_pct_of_healthy_total": 0.052,
+     "egm_amplitude_score_abs_ln": 0.125,
+     "egm_downslope_score_abs_ln": 0.004
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 10.95,
+     "remote_AT_rms_pct_of_healthy_total": 0.059,
+     "egm_amplitude_score_abs_ln": 0.221,
+     "egm_downslope_score_abs_ln": 0.769
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.78,
+     "remote_AT_rms_pct_of_healthy_total": 0.033,
+     "egm_amplitude_score_abs_ln": 0.582,
+     "egm_downslope_score_abs_ln": 1.428
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.64,
+     "remote_AT_rms_pct_of_healthy_total": 0.116,
+     "egm_amplitude_score_abs_ln": 0.898,
+     "egm_downslope_score_abs_ln": 1.83
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.0,
+     "remote_AT_rms_pct_of_healthy_total": 0.225,
+     "egm_amplitude_score_abs_ln": 1.055,
+     "egm_downslope_score_abs_ln": 2.035
+    }
+   ]
+  },
+  "L3_r0.6": {
+   "radius_mm": 3.7,
+   "scar_nodes": 52,
+   "true_inactive_scar_nodes": 36,
+   "true_K_own": 8.96,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 22.98,
+     "remote_AT_rms_pct_of_healthy_total": 0.0,
+     "egm_amplitude_score_abs_ln": 0.061,
+     "egm_downslope_score_abs_ln": 0.206
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 20.45,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.109,
+     "egm_downslope_score_abs_ln": 0.403
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 10.62,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.189,
+     "egm_downslope_score_abs_ln": 0.568
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 4.09,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.3,
+     "egm_downslope_score_abs_ln": 0.032
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.93,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.389,
+     "egm_downslope_score_abs_ln": 0.21
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.35,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.435,
+     "egm_downslope_score_abs_ln": 0.337
+    }
+   ]
+  },
+  "L3_r1.0": {
+   "radius_mm": 5.67,
+   "scar_nodes": 110,
+   "true_inactive_scar_nodes": 89,
+   "true_K_own": 3.44,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 13.48,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.062,
+     "egm_downslope_score_abs_ln": 0.194
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 12.54,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.114,
+     "egm_downslope_score_abs_ln": 0.385
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 8.25,
+     "remote_AT_rms_pct_of_healthy_total": 0.001,
+     "egm_amplitude_score_abs_ln": 0.208,
+     "egm_downslope_score_abs_ln": 0.545
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.72,
+     "remote_AT_rms_pct_of_healthy_total": 0.002,
+     "egm_amplitude_score_abs_ln": 0.377,
+     "egm_downslope_score_abs_ln": 0.089
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.58,
+     "remote_AT_rms_pct_of_healthy_total": 0.002,
+     "egm_amplitude_score_abs_ln": 0.553,
+     "egm_downslope_score_abs_ln": 0.473
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 0.98,
+     "remote_AT_rms_pct_of_healthy_total": 0.002,
+     "egm_amplitude_score_abs_ln": 0.648,
+     "egm_downslope_score_abs_ln": 0.626
+    }
+   ]
+  },
+  "L3_r1.4": {
+   "radius_mm": 7.35,
+   "scar_nodes": 180,
+   "true_inactive_scar_nodes": 159,
+   "true_K_own": 2.96,
+   "family": [
+    {
+     "b": 0.05,
+     "inactive_scar_nodes": 0,
+     "K_own": 13.43,
+     "remote_AT_rms_pct_of_healthy_total": 0.002,
+     "egm_amplitude_score_abs_ln": 0.046,
+     "egm_downslope_score_abs_ln": 0.163
+    },
+    {
+     "b": 0.1,
+     "inactive_scar_nodes": 0,
+     "K_own": 12.24,
+     "remote_AT_rms_pct_of_healthy_total": 0.003,
+     "egm_amplitude_score_abs_ln": 0.082,
+     "egm_downslope_score_abs_ln": 0.322
+    },
+    {
+     "b": 0.2,
+     "inactive_scar_nodes": 0,
+     "K_own": 8.04,
+     "remote_AT_rms_pct_of_healthy_total": 0.004,
+     "egm_amplitude_score_abs_ln": 0.163,
+     "egm_downslope_score_abs_ln": 0.129
+    },
+    {
+     "b": 0.4,
+     "inactive_scar_nodes": 0,
+     "K_own": 3.86,
+     "remote_AT_rms_pct_of_healthy_total": 0.005,
+     "egm_amplitude_score_abs_ln": 0.461,
+     "egm_downslope_score_abs_ln": 0.801
+    },
+    {
+     "b": 0.7,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.81,
+     "remote_AT_rms_pct_of_healthy_total": 0.006,
+     "egm_amplitude_score_abs_ln": 0.756,
+     "egm_downslope_score_abs_ln": 1.274
+    },
+    {
+     "b": 1.0,
+     "inactive_scar_nodes": 0,
+     "K_own": 1.09,
+     "remote_AT_rms_pct_of_healthy_total": 0.007,
+     "egm_amplitude_score_abs_ln": 0.891,
+     "egm_downslope_score_abs_ln": 1.494
+    }
+   ]
+  }
+ }
+}

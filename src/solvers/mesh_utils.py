@@ -31,6 +31,29 @@ def laplacian_no_flux(field: np.ndarray, dx: float, dy: float) -> np.ndarray:
     return lap_x + lap_y
 
 
+def divergence_diffusion_no_flux(field: np.ndarray, D: np.ndarray, dx: float, dy: float) -> np.ndarray:
+    """Conservative-form operator div(D grad V) with no-flux boundaries.
+
+    Face conductivities are arithmetic means of the two neighbouring cell
+    values, and fluxes are differenced between faces, so the operator equals
+    D * Laplacian(V) only where D is constant. It is 2nd-order accurate when
+    D varies. This is the operator written in Eq. (1) of the manuscript and
+    used by the residual (src/twin/residual.py). Reflect padding of both the
+    field and D gives the same 2nd-order no-flux boundary as
+    `laplacian_no_flux`, and the two operators agree exactly for constant D.
+    """
+    Vp = np.pad(field, pad_width=1, mode="reflect")
+    Dp = np.pad(D, pad_width=1, mode="reflect")
+    c = (slice(1, -1), slice(1, -1))
+    D_e = 0.5 * (Dp[1:-1, 2:] + Dp[c])
+    D_w = 0.5 * (Dp[1:-1, :-2] + Dp[c])
+    D_n = 0.5 * (Dp[2:, 1:-1] + Dp[c])
+    D_s = 0.5 * (Dp[:-2, 1:-1] + Dp[c])
+    div_x = (D_e * (Vp[1:-1, 2:] - Vp[c]) - D_w * (Vp[c] - Vp[1:-1, :-2])) / dx**2
+    div_y = (D_n * (Vp[2:, 1:-1] - Vp[c]) - D_s * (Vp[c] - Vp[:-2, 1:-1])) / dy**2
+    return div_x + div_y
+
+
 def ischemic_patch_mask(nx: int, ny: int, bounds: tuple[float, float, float, float]) -> np.ndarray:
     """Boolean mask for a rectangular low-conductivity patch.
 

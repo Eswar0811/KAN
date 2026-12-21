@@ -1,0 +1,26 @@
+{
+ "K_own_reference": 2.6011951964253686,
+ "K_own_fixed": 15.828107130588776,
+ "K_own_adjusted": 1.5022531494988742,
+ "K_cal_fixed": 2.423027898420098,
+ "K_cal_adjusted": 0.07924641225819712,
+ "Q_drop_whole": 15.360603332519531,
+ "Q_drop_patch": 31.428274154663086,
+ "Q_gauge": 36.628971535860174,
+ "best_claimed_D": 0.8750312499999999,
+ "block_reference": true,
+ "block_presented_by_healthy": false,
+ "scan_reference": {
+  "scan_score": 6.379625961817881
+ },
+ "scan_fixed": {
+  "scan_score": 50.560931305363255
+ },
+ "scan_adjusted": {
+  "scan_score": 2.397134304372485
+ },
+ "seed": 5,
+ "tag": "small_offset",
+ "steps": 6000,
+ "fit_seconds": 35.249170541763306
+}

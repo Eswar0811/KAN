@@ -1,0 +1,107 @@
+% Fig. 1 redrawn for MBEC: 174 mm wide, Helvetica lettering >= 8 pt at final size,
+% no title or result text inside the artwork.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{sansmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+
+\definecolor{hd}{RGB}{16,110,120}
+\definecolor{lt}{RGB}{230,243,244}
+
+\begin{document}
+\sansmath
+\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}[x=1mm,y=1mm,
+  hdr/.style={fill=hd,text=white,font=\fontsize{8.5}{10}\selectfont\bfseries,
+              minimum height=5.2mm,anchor=north west,inner sep=1.5mm,text width=#1},
+  bx/.style={draw=hd,line width=0.4pt,rounded corners=1mm,anchor=north west,
+             inner sep=1.6mm,text width=#1,align=left},
+  tb/.style={bx=#1},
+  arr/.style={-{Stealth[length=2mm]},line width=0.6pt,hd},
+  nd/.style={circle,draw=black!70,line width=0.3pt,minimum size=3.2mm,inner sep=0pt},
+  sm/.style={draw=hd,line width=0.4pt,rounded corners=1mm,fill=lt,align=center,
+             inner sep=1.2mm}]
+
+% ---------------- top row ----------------
+\def\W{53}
+\foreach \i/\x/\t in {1/0/Foundation,2/60/PINN twin and variants,3/120/Evaluation and detection}{
+  \node[hdr=\W mm-3mm] (h\i) at (\x,0) {\i\quad \t};
+}
+\node[tb=\W mm-3.2mm] (b1) at (0,-5.2) {%
+\begin{minipage}[t][29mm][t]{\linewidth}\raggedright
+  $\blacktriangleright$ Can a synthetic twin pass a physics-residual check while presenting a different diagnosis?\\[1pt]
+  $\blacktriangleright$ The residual certifies state--conductivity consistency; conductivity is latent.\\[1pt]
+  $\blacktriangleright$ Data: a 2-D Aliev--Panfilov field and a FiberNet left atrium with fibres and scar.\end{minipage}};
+\node[tb=\W mm-3.2mm] (b2) at (60,-5.2) {%
+\begin{minipage}[t][29mm][t]{\linewidth}\raggedright
+  $\blacktriangleright$ PINN twin: $(x,y,t,p)\to4\times128$ tanh $\to(V,W)$, 50\,434 parameters, fitted to the true field.\\[1pt]
+  $\blacktriangleright$ Synthetic state: refit a healthy field and gauge-sweep the claimed conductivity.\\[1pt]
+  $\blacktriangleright$ Two variants: fixed-conductivity and gauge-adjusted synthetic twins.\end{minipage}};
+\node[tb=\W mm-3.2mm] (b3) at (120,-5.2) {%
+\begin{minipage}[t][29mm][t]{\linewidth}\raggedright
+  $\blacktriangleright$ Metrics $K_\mathrm{own}, K_\mathrm{cal}, Q_\mathrm{drop}, Q_\mathrm{gauge}$ over 8 seeds and 4 geometries.\\[1pt]
+  $\blacktriangleright$ Atrium: activation and CV maps, electrograms, independent inverse solver.\\[1pt]
+  $\blacktriangleright$ Detection: one physics-independent probe ($\mathrm{CV}\propto\sqrt{D}$) and a sparse conductivity anchor.\end{minipage}};
+\draw[arr] (b1.east |- 0,-20) -- (b2.west |- 0,-20);
+\draw[arr] (b2.east |- 0,-20) -- (b3.west |- 0,-20);
+
+% ---------------- bottom panel ----------------
+\def\top{-43.5}
+\node[hdr=173mm-3mm] (hp) at (0,\top) {P\quad PINN architecture, prediction and training};
+\draw[hd,line width=0.4pt,rounded corners=1mm] (0,\top-5.2) rectangle (173,\top-60);
+
+% network
+\def\ny{\top-31}
+\foreach \n/\l [count=\k] in {0/x,1/y,2/t,3/p}{
+  \node[nd] (in\k) at (7,\ny+9-\n*6) {$\l$};
+}
+\node[draw=black!60,fill=lt,rounded corners=0.5mm,minimum width=5mm,minimum height=29mm] (norm) at (15,\ny) {};
+\node[rotate=90] at (norm) {scale to $[-1,1]$};
+\foreach \k in {1,...,4}{\draw[black!50,line width=0.3pt] (in\k) -- (norm.west |- in\k);}
+\foreach \L in {1,...,4}{
+  \pgfmathsetmacro{\xx}{20+\L*8}
+  \foreach \j in {0,...,4}{
+    \node[nd,minimum size=2.6mm] (n\L\j) at (\xx,\ny+10-\j*5) {};
+  }
+  \node[anchor=north] at (\xx,\ny-13.5) {128};
+  \node[anchor=north] at (\xx,\ny-17) {tanh};
+}
+\foreach \j in {0,...,4}{\foreach \i in {0,...,4}{
+  \draw[black!25,line width=0.2pt] (norm.east |- n1\i) -- (n1\j);}}
+\foreach \L/\M in {1/2,2/3,3/4}{\foreach \i in {0,...,4}{\foreach \j in {0,...,4}{
+  \draw[black!25,line width=0.2pt] (n\L\i) -- (n\M\j);}}}
+\node[nd] (oV) at (66,\ny+4) {$V$};
+\node[nd] (oW) at (66,\ny-4) {$W$};
+\foreach \i in {0,...,4}{\draw[black!25,line width=0.2pt] (n4\i) -- (oV); \draw[black!25,line width=0.2pt] (n4\i) -- (oW);}
+\node[anchor=south] at (44,\ny+12) {4 hidden layers (Xavier initialisation)};
+\node[anchor=north,align=center] at (7,\ny-15.5) {Input\\4 neurons};
+\node[anchor=north,align=center] at (66,\ny-15.5) {Output\\2 neurons};
+
+% residual column
+\node[sm,text width=35mm] (ad) at (90.5,\top-14) {Automatic differentiation\\$\partial_t V,\ \partial_t W,\ \nabla\!\cdot(D\nabla V)$};
+\node[sm,text width=35mm,below=4mm of ad] (res) {Monodomain residual\\$\mathcal{R}_V,\ \mathcal{R}_W$ under reported $D$};
+\node[sm,text width=35mm,below=4mm of res] (met) {$K_\mathrm{own},\,K_\mathrm{cal},\,Q_\mathrm{drop},\,Q_\mathrm{gauge}$};
+\draw[arr] (oV.east) -- ++(3,0) |- (ad.west);
+\draw[arr] (oW.east) -- ++(3,0) |- (ad.west);
+\draw[arr] (ad) -- (res);
+\draw[arr] (res) -- (met);
+
+% training boxes
+\node[bx=59.5mm,fill=white] (tr1) at (110,\top-7) {%
+  \textbf{Reference-twin training}\\
+  $\mathcal{L}=\frac{1}{N}\sum\big[(V_\theta-V)^2+(W_\theta-W)^2\big]$\\
+  Adam, $\eta=10^{-3}$ ($\times0.3$ per 2500 steps)\\
+  batch 4096; 6000 steps\\
+  Accuracy (8 seeds): $R^2=0.9975$ for $V$};
+\node[bx=59.5mm,fill=white,below=2.5mm of tr1.south west,anchor=north west] (tr2) {%
+  \textbf{Inverse PINN (independent solver)}\\
+  $\mathcal{L}=10\mathcal{L}_\mathrm{data}+\mathcal{L}_\mathrm{phys}+\mathcal{L}_\mathrm{IC}+\mathcal{L}_\mathrm{BC}$\\ \hspace*{3mm}$+\,10^{-3}\mathcal{L}_\mathrm{smooth}$\\
+  State net 3--64--64--64--2\\
+  Conductivity net 2--32--32--1, $D\in[10^{-4},1.2]$\\
+  60 electrodes; Adam, $\eta=10^{-3}$, 6000 steps};
+\end{tikzpicture}
+\end{document}

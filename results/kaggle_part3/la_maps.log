@@ -1,0 +1,7 @@
+mean edge 0.217 units; stability bound 2/lam = 0.0076; dt = 0.004
+pacing nodes within one unit: 80
+[true] never-activated nodes: 246; interior scar never activated: 246; total activation time: 17.5
+[forged] never-activated nodes: 0; interior scar never activated: 0; total activation time: 16.9
+healthy vs dataset reference activation: Pearson r = 0.995, Spearman rho = 0.995
+CV (mm per n.u.): healthy tissue median 5.37; forged in scar median 4.31; true in scar finite elements: 11/558
+saved

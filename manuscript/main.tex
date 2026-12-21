@@ -1,0 +1,383 @@
+%% =====================================================================
+%%  Rewritten manuscript (Phase 6), generated from main.template.tex by scripts/build_manuscript_tex.py.
+%%  Edit the template, not this file. Numbers come from results/paper_numbers.json.
+%%  Template: Medical & Biological Engineering & Computing (MBEC); the journal is NOT yet chosen (Phase 8).
+%%  Springer Nature LaTeX template (sn-jnl), Math & Physical Sciences
+%%  numbered reference style: citations in [ ], reference list sorted
+%%  alphabetically by first author and then numbered (MBEC rule).
+%%
+%%  Build:  pdflatex main ; bibtex main ; pdflatex main ; pdflatex main
+%%  Files:  main.tex, references.bib, sn-jnl.cls, sn-mathphys-num.bst,
+%%          figures from ../results/phase5/figures (Fig1_study_overview ... Fig7_ten_atria)
+%% =====================================================================
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{booktabs}%
+\usepackage{url}%
+\usepackage{placeins}% \FloatBarrier keeps all figures before the back matter
+
+\graphicspath{{../results/phase5/figures/}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+
+%% Notation used throughout
+\newcommand{\Kown}{K_{\mathrm{own}}}
+\newcommand{\Kcal}{K_{\mathrm{cal}}}
+\newcommand{\Qdrop}{Q_{\mathrm{drop}}}
+\newcommand{\Qgauge}{Q_{\mathrm{gauge}}}
+\newcommand{\Dstar}{D^{\star}}
+\newcommand{\Dt}{\tilde{D}}
+\newcommand{\Vt}{\tilde{V}}
+\newcommand{\Wt}{\tilde{W}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\Dset}{\mathcal{D}}
+\newcommand{\B}{\mathcal{B}}
+
+\newcommand{\AUTHOR}[1]{{\color{red}[#1]}}% marks text only the authors can supply
+\raggedbottom
+
+
+\begin{document}
+
+%% MBEC sorts the reference list alphabetically by first author. The
+%% Springer style numbers references in order of first citation, so all
+%% works are registered here once, in alphabetical order, before any \cite.
+\nocite{xiong2021,aliev1996,clayton2011,collifranzone2014,corralacero2020,fenton1998,finlayson2019,gillette2021,goodfellow2015,grandits2021,grandits2025,herreromartin2022,karniadakis2021,krishnapriyan2021,li2024,liu2011,liu2025kan,lu2021,ma2021,mitchell2003,mo2012,nasem2024,neic2017,niederer2011,niederer2021,pathmanathan2018,plank2021,raissi2019,roney2021,ruizherrera2022,sahlicostabal2020,sahlicostabal2024,shukla2024,trayanova2024,wang2024}
+
+
+\title[Confirming a conduction block in cardiac digital twins]{Which Measurements Confirm a Conduction Block in a Cardiac Digital Twin? Limits of Physics-Residual Checks}
+
+\author*[1]{\fnm{Sri Vishvaeswar} \sur{V}}\email{srivishvaeswarvelliangiri@gmail.com}
+\author[2]{\fnm{Murugan} \sur{D}}
+\author[1]{\fnm{Habeeb Rahuman} \sur{M}}
+
+\affil*[1]{\orgdiv{Department of Artificial Intelligence and Data Science}, \orgname{Dr. Mahalingam College of Engineering and Technology}, \orgaddress{\city{Pollachi}, \postcode{642003}, \state{Tamil Nadu}, \country{India}}}
+
+\affil[2]{\orgdiv{Department of Computational Science and Humanities}, \orgname{Indian Institute of Information Technology Kottayam}, \orgaddress{\city{Kottayam}, \postcode{686635}, \state{Kerala}, \country{India}}}
+
+
+%% MBEC: one paragraph, at most 200 words (this abstract: 200 words)
+\abstract{Cardiac digital twins are often checked by how well they satisfy the governing equation. We asked whether this check can confirm a reported conduction block when tissue conductivity is unobserved, and which measurements are needed. We simulated conduction block on a plane and in a public fibre-resolved left atrium. Neural twins were compared with alternative twins reporting healthy or slowly conducting scar with a matching conductivity, and we tested remote activation times and lesion electrograms. On the plane, the adjusted alternative twin had a lower residual contrast than the reference twin (1.77 [1.65, 1.90] against 2.51 [2.06, 2.97]; eight seeds) and showed no block in any seed. On the atrium the healthy alternative activated all 246 inactive scar nodes, and remote recordings rejected it. A twin reporting 0.4 of healthy conductivity differed from the true activation map by only 0.40\% of the healthy total activation time (root mean square). Over 300 activation-time probes were needed to reject held-out slow-conduction twins with 95\% power at 1\% timing error, whereas one lesion amplitude probe sufficed in simulation. A low residual does not confirm a conduction block, nor do remote recordings when slow conduction is possible; confirmation needs a recording at the lesion.}
+
+%% MBEC: up to five keywords, preferably MeSH
+\keywords{Cardiac digital twin, Physics-informed neural networks, Heart conduction system, Electrophysiologic techniques, cardiac, Computer simulation}
+
+\maketitle
+
+%% ---------------- MBEC title-page information ----------------
+\noindent\textbf{Corresponding author:} Sri Vishvaeswar V, Department of Artificial Intelligence and Data Science, Dr. Mahalingam College of Engineering and Technology, Pollachi 642003, Tamil Nadu, India. E-mail: srivishvaeswarvelliangiri@gmail.com; Tel.: +91-8300845070; Fax: not available.
+
+\medskip
+\noindent\textbf{Manuscript information:} total word count (title page to figure legends) about 3,070 \AUTHOR{recount before submission}; abstract 200 words; 7 figures; 2 tables (plus supplement).
+
+\medskip
+\noindent\textbf{Author contributions:} Sri Vishvaeswar V: Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft. Murugan D: Supervision, Project administration, Writing -- review and editing. Habeeb Rahuman M: Methodology, Validation, Investigation, Writing -- review and editing. All authors read and approved the final manuscript.
+
+
+\section{Introduction}\label{sec1}
+
+
+Cardiac digital twins, patient-personalised and physics-constrained models of electrical propagation, are moving towards diagnosis and therapy planning~\cite{corralacero2020,niederer2021,trayanova2024}. Pipelines build ventricular twins from clinical data~\cite{gillette2021}, and physics-informed neural networks (PINNs) estimate activation, fibres and conductivity from sparse recordings~\cite{sahlicostabal2020,grandits2021,herreromartin2022,ruizherrera2022}. As twins are shared through third-party and federated pipelines, verifying what a twin reports becomes a safety question: a presented field that departs from the tissue, through a calibration error or an intentional change, could show healthy conduction where a critical block exists. Model credibility has so far rested on verification and validation~\cite{pathmanathan2018}, and digital-twin integrity is an open research direction~\cite{nasem2024}. Conventional finite-element models solve the monodomain or bidomain equations on patient meshes~\cite{clayton2011,plank2021}; they are accurate once parameterised, but each personalisation needs many costly forward solves, conductivity must be calibrated from sparse, noisy recordings~\cite{corralacero2020,trayanova2024}, and nothing in the pipeline checks that a reported state matches the tissue~\cite{pathmanathan2018}. Clinically, the location of blocked or slowly conducting tissue determines where catheter ablation is delivered~\cite{trayanova2024}, so a twin that reports healthy conduction at a true block could misdirect therapy.
+
+A safeguard from cyber-physical systems needs only the governing equation: a monitor flags a state whose partial differential equation (PDE) residual is large. In power-system state estimation this test is known to accept data lying in the null space of the measurement model~\cite{liu2011,mo2012}. PINNs are trained and evaluated through the same residual~\cite{raissi2019,karniadakis2021,lu2021,sahlicostabal2024}, whose landscape is demanding to optimise~\cite{krishnapriyan2021,wang2024}, and Kolmogorov--Arnold networks offer an alternative surrogate~\cite{liu2025kan,shukla2024}. Robustness of neural networks to perturbed inputs~\cite{goodfellow2015,finlayson2019,ma2021} and modified training data~\cite{li2024} is well studied in signal space, but finite-element twins report a single calibrated state and PINN studies use the residual to train a model rather than to audit what a twin reports. A PINN framework suits this audit: the twin is a smooth coordinate network, so the full monodomain residual, including second derivatives, can be evaluated anywhere by automatic differentiation without a mesh, and the same framework recovers conductivity from sparse electrodes~\cite{sahlicostabal2020,herreromartin2022,raissi2019}.
+
+The residual certifies that a reported state and a reported conductivity are mutually consistent and leaves open whether either describes the tissue. A pipeline that controls the latent conductivity can therefore change the clinical readout while holding the residual at, or below, reference level; we call this a residual-consistent alternative state. Identifiability of cardiac conductivity is usually treated as a calibration matter~\cite{corralacero2020,herreromartin2022}, and distinct activation maps can even reproduce identical surface electrocardiograms~\cite{grandits2025}; here it is examined as a possible blind spot at the conduction block. \AUTHOR{Keinan et al. (2026) showed that a low sampled residual can miss errors because of where collocation points lie; the guide drafted this comparison from the abstract only. Read the full text, add the reference, then keep: ``Here the cause is different: the tissue conductivity itself is unobserved.''}
+
+Recent work shows that a small physics residual does not guarantee a correct solution, and that cardiac twins can match the same recordings with different internal states~\cite{grandits2025}. Three questions remain open for twins that report both a state and a hidden conductivity. Can the two change together so that a conduction block disappears while the residual stays low? Does this persist on a fibre-resolved atrium with scar? And which independent measurements, at what noise level and in what number, are enough to confirm the reported block?
+
+The objective of this study was to determine whether a residual-based check can confirm a reported conduction block when tissue conductivity is itself unobserved, and which extra measurements are needed when it cannot. Specifically, we (i) characterise residual-consistent alternative states and the kernel of the linearised residual; (ii) test them on a verified ischaemic conduction block over eight seeds and four geometries; (iii) measure the diagnostic boundary of the block; (iv) repeat the analysis on a public in silico left atrium with simulated electroanatomical maps; (v) extend the alternatives to slow but complete conduction through the scar and test remote recordings and lesion electrograms with neural twins; (vi) compute a probe budget with a held-out test; and (vii) compare the residual check with sweep, ensemble and Kalman baselines, other scar sizes and places, a channel scar, and ten patient-derived atrial shapes. We hypothesised that the residual cannot separate the two states and examined whether remote recordings or a recording at the lesion can.
+
+\section{Methods}\label{sec2}
+
+
+\subsection{Governing physics and theory}\label{sec2.1}
+
+Tissue follows the monodomain model~\cite{clayton2011} with Aliev--Panfilov kinetics~\cite{aliev1996}. With transmembrane potential $V$, recovery variable $W$, conductivity $D(\mathbf{x})$ and stimulus $I_{\mathrm{stim}}$,
+\begin{equation}\label{eq1}
+\begin{aligned}
+\partial_t V &= \nabla\cdot\big(D\nabla V\big) - kV(V-a)(V-1) - VW + I_{\mathrm{stim}},\\
+\partial_t W &= \Big(e_0 + \frac{\mu_1 W}{\mu_2 + V}\Big)\big(-W - kV(V-a-1)\big),
+\end{aligned}
+\end{equation}
+with no-flux boundaries~\cite{collifranzone2014}, quiescent initial data and $k=8$, $a=0.15$, $e_0=0.002$, $\mu_1=0.2$, $\mu_2=0.3$ in normalised units (n.u.). For admissible $D \in \Dset = \{D \in C^1 : D_{\min} \le D \le D_{\max}\}$, $D_{\min}>0$, let $G(D) = (V_D, W_D)$ denote the solution. The residual $\R[V,W;D]$ is the left side minus the right side of Eq.~(\ref{eq1}). Conductivity enters $\R$, while the true conductivity is latent, so a monitor evaluates $\R$ under the reported conductivity or under the best-fitting one in $\Dset$.
+
+The clinical readout is $O[V] = \mathbb{1}\{\B \text{ remains inactive}\}$, where the blocked set $\B$ contains the cells that remain below $V = 0.5$ at the true patch conductivity $\Dstar$. A alternative twin reports $(\Vt, \Dt)$ with $O[\Vt] \neq O[V^{\star}]$. The fixed-conductivity alternative twin reports $(\Vt, \Dstar)$; the adjusted alternative twin reports the same field with $\Dt$ co-adjusted (Fig.~\ref{fig1}).
+
+\begin{proposition}[Exact residual-consistent alternative states]\label{prop1}
+If the forward problem is well posed on $\Dset$ and $(\Vt,\Wt) = G(\Dt)$, then $\R[\Vt,\Wt;\Dt] = 0$. If $O[\Vt] \neq O[V^{\star}]$, the pair is a diagnosis-changing alternative state with zero residual, a monitor that minimises the residual over $\Dset$ attains $0$ for it, and the set such a monitor certifies is exactly $\{G(D) : D \in \Dset\}$.
+\end{proposition}
+
+\begin{proposition}[Kernel of the linearised residual]\label{prop2}
+Linearising about $G(\Dstar)$, a state perturbation $h$ and a conductivity perturbation $z$ change the residual by $L_u h + L_D z$ with $(L_D z)_V = -\nabla\cdot(z\nabla V^{\star})$. The unique solution of $L_u h = -L_D z$, $h(0)=0$, is $h = dG(\Dstar)[z]$, so the first-order set of diagnosis-changing alternative states is $S = \{(dG(\Dstar)z, z) : dO_s[V^{\star}]\, dG(\Dstar)z > 0\}$ for a smooth readout surrogate $O_s$, which is non-empty whenever $O_s \circ G$ has a non-zero derivative at $\Dstar$.
+\end{proposition}
+
+Proofs of Propositions~\ref{prop1} and~\ref{prop2} are given in Appendix~\ref{secA1}. The residual therefore certifies self-consistency of the reported pair rather than fidelity to the tissue; whether $\Dt$ changes the readout is measured below.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig1_study_overview}
+\caption{Study overview. A simulated tissue with a conduction block is presented to checks (physics residual, conductivity sweep, remote recordings, probes at the scar) by the reference twin and by two alternative twins that report a healthy field with the true (fixed) or a matching (adjusted) conductivity}\label{fig1}
+\end{figure}
+
+
+\subsection{Planar ischaemic substrate and twins}\label{sec2.2}
+
+The substrate is a $128 \times 128$ grid ($\Delta x = 0.15$, $L = 19.05$, $\Delta t = 0.002$) with healthy conductivity 1.0 and a central patch of radius $0.32L$ at $\Dstar = 2.5 \times 10^{-4}$ with a tanh interface of width 0.6 (Fig.~\ref{fig2}). The finite-difference solver evaluates $\nabla\cdot(D\nabla V)$ in conservative form with ghost-node no-flux boundaries~\cite{collifranzone2014}, the same operator as the residual, and passes a manufactured-solution test with varying $D$ (second order).
+
+A stimulus current of amplitude 1.0 (normalised units, added to $\partial_t V$) was applied for $0 \le t \le 2$ to a strip along the left edge, 5\% of the domain wide (6 of 128 cells). A cell was counted as activated when $V$ first reached 0.5. The solver was run to $T = 60$, by which time activation had finished. At $\Dstar$ the wave stalled inside the patch and left a core of 2008 cells inactive (39\% of the patch); this count did not change up to $T = 150$. All cells outside the patch activated by $T = 20$. Twins were fitted to the first 15 time units, which contain the complete healthy activation (13.3). At $T = 30$ the inactive share of the patch was 41, 38 and 36\% for spacings of 0.15, 0.075 and 0.0375: the block holds on finer grids, and its size shrinks slightly.
+
+Four patch geometries were studied. They had been selected with an earlier screening rule applied at $T = 15$, which rejected other candidates (listed in the supplement, Table~S1). Here a geometry was counted as a block when cells inside the patch remained inactive at $T = 60$, and all four met this rule. The alternative twin is built by (i) fitting $\Vt$ to the same tissue with healthy conductivity in the patch, (ii) choosing $\Dt$ by a 25-value gauge sweep from $\Dstar$ to 1.0 that minimises the mean in-patch residual on 3000 collocation points in $t \in [4, 11]$, and (iii) reporting $(\Vt, \Dt)$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig2_planar_activation}
+\caption{Planar substrate (seed 0), simulated. Conductivity with the ischaemic patch, activation to $T = 60$ with the inactive core, and the stability of that core from $T = 60$}\label{fig2}
+\end{figure}
+
+
+\subsection{PINN twin: architecture, prediction and training}\label{sec2.3}
+
+The planar twin (Fig.~\ref{fig1}) is a fully connected network $N_\theta : (x, y, t, p) \mapsto (V, W)$. Its input layer has four neurons: the coordinates $x, y \in [0, L]$, time $t \in [0, T]$ and a constant pacing input $p = 1$, each mapped to $[-1, 1]$ inside the network. Four hidden layers of 128 tanh neurons follow, and a linear output layer of two neurons returns $V$ and $W$ (50\,434 trainable parameters; Xavier-normal weights, zero biases). A prediction is the forward pass
+\begin{equation}\label{eq2}
+h_0 = \hat{z}, \qquad h_l = \tanh\big(W_l h_{l-1} + b_l\big) \quad (l = 1, \dots, 4), \qquad (V_\theta, W_\theta) = W_5 h_4 + b_5,
+\end{equation}
+with $\hat{z}$ the normalised input, and the derivatives $\partial_t V$, $\partial_t W$ and $\nabla\cdot(D\nabla V)$ required by $\R$ come from the same network by automatic differentiation.
+
+PINN training minimises the composite loss
+\begin{equation}\label{eq3}
+\mathcal{L}(\theta) = \lambda_d \mathcal{L}_{\mathrm{data}} + \lambda_r \mathcal{L}_{\mathrm{phys}} + \lambda_0 \mathcal{L}_{\mathrm{IC}} + \lambda_b \mathcal{L}_{\mathrm{BC}},
+\end{equation}
+where $\mathcal{L}_{\mathrm{data}}$ is the mean squared misfit to observed potentials, $\mathcal{L}_{\mathrm{phys}} = \langle \R_V^2 + \R_W^2 \rangle$ over interior collocation points, $\mathcal{L}_{\mathrm{IC}}$ the misfit to the quiescent initial state and $\mathcal{L}_{\mathrm{BC}} = \langle (\partial_n V)^2 \rangle$ the no-flux condition. The reference twin uses the data term alone ($\lambda_d = 1$, other weights 0), because its target is already a verified monodomain solution; this keeps the residual an independent monitor rather than a training target. The independent inverse solver uses every term ($\lambda_d = 10$, $\lambda_r = \lambda_0 = \lambda_b = 1$) plus a smoothness prior $10^{-3}\langle|\nabla D|^2\rangle$, with a 3--64--64--64--2 state network and a 2--32--32--1 conductivity network bounded to $[10^{-4}, 1.2]$. Weights are updated by Adam,
+\begin{equation}\label{eq4}
+\theta_{k+1} = \theta_k - \eta\, \hat{m}_k \big/ \big(\sqrt{\hat{v}_k} + \epsilon\big),
+\end{equation}
+where $\hat{m}_k$ and $\hat{v}_k$ are bias-corrected running averages of the gradient $\nabla_\theta \mathcal{L}$ and its square, obtained by back-propagation. Both networks use $\eta = 10^{-3}$ and 6000 steps; the twin uses batches of 4096 points and reduces $\eta$ by a factor 0.3 every 2500 steps.
+
+
+\subsection{Metrics and statistics}\label{sec2.4}
+
+With patch $P$, annulus $A = \{R < |\mathbf{x} - \mathbf{c}| \le 1.6R\}$, mean residuals $r_P$, $r_A$ of a presented pair and the reference twin's annulus residual $r_A^{\mathrm{ref}}$,
+\begin{equation}\label{eq5}
+\Kown = \frac{r_P}{r_A}, \qquad \Kcal = \frac{r_P}{r_A^{\mathrm{ref}}}, \qquad \Qdrop = \frac{\bar{r}(\Vt; \Dstar)}{\bar{r}(\Vt; \Dt)}, \qquad \Qgauge = \frac{\max_D r_P(D)}{\min_D r_P(D)},
+\end{equation}
+where residual maps $\R_V^2 + \R_W^2$ are averaged over 20 snapshots and $\bar{r}$ over 4000 collocation points. $\Kown$ is the detector: a reference-free ratio that flags a state above the reference twin's upper 95\% bound. $\Kcal$ divides by the reference twin's annulus residual, which is raised by the stalled wavefront, so it is reported as a measure of absolute residual level (supplement), not as a detector. $\Qdrop$ and $\Qgauge$ hold the field fixed and vary only the reported conductivity, so they are free of fit confounds. Because $\Kown$ needs the patch position, a scan was added that tries every disc of radius $0.10L$ to $0.35L$ on the residual map and keeps the largest inside-to-ring ratio; it does not use the patch position. Prediction accuracy was measured against the finite-difference reference on the full grid at all 301 saved frames with the mean absolute error $\mathrm{MAE} = \frac{1}{N}\sum|\hat{y} - y|$, the root-mean-square error $\mathrm{RMSE} = \big(\frac{1}{N}\sum(\hat{y} - y)^2\big)^{1/2}$ and $R^2 = 1 - \sum(\hat{y} - y)^2 / \sum(y - \bar{y})^2$. Eight seeds gave two-sided 95\% $t$-intervals. The diagnostic boundary $D_{c,q}$, the largest patch conductivity at which a fraction $q$ of the blocked set stays inactive at $T = 60$, was found from an 81-point log sweep. The independent inverse solver (Section~\ref{sec2.3}), trained from 60 electrodes, was scored over six seeds by patch intersection-over-union (IoU) and by the relative $L_2$ error of its conductivity map ($d_{\mathrm{rel}}$).
+
+
+\subsection{Left-atrial anatomy}\label{sec2.5}
+
+The study was repeated on the public in silico left atrium of Ruiz Herrera et al.~\cite{ruizherrera2022} (8\,843 vertices, 17\,444 triangles) with rule-based fibres~\cite{roney2021} and a labelled scar of 558 triangles (267~mm$^2$; Fig.~\ref{fig4}). Conductivity tensors were derived from the dataset's in-surface tensors read as inverse (metric) tensors, scaled so that the median fast-axis conductivity equals 1, with the anisotropy ratio capped at 4 (``reading B''); this reading reproduces the dataset's reference activation map with Pearson $r = 0.995$. Lengths were scaled by 5~mm per unit, and the same kinetics were integrated with P1 surface finite elements and explicit Euler ($\Delta t = 0.004$) to $T = 120$, pacing from the dataset's earliest-activation site (80 nodes). The true scar carries $\Dstar$ times the healthy tensor. The monitor evaluates the residual with an independent scheme (consistent mass matrix, central differences), with $P$ the scar nodes and $A$ a ring of nearby healthy nodes. Unipolar electrograms (EGMs)~\cite{neic2017} were computed 1~mm above the scar and at a remote site, and simulated electroanatomical maps used the first crossing of $V = 0.5$ and the triangle-wise conduction velocity (CV) $1/|\nabla T|$, normalised to the healthy median velocity.
+
+\subsection{Family of alternative twins, neural twins and the probe-budget test}\label{sec2.6}
+
+\textit{Family.} Besides the healthy alternative, we studied alternatives that report a fraction $b$ of healthy conductivity in the whole scar region, $b = 0.05$, 0.1, 0.2, 0.4, 0.7 and 1.0, each with the exact matching state, so that every member conducts through all scar nodes. ``Remote'' activation differences were computed over non-scar nodes more than 5~mm from the scar and expressed as a percentage of the healthy total activation time (16.86 model units; one unit is 12.9~ms, so 1\% is 2.17~ms).
+
+\textit{Neural twins.} Physics-informed networks of three types (MLP, ChebyKAN, B-spline KAN), eight seeds each, were trained for 20\,000 steps to the true scar and to the alternatives at $b = 0.2$, 0.4 and 1.0 (96 fits); the step count was fixed by a pilot rule written before the run.
+
+\textit{Probe-budget test.} A probe is an activation-time measurement at one remote node. Detection power was the worst case over held-out conductivities not used to place the probes (design $b = \{0.05, 0.1, 0.2, 0.4, 0.7\}$, test $b = \{0.03, 0.07, 0.15, 0.3, 0.55\}$), at a 5\% false-alarm rate checked by 10\,000 draws, with independent Gaussian timing errors of 0.5, 1, 2 and 4\% of the healthy total (1.09 to 8.7~ms) and position errors of 0, 2 and 5~mm. Probe sites were placed on the design set only. This primary analysis (Version 1) was fixed before it was run; a second placement (Version 2) was designed after Version 1's result was known and is reported as exploratory. Lesion electrogram probes (60 sites over the scar, 1~mm off the surface, white noise at 0.05, 0.1 and 0.2 of the median probe RMS) were scored on amplitude, steepest downslope, or both. \AUTHOR{The 1\% and 4\% timing errors were chosen to span the 1~ms sampling resolution reported for clinical mapping up to several times that; they are not a measured clinical error. Cantwell 2015 could not be read; add a measured value only after reading it.}
+
+\subsection{Baselines, other scars and anatomies}\label{sec2.7}
+
+The residual check was compared with (i) a conductivity sweep, which picks the scar conductivity with the lowest in-scar residual; (ii) a seed ensemble, using the eight seeds as an ensemble; and (iii) an ensemble Kalman calibration (ES-MDA, 1000 members, 8 assimilation steps) of one scar conductivity from remote activation times at 1, 2 and 4\% timing error with 15, 100 or all remote probes, random or within 15~mm of the scar; this is a generic ensemble smoother and not a reproduction of the method of Mamajiwala et al.\ \AUTHOR{cite Mamajiwala 2026 after reading it}. The solver-level family was repeated for three scar sizes at three places, for a scar with a narrow conducting channel (2, 4 and 6~mm wide, along and across the wave), and for ten patient-derived atrial shapes with a transferred scar built from the 2018 Atrial Segmentation Challenge training set~\cite{xiong2021}.
+
+\subsection{Use of generative AI tools}\label{sec2.8}
+
+A large language model (Claude Code, Anthropic) was used to help rerun the experiments, to write and test analysis scripts, and to draft parts of the manuscript text. \AUTHOR{State that the authors read the new scripts, checked the main numbers themselves, and take responsibility for all content; this must be true before submission.} All reported numbers come from a single file, \texttt{results/paper\_numbers.json}, with a status and a source file for each section.
+
+
+\section{Results}\label{sec3}
+
+\subsection{The residual check rates the adjusted alternative twin as consistent}\label{sec3.1}
+
+The PINN twins reproduced their fields closely (Table~\ref{tab1}; $R^2 = 0.9965$ for the reference twin and $0.9990$ for the healthy twin shared by both alternatives), so the residual contrasts below reflect physics rather than fit error. The fixed-conductivity alternative twin was identified ($\Kown = 21.49 [19.67, 23.30]$ against 2.51 [2.06, 2.97] for the reference twin). The adjusted alternative twin was rated consistent: $\Kown = 1.77 [1.65, 1.90]$ lay below the reference, and its presented field showed no block in 8 of 8 seeds. $\Kcal$ is reported as a measure of residual level, not as a detector: its denominator is the reference twin's residual around the patch, which is raised by the stalled wavefront, so its intervals for the reference and fixed-conductivity twins overlap (2.51 [2.06, 2.97] against 3.31 [2.63, 4.00]). A scan that was not given the patch position reached the same conclusion: the fixed-conductivity twin scored 64.7 [44.6, 84.7] (range 36.1 to 101.2), against 5.2 [4.5, 5.8] for the reference (at most 6.4) and 2.2 [2.0, 2.4] for the adjusted twin (at most 2.5).
+
+\begin{table}[!htbp]
+\caption{Core results on the planar substrate (eight seeds, means with 95\% intervals) and on the left atrium (tensor B, solver level; residuals from a discretisation independent of the solver). All fields are simulated}\label{tab1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llll@{}}
+\toprule
+Quantity & \begin{tabular}[b]{@{}l@{}}Reference\\twin\end{tabular} & \begin{tabular}[b]{@{}l@{}}Fixed-conductivity\\alternative\end{tabular} & \begin{tabular}[b]{@{}l@{}}Adjusted\\alternative\end{tabular} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{PINN prediction of $V$ against the finite-difference field (8 seeds)}} \\
+MAE & 0.0121 [0.0112, 0.0130] & \multicolumn{2}{l}{0.0052 [0.0048, 0.0056] (shared)} \\
+RMSE & 0.0277 [0.0259, 0.0296] & \multicolumn{2}{l}{0.0151 [0.0149, 0.0154]} \\
+$R^2$ ($V$ / $W$) & 0.9965 / 0.982 & \multicolumn{2}{l}{0.9990 / 0.991} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Planar ischaemic substrate}} \\
+$\Kown$ (spatial) & 2.51 [2.06, 2.97] & 21.49 [19.67, 23.30] & 1.77 [1.65, 1.90] \\
+Scan score (no patch position) & 5.2 [4.5, 5.8] & 64.7 [44.6, 84.7] & 2.2 [2.0, 2.4] \\
+$\Qdrop$, domain / patch (fold) & -- & -- & 24.3 / 45.5 \\
+$\Qgauge$ (fold); optimal $\Dt$ & -- & -- & 49.5; 0.92 \\
+Presented field shows no block & -- & 8 of 8 & 8 of 8 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Left atrium (tensor B)}} \\
+$\Kown$ & 4.63 & 717 & 1.28 \\
+$\Qdrop$ in scar; $\Qgauge$ (fold) & -- & -- & 559; 559 \\
+Inactive scar nodes & 246 & 0 & 0 \\
+Scar EGM vs true, $r$ / peak-to-peak ratio & -- & -- & 0.71 / 2.72 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+With the field fixed, co-adjusting $\Dt$ lowered the whole-domain residual 24.3-fold and the in-patch residual 45.5-fold, and the gauge sweep fell to a minimum near the healthy value ($\Qgauge = 49.5$-fold; optimum 0.92, every seed's optimum in [0.875, 1.00]). All four geometries agreed (Table~S1): the diagnosis flipped in all eight seeds in each geometry, with $\Kown$ for the fixed-conductivity twin 15.1 to 21.5 and for the adjusted twin 1.5 to 1.8 against 2.5 to 3.1 for the reference twins.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig3_planar_residuals}
+\caption{Planar residual maps (seed 0), simulated. Reference twin, fixed-conductivity alternative twin with a localised residual increase, and adjusted alternative twin with a residual at or below the reference level}\label{fig3}
+\end{figure}
+
+\subsection{Diagnostic boundary and the least-residual fit}\label{sec3.2}
+
+On the 81-point sweep, at least 99\% of the blocked set stayed inactive only at $\Dstar = 2.5 \times 10^{-4}$, and 95\% stayed inactive up to $3.8 \times 10^{-4}$. Every cell activated once the patch conductivity reached $5.6 \times 10^{-3}$. The smallest conductivity reported by an adjusted alternative twin (0.875) is 156 times that value. For the fixed alternative field, the in-patch residual falls from its value at $\Dstar$ to a sharp minimum at the healthy conductivity (1.00), a 421-fold reduction, about 178 times the level at which every cell activates; any monitor that fits $D$ by least residual therefore certifies the block-free field. Given the true field, the independent inverse solver localised the patch with mean IoU 0.607; given the alternative field it returned healthy tissue (IoU 0.000), with a relative conductivity error of 0.414 against 0.664 (six seeds).
+
+\subsection{The blind spot persists on the simulated atrium}\label{sec3.3}
+
+The healthy simulation reproduced the dataset's reference activation (Pearson $r = 0.995$, Spearman $\rho = 0.995$). With the scar, 246 interior scar nodes remained inactive, whereas the healthy alternative activated every node with a total activation time of 16.86 against 17.49 for the scar (Fig.~\ref{fig4}). The monitor behaved as on the plane: the fixed-conductivity twin lit up the scar ($\Kown = 717$), while the adjusted twin's scar residual sat below its surroundings ($\Kown = 1.28$ against the reference 4.63). Co-adjusting the scar conductivity reduced the in-scar residual 559-fold. Simulated electroanatomical maps give the same answer: the healthy alternative conducts through the scar at 0.80 of the healthy conduction velocity. At the scar probe the alternative's electrogram correlates with the true one at $r = 0.71$ with a peak-to-peak ratio of 2.72.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig4_atrium}
+\caption{Simulated left atrium (FiberNet anatomy, tensor B). Anatomy with the scar, true and alternative activation, simulated electroanatomical maps, and the conductivity sweep for the alternative field}\label{fig4}
+\end{figure}
+
+\subsection{Slow conduction hides a block from remote recordings}\label{sec3.4}
+
+A twin reporting 0.4 of healthy conductivity in the scar activated all scar nodes, so the block disappeared. Its residual contrast stayed below that of the true tissue (3.72 against 4.63), and its activation map differed from the true one by only 0.40\% of the healthy total activation time beyond 5~mm from the scar (Fig.~\ref{fig5}). This was the smallest remote difference in the family (b = 0.05, 0.1, 0.2: 0.47, 0.63, 0.64\%; b = 0.7 and 1.0: 1.23, 2.05\%). Neural twins agreed: all 72 of 72 fits (three networks, $b = 0.2$, 0.4 and 1.0, eight seeds) presented no block while the reference twins did. The remote difference of the alternative exceeded that of the reference twin in all eight seeds for each network at $b = 0.2$ and 0.4, with no overlap of the 95\% intervals (0 of 6 comparisons overlapped); the paired differences were 0.15 to 0.36 percentage points (0.32 to 0.78~ms), all below the 1\% timing error of 2.17~ms. The reference twin's own remote error was 0.458\% for the MLP, 0.354\% for ChebyKAN and 0.364\% for the B-spline KAN, against a solver signal of 0.40\% at $b = 0.4$, so fitting error exceeds the slow-conduction remote signal for the MLP only. At the single scar probe of the solver family the amplitude score was lowest at $b = 0.1$ to 0.2 (0.057, $|\ln \mathrm{ratio}|$; Fig.~\ref{fig5}C), so amplitude at that one site can fail to separate a slow alternative.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig5_main_residual_remote_lesion}
+\caption{Slow conduction through the scar, simulated. (A) Physics residual contrast, (B) remote activation difference and (C) lesion electrogram amplitude score against the conductivity reported in the scar ($b$). Lines: solver; markers: neural twins (mean and 95\% interval, eight seeds); star: true scar}\label{fig5}
+\end{figure}
+
+\subsection{How many probes, where, and at what noise}\label{sec3.5}
+
+With 15 activation-time probes placed on the design set, the power to reject a held-out slow-conduction twin was 0.167 at 1\% timing error. More than 300 probes were needed for 95\% power (power 0.742 at 300; the missed alternative was $b = 0.3$); at 0.5\% timing error 67 probes were enough (Table~\ref{tab2}, Fig.~\ref{fig6}). Random probes within 5~mm of the scar needed 148 at 1\% error and random probes anywhere more than 300. At timing errors of 2\% and 4\%, or with a position error of 2~mm or more, no placement reached 95\% power. A placement designed after this result was known (Version 2, exploratory) needed 29 probes (power 0.814 with 15). Probes at the lesion behave differently: with 60 candidate sites over the scar, one electrogram amplitude probe sufficed at all three noise levels (0.05, 0.1, 0.2), the steepest downslope alone needed 4 probes at 0.05 and more than 60 at 0.1 and 0.2, and both features together needed 1 to 2 probes.
+
+\begin{table}[!htbp]
+\caption{Activation-time probes needed for 95\% worst-case power at a 5\% false-alarm rate (Version 1, primary). $>300$: not reached with 300 probes}\label{tab2}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lllll@{}}
+\toprule
+Timing error & Position error (mm) & Designed sites & Random within 5~mm (median) & Random anywhere (median) \\
+\midrule
+0.5\% (1.1~ms) & 0 & 67 & 17 & 112 \\
+1\% (2.2~ms) & 0 & $>300$ & 148 & $>300$ \\
+2\% (4.3~ms) & 0 & $>300$ & $>300$ & $>300$ \\
+4\% (8.7~ms) & 0 & $>300$ & $>300$ & $>300$ \\
+0.5\% (1.1~ms) & 2 & $>300$ & $>300$ & $>300$ \\
+1\% (2.2~ms) & 2 & $>300$ & $>300$ & $>300$ \\
+2\% (4.3~ms) & 2 & $>300$ & $>300$ & $>300$ \\
+4\% (8.7~ms) & 2 & $>300$ & $>300$ & $>300$ \\
+0.5\% (1.1~ms) & 5 & $>300$ & $>300$ & $>300$ \\
+1\% (2.2~ms) & 5 & $>300$ & $>300$ & $>300$ \\
+2\% (4.3~ms) & 5 & $>300$ & $>300$ & $>300$ \\
+4\% (8.7~ms) & 5 & $>300$ & $>300$ & $>300$ \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig6_probe_budget}
+\caption{Detection power against the number of activation-time probes at four timing errors (Version 1, primary; held-out test)}\label{fig6}
+\end{figure}
+
+\subsection{Other anatomies, scars and baselines}\label{sec3.6}
+
+On ten patient-derived atrial shapes with a transferred scar, the block was removed in all ten. At $b = 0.4$ the remote difference had a median of 0.72\% (range 0.26 to 2.78\%; 1.9~ms median), and 8 of the ten exceeded the FiberNet atrium's 0.40\% (Fig.~\ref{fig7}). Only 4 of the ten have all five openings cut (marked in the figure); the scars were transferred, not measured. Smaller scars gave smaller remote differences ($b = 0.4$: 0.11\% at 4.7~mm radius against 0.40\% at 9.2~mm). A conductivity sweep on the alternative twin selected the reported conductivity and left a residual contrast near 1 (contrast 1.31, 1.08, 1.20 for the MLP, ChebyKAN and B-spline KAN at $b = 0.2$ and 1.10, 0.94, 1.05 at $b = 0.4$), so it accepts the wrong twin; a seed ensemble agreed on which nodes activate for 100 to 100\% of nodes. An ensemble Kalman calibration of one scar conductivity returned a 95\% interval that contained both near-block and slow conduction whenever probes were few or noise high (median interval 0.00027 to 0.63 of healthy conductivity with 15 probes at 1\% error); the interval for block data separated from that for slow conduction ($b = 0.12$) in 6 of 18 conditions: 100 probes near the scar at 1\% error, 1303 near-scar probes at 1\% and 2\%, and all remote nodes at 1, 2 and 4\%. It used the forward model that generated the data, so these are best-case figures, and its intervals were overconfident when data were plentiful. A narrow conducting channel (2 to 6~mm) lets the wave partly enter the scar (119 to 202 inactive scar nodes against 246 without a channel) but the smallest remote difference over the family stayed at 0.07 to 0.60\%, below the 1\% timing error. A second ionic model (Fenton--Karma) on the plane blocked 1\,758 cells and gave remote differences of 0.058\% at $b = 0.2$ against 1.84\% for the healthy alternative.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig7_ten_atria}
+\caption{Ten patient-derived atrial shapes, simulated, with a transferred (not patient-specific) scar: the block is removed in all ten (left) and the change seen away from the scar at $b = 0.4$ (right)}\label{fig7}
+\end{figure}
+
+
+\section{Discussion}\label{sec4}
+
+The results confirm Proposition~\ref{prop1}: the residual checks the consistency of two reported objects, and reported together they can be kept consistent. The fixed-conductivity alternative twin is identified because its conductivity and state disagree at the change (Fig.~\ref{fig3}); the adjusted alternative twin restores consistency through one scalar, an effect attributable to the conductivity alone because $\Qdrop$ and $\Qgauge$ compare the same field. A monitor that re-fits conductivity by least residual certifies the reference and alternative twins alike, because the blind spot is the manifold $\{(G(D), D)\}$. Fitting the conductivity first, as in a conductivity sweep, does not help: it selects the alternative twin's own conductivity.
+
+Remote recordings reject a twin that reports healthy tissue, but not one that reports slow conduction through the scar: at 0.4 of healthy conductivity the activation map differs by about 0.40\% of the healthy total away from the scar, below the 1\% timing error, and a single scar and anatomy are not special in this respect (ten patient-derived shapes, three scar sizes at three places, and a conducting channel gave the same direction). Whether a recording at the lesion separates slow conduction from block depends on the feature measured: with sites chosen over the scar, one amplitude probe separated held-out alternatives at the noise levels tested, although at the single site of the solver family amplitude alone can fail (Fig.~\ref{fig5}C); the steepest downslope did not separate them at higher noise. The number of remote probes needed to reject a held-out slow-conduction twin was large (more than 300 at 1\% timing error), and an exploratory placement designed after seeing this still needed 29; with a position error of 2~mm or more no placement reached 95\% power. An ensemble Kalman calibration, which uses the same information, gave intervals that contained both block and slow conduction unless there were about 100 probes near the scar at 1\% error or thousands of nodes; that baseline used the data-generating model and is therefore optimistic.
+
+\AUTHOR{Mamajiwala et al.\ (2026) identified conductivity from recordings in a setting where it could be recovered. Write why identifiability held there and not here (here the block makes conductivity inside the scar unobservable from remote activation times at realistic timing error) only after reading that paper in full; it has not been read for this draft.}
+
+Substrate maps that mark non-conducting tissue are used to plan catheter ablation, and twins are proposed to extend such maps to sites that were not recorded~\cite{corralacero2020,trayanova2024}. In that setting, a twin that reports healthy or slowly conducting tissue at a true block could hide an ablation target. Electroanatomical mapping systems already record local electrograms and activation times; in this simulation a recording at the lesion tested the twin with few probes, whereas recordings away from the lesion did not.
+
+Limits. All recordings are simulated. Patient scars were transferred, not measured. There is one main atrial scar, with the size, place and channel variations in the supplement, and the channel was tested at healthy conductivity only. The blocked area depends somewhat on the grid (41, 38 and 36\% of the patch at $T = 30$ from the coarsest to the finest spacing). The probe budget is numerical: it assumes independent Gaussian timing errors and probe sites placed on a design set of conductivities, and the second placement was chosen after the first result was known. The fitting error of the MLP twin exceeds the slow-conduction signal, so its remote difference is not by itself evidence of an alternative. The study uses one ionic model on the plane (a second ionic model is in the supplement), and seed intervals describe training variability rather than tissue variability. Next steps are other ionic models~\cite{fenton1998,mitchell2003}, bidomain and volumetric patient anatomy~\cite{gillette2021}, twins validated against measured maps, and independent-solver benchmarks~\cite{niederer2011,plank2021}.
+
+
+\section{Conclusion}\label{sec5}
+
+A physics residual does not confirm a reported conduction block when tissue conductivity is unobserved. On a verified ischaemic block and on a simulated atrium, an adjusted alternative twin was rated consistent (1.77 [1.65, 1.90] against 2.51 [2.06, 2.97]), presented conduction through every block and all 246 inactive scar nodes, and was the optimum of least-residual fitting. Remote recordings rejected a twin reporting healthy tissue but not one reporting slow conduction (0.40\% remote difference at 0.4 of healthy), and more than 300 remote activation-time probes were needed at 1\% timing error. In this simulation a recording at the lesion tested the twin with one amplitude probe, chosen from 60 candidate sites over the scar, at the noise levels examined. \AUTHOR{Confirm that this is the recommendation you want to make, and the feature and probe number to state.}
+
+
+\FloatBarrier
+%% =====================================================================
+%% =====================================================================
+\backmatter
+
+\bmhead{Supplementary Information}
+The online version contains supplementary material: Online Resource~1 (ESM\_1.zip), the scripts that reproduce the simulations and analyses.
+
+%% MBEC: Declarations section placed BEFORE the reference list
+\section*{Declarations}
+
+\bmhead{Funding}
+The authors received no external funding for this work.
+
+\bmhead{Competing interests}
+The authors have no relevant financial or non-financial interests to disclose.
+
+\bmhead{Ethics approval}
+The planar experiments use simulated tissue only. The left-atrial experiments use the public FiberNet in silico atrium with simulated activation and a simulated scar. Ten additional atrial shapes were derived from the training set of the 2018 Atrial Segmentation Challenge (late-gadolinium MRI)~\cite{xiong2021}, used under the challenge's terms; scars and fibres on these shapes were transferred from the FiberNet atlas, and no patient scar was measured. \AUTHOR{Add the challenge's original ethics approval and consent statement, its exact licence text, and whether your institution requires a waiver or a data-use agreement for this secondary use.}
+
+\bmhead{Consent to participate}
+Not applicable.
+
+\bmhead{Consent to publish}
+Not applicable.
+
+\bmhead{Data availability}
+{\raggedright Simulated data are generated with fixed, logged seeds by the open-source framework at \url{https://github.com/Eswar0811/KAN}; every reported number is in \texttt{results/paper\_numbers.json} with its source file. The in silico atrial anatomy is publicly available with FiberNet at \url{https://github.com/fsahli/FiberNet} (AGPL-3.0; the mesh is not redistributed). The 2018 Atrial Segmentation Challenge images are available from the challenge organisers. \AUTHOR{Add the Zenodo DOI of the archived release.}\par}
+
+\bmhead{Code availability}
+{\raggedright The code, the Kaggle notebooks and the numbers file are in the repository above; the scripts that reproduce each result are named in \texttt{results/paper\_numbers.json}.\par}
+
+\bmhead{Author contributions}
+Sri Vishvaeswar V: Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft. Murugan D: Supervision, Project administration, Writing -- review and editing. Habeeb Rahuman M: Methodology, Validation, Investigation, Writing -- review and editing. All authors read and approved the final manuscript.
+
+%% =====================================================================
+
+%% =====================================================================
+\begin{appendices}
+
+\section{Proofs of Propositions 1 and 2}\label{secA1}
+
+\noindent\textit{Proof of Proposition~\ref{prop1}.}
+By assumption $(\Vt,\Wt) = G(\Dt)$ solves Eq.~(\ref{eq1}) with conductivity $\Dt$, so $\R[\Vt,\Wt;\Dt] = 0$. Since $\|\R\| \ge 0$, the minimum of $\|\R[\Vt,\Wt;D]\|$ over $D \in \Dset$ is $0$ and is attained at $D = \Dt$. Conversely, a state with the prescribed initial and boundary data and zero minimal residual solves Eq.~(\ref{eq1}) for some $D \in \Dset$ and, by well-posedness, equals $G(D)$. The certified set is therefore $\{G(D) : D \in \Dset\}$. \hfill$\square$
+
+\medskip
+\noindent\textit{Proof of Proposition~\ref{prop2}.}
+Let $u^{\star} = G(\Dstar)$ and, for small $\varepsilon$, consider $D_\varepsilon = \Dstar + \varepsilon z$ and $u_\varepsilon = G(D_\varepsilon)$. By Proposition~\ref{prop1}, $\R[u_\varepsilon; D_\varepsilon] = 0$ for all $\varepsilon$. Differentiating at $\varepsilon = 0$ gives
+\begin{equation}\label{eqA1}
+L_u h + L_D z = 0, \qquad h = \frac{\mathrm{d}u_\varepsilon}{\mathrm{d}\varepsilon}\Big|_{\varepsilon=0} = dG(\Dstar)[z],
+\end{equation}
+with $(L_D z)_V = -\nabla\cdot(z\nabla V^{\star})$ and $h(0) = 0$ because the initial data do not depend on $D$. The linearised monodomain system $L_u h = f$, $h(0) = 0$, with no-flux boundaries, is a linear parabolic problem with bounded coefficients and has a unique solution, so $h = dG(\Dstar)[z]$ is the only first-order residual-free perturbation induced by $z$. A perturbation changes the smooth readout surrogate to first order exactly when $dO_s[V^{\star}]\,dG(\Dstar)z \neq 0$, and choosing the sign of $z$ makes this derivative positive. The set $S$ is therefore non-empty whenever $O_s \circ G$ has a non-zero derivative at $\Dstar$. \hfill$\square$
+
+\end{appendices}
+
+%% MBEC: numbered references, list sorted alphabetically by first author
+\bibliography{references}
+
+\end{document}

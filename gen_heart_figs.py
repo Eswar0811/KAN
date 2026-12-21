@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 from src.solvers.aliev_panfilov_fd import (
     AlievPanfilovSolver, SolverConfig, AlievPanfilovParams, StimulusProtocol)
-from src.solvers.mesh_utils import laplacian_no_flux
+from src.solvers.mesh_utils import divergence_diffusion_no_flux
 
 OUT = os.environ.get("FIG_OUT", "figures"); os.makedirs(OUT, exist_ok=True)
 BLUE, ORANGE, GREEN = "#2a78d6", "#eb6834", "#1baf7a"
@@ -126,10 +126,9 @@ def residual_inpatch(Dclaim):
         if k == 0 or k == len(tt) - 1:
             continue
         dVdt = (forged["V"][k + 1] - forged["V"][k - 1]) / (tt[k + 1] - tt[k - 1])
-        lap = laplacian_no_flux(Vf[k], DX, DX)
         # homogeneous claimed conductivity Dclaim inside patch, healthy outside
         Dmap = np.where(patch_mask, Dclaim, Dh)
-        Rv = dVdt - Dmap * lap - reaction_V(Vf[k], Wf[k])   # I_stim=0 in [4,11]
+        Rv = dVdt - divergence_diffusion_no_flux(Vf[k], Dmap, DX, DX) - reaction_V(Vf[k], Wf[k])   # I_stim=0 in [4,11]
         res.append(np.abs(Rv[patch_mask]).mean())
     return float(np.mean(res))
 

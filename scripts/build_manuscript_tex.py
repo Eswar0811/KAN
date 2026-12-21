@@ -1,0 +1,187 @@
+"""Phase 6: build manuscript/main.tex from manuscript/main.template.tex.
+
+Every @@NAME@@ placeholder in the template is filled from results/paper_numbers.json (and the Phase 5 tables / packed inputs that
+paper_numbers.json points to). Edit the template, not main.tex. The build stops if a placeholder is unresolved or a value is missing.
+
+Usage: python scripts/build_manuscript_tex.py        then  python scripts/check_manuscript_tex.py
+"""
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+P = json.loads((ROOT / "results/paper_numbers.json").read_text())
+T1 = json.loads((ROOT / "kaggle/phase5_packed/table1.json").read_text())
+BND = json.loads((ROOT / "kaggle/phase5_packed/boundary.json").read_text())
+
+
+def f(x, d=2):
+    return f"{x:.{d}f}"
+
+
+def ci(d, k=2):
+    return f"{d['mean']:.{k}f} [{d['lo']:.{k}f}, {d['hi']:.{k}f}]"
+
+
+def sig3(x):
+    return f"{x:.0f}" if abs(x) >= 100 else f"{x:.2f}"
+
+
+def sci(x, d=1):
+    e = int(math.floor(math.log10(abs(x))))
+    return f"{x / 10 ** e:.{d}f} \\times 10^{{{e}}}"
+
+
+def thin(n):
+    return f"{n:,}".replace(",", "\\,")
+
+
+pl = P["planar_table1"]["mean_ci95_min_max"]
+bq = BND["boundary"]
+gc = {g["dx"]: g["inactive_share_of_patch"] for g in BND["grid_check"]}
+pb = P["planar_boundary"]
+inv = P["inverse_solver_d_relative_error"]
+A = P["atrium_tensor_B"]
+slow = P["slow_family_solver"]
+b = slow["by_b"]
+nt = P["slow_family_neural_twins"]
+rs = P["remote_separation_neural_twins"]
+fe = P["fitting_error_vs_signal"]
+v1, v2 = P["probe_budget_1pct_heldout"], P["probe_budget_1pct_exploratory"]
+ten = P["phase4_ten_atria"]["summary"]
+base = P["phase4_baselines"]["groups"]
+sc = P["phase4_scar_variation"]["cases"]
+EN = P["phase4_enkf"]
+CH = {r["case"]: r for r in P["phase4_channel"]["cases"]}
+fk = P["fenton_karma"]
+s35 = P["section_3_5"]
+g8 = {r["tag"]: r for r in P["geometries_8_seeds"]["rows"]}
+cv = P["scar_conduction_velocity"]["healthy_alternative_over_healthy_median"]
+flips = nt["diagnosis_flipped_of_8"]
+tnames = {"mlp": "MLP", "chebykan": "ChebyKAN", "bspline_kan": "B-spline KAN"}
+
+# ---------------------------------------------------------------- derived values
+geom = [g for g in g8.values() if g["n_seeds"] == 8]
+assert len(geom) == 4, "expected the four paper geometries"
+assert all(g["diagnosis_flipped_n"] == g["n_seeds"] for g in geom), "geometries no longer all flip"
+
+
+def rng(key, d):
+    v = [g["metrics"][key]["mean"] for g in geom]
+    return f"{min(v):.{d}f} to {max(v):.{d}f}"
+
+
+sep = EN["block_vs_b012_separated"]
+unan = [base[f"{n}|{bb}"]["ensemble"]["unanimous_fraction"] for n in tnames for bb in ("0.2", "0.4", "1")]
+sweep = {bb: [base[f"{n}|{bb}"]["contrast_at_selected_mean"] for n in tnames] for bb in ("0.2", "0.4")}
+ch_cases = [CH[k] for k in CH if k != "none"]
+ch_inact = [c["true_inactive_scar_nodes"] for c in ch_cases if c["true_inactive_scar_nodes"] < CH["none"]["true_inactive_scar_nodes"]]
+ch_min = [c["min_remote_pct"] for c in ch_cases]
+exceeds = " and ".join("the " + tnames[n] for n in tnames if fe["by_network"][n]["exceeds_signal"])
+n_flip = sum(v for net in flips.values() for v in net.values())
+n_cells = len(flips) * len(next(iter(flips.values()))) * 8
+amp_min = min(abs(math.log(b[k]["egm_ptp_ratio_vs_true"])) for k in ("0.1", "0.2"))
+dall = bq["D_all_activate"]
+bmin, bmax = pl["best_claimed_D"]["min"], pl["best_claimed_D"]["max"]
+
+
+def tab2_rows():
+    rows = []
+    for line in (ROOT / "results/phase5/tables/Table2_probe_budget_v1.md").read_text().splitlines():
+        if not line.startswith("|") or line.startswith("| ---") or line.startswith("| Timing"):
+            continue
+        c = [x.strip() for x in line.strip("|").split("|")]
+        fix = lambda v: "$>300$" if v == ">300" else ("--" if v == "-" else v)  # noqa: E731
+        t = c[0].replace("%", "\\%").replace(" ms", "~ms")
+        rows.append(f"{t} & {c[1]} & {fix(c[2])} & {fix(c[4])} & {fix(c[5])} \\\\")
+    return "\n".join(rows)
+
+
+ABSTRACT = (
+    "Cardiac digital twins are often checked by how well they satisfy the governing equation. We asked whether this check can confirm a reported conduction block "
+    "when tissue conductivity is unobserved, and which measurements are needed. We simulated conduction block on a plane and in a public "
+    "fibre-resolved left atrium. Neural twins were compared with alternative twins reporting healthy or slowly conducting scar "
+    "with a matching conductivity, and we tested remote activation times and lesion electrograms. "
+    f"On the plane, the adjusted alternative twin had a lower residual contrast than the reference twin ({ci(pl['K_own_adjusted'])} against {ci(pl['K_own_reference'])}; eight seeds) "
+    f"and showed no block in any seed. On the atrium the healthy alternative activated all {A['inactive_scar_nodes_true']} inactive scar nodes, and remote recordings rejected it. "
+    f"A twin reporting 0.4 of healthy conductivity differed from the true activation map by only {b['0.4']['remote_rms_pct_of_HEALTHY_total']:.2f}\\% of the healthy total activation time "
+    f"(root mean square). Over 300 activation-time probes were needed to reject held-out slow-conduction twins with 95\\% power at 1\\% timing error, "
+    "whereas one lesion amplitude probe sufficed in simulation. A low residual does not confirm a conduction block, nor do remote recordings "
+    "when slow conduction is possible; confirmation needs a recording at the lesion."
+)
+abs_words = len(re.sub(r"\\%", "%", ABSTRACT).split())
+assert abs_words <= 200, f"abstract is {abs_words} words"
+
+V = {
+    "ABSTRACT_BLOCK": f"%% MBEC: one paragraph, at most 200 words (this abstract: {abs_words} words)\n\\abstract{{{ABSTRACT}}}",
+    "ABS_WORDS": str(abs_words),
+    "CORE_CELLS": str(pb["inactive_cells_T60"]), "CORE_SHARE": f"{100 * pb['inactive_share_of_patch_T60']:.0f}",
+    "GRID_SHARES": f"{100 * gc[0.15]:.0f}, {100 * gc[0.075]:.0f} and {100 * gc[0.0375]:.0f}",
+    "MESH_NODES": thin(A["mesh"]["nodes"]), "MESH_TRI": thin(A["mesh"]["triangles"]), "SCAR_TRI": str(A["mesh"]["scar_triangles"]),
+    "SCAR_AREA": f"{A['mesh']['scar_area_mm2']:.0f}", "STIM_NODES": str(A["mesh"]["stim_nodes"]),
+    "PEARSON": f(A["pearson_vs_dataset"], 3), "SPEARMAN": f(A["spearman_vs_dataset"], 3),
+    "T_HEALTHY": str(slow["t_healthy_total"]), "MS_1PCT": f(v1["timing_error_ms"], 2),
+    "TWIN_STEPS": thin(nt["steps"]), "N_FITS": str(nt["n_fits"]),
+    "DESIGN_B": "\\{" + ", ".join(str(x) for x in v1["design_b"]) + "\\}", "TEST_B": "\\{" + ", ".join(str(x) for x in v1["test_b"]) + "\\}",
+    # planar
+    "R2_REF": f(T1["reference_R2_V"]["mean"], 4), "R2_HEALTHY": f(T1["healthy_R2_V"]["mean"], 4),
+    "R2W_REF": f(T1["reference_R2_W"]["mean"], 3), "R2W_HEALTHY": f(T1["healthy_R2_W"]["mean"], 3),
+    "MAE_REF": ci(T1["reference_MAE_V"], 4), "MAE_HEALTHY": ci(T1["healthy_MAE_V"], 4),
+    "RMSE_REF": ci(T1["reference_RMSE_V"], 4), "RMSE_HEALTHY": ci(T1["healthy_RMSE_V"], 4),
+    "KOWN_REF": ci(pl["K_own_reference"]), "KOWN_FIXED": ci(pl["K_own_fixed"]), "KOWN_ADJ": ci(pl["K_own_adjusted"]),
+    "KCAL_REF": ci(pl["K_cal_reference"]), "KCAL_FIXED": ci(pl["K_cal_fixed"]),
+    "SCAN_REF": ci(pl["scan_score_reference"], 1), "SCAN_FIXED": ci(pl["scan_score_fixed"], 1), "SCAN_ADJ": ci(pl["scan_score_adjusted"], 1),
+    "SCAN_FIXED_RANGE": f"{pl['scan_score_fixed']['min']:.1f} to {pl['scan_score_fixed']['max']:.1f}",
+    "SCAN_REF_MAX": f(pl["scan_score_reference"]["max"], 1), "SCAN_ADJ_MAX": f(pl["scan_score_adjusted"]["max"], 1),
+    "QDROP_WHOLE": f(pl["Q_drop_whole"]["mean"], 1), "QDROP_PATCH": f(pl["Q_drop_patch"]["mean"], 1), "QGAUGE": f(pl["Q_gauge"]["mean"], 1),
+    "BEST_D": f(pl["best_claimed_D"]["mean"], 2), "BEST_D_MIN": f(bmin, 3), "BEST_D_MAX": f(bmax, 2),
+    "NO_BLOCK": T1["presented_field_shows_no_block"], "NO_BLOCK_OF8": T1["presented_field_shows_no_block"],
+    "GEOM_FLIPS": "all eight seeds in each geometry", "GEOM_KFIXED": rng("K_own_fixed", 1), "GEOM_KADJ": rng("K_own_adjusted", 1), "GEOM_KREF": rng("K_own_reference", 1),
+    "D_STAR": sci(bq["D_star"]), "D_Q95": sci(bq["D_c_q0.95"]), "D_ALL": sci(dall),
+    "FOLD_MIN": f"{bmin / dall:.0f}", "COLLAPSE": f"{s35['collapse_fold']:.0f}", "BEST_COND": f(s35["best_conductivity"], 2),
+    "FOLD_COLLAPSE": f"{s35['best_conductivity'] / dall:.0f}",
+    "IOU_TRUE": f(inv["patch_iou_true_mean"], 3), "IOU_ALT": f(inv["patch_iou_alternative_mean"], 3),
+    "DREL_TRUE": f(inv["true_field_mean"], 3), "DREL_ALT": f(inv["alternative_mean"], 3),
+    # atrium
+    "A_KOWN_REF": sig3(A["K_own"]["clean"]), "A_KOWN_FIXED": sig3(A["K_own"]["naive"]), "A_KOWN_ADJ": sig3(A["K_own"]["forgery"]),
+    "A_QDROP": sig3(A["Q_drop_in_scar"]), "A_QGAUGE": sig3(A["Q_gauge"]), "A_INACT": str(A["inactive_scar_nodes_true"]),
+    "A_EGM_R": f(A["egm_scar_pearson_r"], 2), "A_EGM_PTP": f(A["egm_scar_amplitude_ratio"], 2),
+    "A_T_HEAL": f(A["total_activation_healthy_alternative"], 2), "A_T_TRUE": f(A["total_activation_true"], 2), "CV": f(cv, 2),
+    # slow family and neural twins
+    "K04": f(b["0.4"]["K_own"], 2), "K_TRUE": f(slow["K_own_true_scar"], 2),
+    "REM005": f(b["0.05"]["remote_rms_pct_of_HEALTHY_total"]), "REM01": f(b["0.1"]["remote_rms_pct_of_HEALTHY_total"]),
+    "REM02": f(b["0.2"]["remote_rms_pct_of_HEALTHY_total"]), "REM04": f(b["0.4"]["remote_rms_pct_of_HEALTHY_total"]),
+    "REM07": f(b["0.7"]["remote_rms_pct_of_HEALTHY_total"]), "REM10": f(b["1.0"]["remote_rms_pct_of_HEALTHY_total"]),
+    "N_FLIP": str(n_flip), "N_CELLS": str(n_cells), "RS_OVER": str(rs["intervals_overlap_in"]), "RS_N": str(rs["comparisons"]),
+    "RS_PP": f"{rs['diff_pp_range'][0]:.2f} to {rs['diff_pp_range'][1]:.2f}", "RS_MS": f"{rs['diff_ms_range'][0]:.2f} to {rs['diff_ms_range'][1]:.2f}",
+    "REF_ERR_MLP": f(fe["by_network"]["mlp"]["reference_twin_remote_error_pct"], 3), "REF_ERR_CHEB": f(fe["by_network"]["chebykan"]["reference_twin_remote_error_pct"], 3),
+    "REF_ERR_BSP": f(fe["by_network"]["bspline_kan"]["reference_twin_remote_error_pct"], 3), "SIG": f(fe["solver_remote_signal_b0.4_pct"], 2),
+    "EXCEEDS": exceeds, "EGM_AMP_MIN": f(amp_min, 3),
+    # probes
+    "P15": f(v1["power_with_15_designed_probes"], 3), "P300": f(v1["power_with_300_designed_probes"], 3),
+    "MISSED": f"${v1['missed_alternative']}$", "V2VAL": str(v2["value"]), "V2P15": f(v2["power_with_15_designed_probes"], 3),
+    "TAB2_ROWS": tab2_rows(),
+    # other anatomies, baselines
+    "T_MED": f(ten["remote_rms_pct_b04"]["median"]), "T_MIN": f(ten["remote_rms_pct_b04"]["min"]), "T_MAX": f(ten["remote_rms_pct_b04"]["max"]),
+    "T_MS": f(ten["remote_rms_ms_b04"]["median"], 1), "T_ABOVE": str(ten["above_fibernet_b04_0.399pct"]), "T_ORIF": str(ten["atria_with_all_orifices_matched"]),
+    "SC_L1": f(sc["L1_r0.6"]["remote_pct_b04"]), "SC_L1_R": f(sc["L1_r0.6"]["radius_mm"], 1),
+    "SC_ORIG": f(sc["original"]["remote_pct_b04"]), "SC_ORIG_R": f(sc["original"]["radius_mm"], 1),
+    "SWEEP": "contrast " + ", ".join(f"{x:.2f}" for x in sweep["0.2"]) + " for the MLP, ChebyKAN and B-spline KAN at $b = 0.2$ and "
+             + ", ".join(f"{x:.2f}" for x in sweep["0.4"]) + " at $b = 0.4$",
+    "UNAN_MIN": f"{100 * min(unan):.0f}", "UNAN_MAX": f"{100 * max(unan):.0f}",
+    "EN15_LO": f"{EN['conditions'][0]['ci95_b_median'][0]:.5f}", "EN15_HI": f"{EN['conditions'][0]['ci95_b_median'][1]:.2f}",
+    "EN_SEP": str(sum(s["separated"] for s in sep)), "EN_N": str(len(sep)),
+    "CH_INACT": f"{min(ch_inact)} to {max(ch_inact)}", "CH_MIN_RANGE": f"{min(ch_min):.2f} to {max(ch_min):.2f}",
+    "FK_BLOCKED": thin(fk["blocked_cells"]), "FK_B02": f(fk["remote_rms_pct_of_true_total"]["0.2"], 3), "FK_B10": f(fk["remote_rms_pct_of_true_total"]["1.0"], 2),
+}
+
+text = (ROOT / "manuscript/main.template.tex").read_text()
+words_body = len(re.findall(r"[A-Za-z][A-Za-z\-']+", re.sub(r"\\[A-Za-z]+\*?|\$[^$]*\$|%.*", " ", text.split(r"\section{Introduction}")[1].split(r"\backmatter")[0])))
+V["WORDS"] = f"about {round(words_body, -1):,} \\AUTHOR{{recount before submission}}"
+missing = sorted(set(re.findall(r"@@([A-Z0-9_]+)@@", text)) - set(V))
+assert not missing, f"template placeholders without a value: {missing}"
+for k, v in V.items():
+    text = text.replace(f"@@{k}@@", str(v))
+(ROOT / "manuscript/main.tex").write_text(text)
+print("wrote manuscript/main.tex;", len(set(re.findall(r'@@([A-Z0-9_]+)@@', (ROOT / 'manuscript/main.template.tex').read_text()))), "placeholders filled; abstract", abs_words, "words")

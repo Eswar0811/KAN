@@ -1,0 +1,17 @@
+% Patch geometries (corrected equation). Block = cells inside the patch inactive at T = 60; the old T = 15 label is shown as its own column. Four paper geometries: 8 twin seeds, mean [95% interval]; other candidates: seed 0 only, no interval.
+\begin{tabular}{lrrrrrrrrrrrr}
+\hline
+Geometry & radius & centre x & block at T = 60 & old T = 15 label & inactive in patch, T = 60 & seeds & K\_own reference & K\_own fixed & K\_own adjusted & Q\_drop (whole) & Q\_gauge & diagnosis flipped \\
+\hline
+large\_central & 0.32 & 0.5 & block (inactive core at T=60) & conduction\_block & 2008 & 8 & 2.51 [2.06, 2.97] & 21.49 [19.67, 23.30] & 1.77 [1.65, 1.90] & 24.3 [13.0, 35.6] & 49.5 [26.2, 72.7] & 8 of 8 \\
+small\_central & 0.28 & 0.5 & block (inactive core at T=60) & slowed\_conduction & 1268 & 8 & 3.04 [2.61, 3.46] & 17.98 [16.52, 19.44] & 1.51 [1.37, 1.65] & 20.4 [10.8, 29.9] & 53.0 [28.1, 77.9] & 8 of 8 \\
+large\_offset & 0.32 & 0.4 & block (inactive core at T=60) & slowed\_conduction & 2002 & 8 & 2.73 [1.96, 3.50] & 15.07 [13.55, 16.58] & 1.61 [1.52, 1.71] & 22.0 [11.9, 32.1] & 42.9 [22.5, 63.3] & 8 of 8 \\
+small\_offset & 0.29 & 0.43 & block (inactive core at T=60) & slowed\_conduction & 1436 & 8 & 3.06 [2.19, 3.94] & 15.94 [14.33, 17.55] & 1.55 [1.45, 1.65] & 19.5 [10.5, 28.5] & 44.9 [23.4, 66.5] & 8 of 8 \\
+r0.20\_central & 0.2 & 0.5 & block (inactive core at T=60) & slowed\_conduction & 308 & 1 & 3.55 & 9.01 & 1.14 & 5.7 & 21.7 & 0 of 1 \\
+r0.12\_central & 0.12 & 0.5 & no block (all cells activate by T=60) & slowed\_conduction & 0 & - & - & - & - & - & - & - \\
+r0.20\_offset0.4 & 0.2 & 0.4 & block (inactive core at T=60) & slowed\_conduction & 302 & 1 & 4.91 & 9.48 & 1.21 & 4.8 & 19.4 & 0 of 1 \\
+r0.32\_x0.30 & 0.32 & 0.3 & block (inactive core at T=60) & stimulus\_failed\_to\_propagate & 2012 & 1 & 4.39 & 7.77 & 0.98 & 7.6 & 17.7 & 1 of 1 \\
+r0.32\_x0.25 & 0.32 & 0.25 & block (inactive core at T=60) & stimulus\_failed\_to\_propagate & 2008 & 1 & 4.83 & 6.45 & 0.80 & 6.3 & 17.4 & 1 of 1 \\
+r0.28\_x0.30 & 0.28 & 0.3 & block (inactive core at T=60) & slowed\_conduction & 1282 & 1 & 4.04 & 7.40 & 0.91 & 5.9 & 19.0 & 0 of 1 \\
+\hline
+\end{tabular}

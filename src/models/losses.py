@@ -47,8 +47,13 @@ def physics_residual(
     params: AlievPanfilovParams,
     stim: StimulusProtocol,
     Lx: float,
+    grad_D: "tuple[torch.Tensor, torch.Tensor] | None" = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """PDE residuals (r_V, r_W) at the given collocation points.
+
+    grad_D: optional (D_x, D_y), each (N, 1). When given, the conservative form
+    div(D grad V) = D*(V_xx+V_yy) + D_x*V_x + D_y*V_y is used (Eq. (1) of the
+    manuscript); when None, D is treated as locally constant (D*Laplacian(V)).
 
     D: (N, 1) local diffusion coefficient at each (x, y) -- constant for
     homogeneous tissue, spatially varying (nearest-neighbor from the FD grid)
@@ -71,7 +76,10 @@ def physics_residual(
     p = params
     reaction_V = -p.k * V * (V - p.a) * (V - 1.0) - V * W
     I_stim = stimulus_current(x, t, stim, Lx)
-    r_V = V_t - D * (V_xx + V_yy) - reaction_V - I_stim
+    div_D_grad_V = D * (V_xx + V_yy)
+    if grad_D is not None:
+        div_D_grad_V = div_D_grad_V + grad_D[0] * V_x + grad_D[1] * V_y
+    r_V = V_t - div_D_grad_V - reaction_V - I_stim
 
     eps = p.eps0 + (p.mu1 * W) / (V + p.mu2)
     reaction_W = eps * (-W - p.k * V * (V - p.a - 1.0))

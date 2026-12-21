@@ -21,7 +21,9 @@ sys.path.insert(0, str(REPO_ROOT))
 from src.data.la_atlas import boundary_loops, cv_ratio, face_normals, tensors_from_fibres
 from src.solvers.aliev_panfilov_surface import SurfaceAlievPanfilovSolver, load_fibernet_vtk, stim_nodes_near
 
-m = load_fibernet_vtk(REPO_ROOT / "data" / "la_fibernet" / "LA_model.vtk")
+# reading="guide" = raw diff_tensors / 25 (reading A). The loader's default is already reading B, so without this
+# the script's "A" was really B and its "B" was B inverted a second time.
+m = load_fibernet_vtk(REPO_ROOT / "data" / "la_fibernet" / "LA_model.vtk", reading="guide")
 n = face_normals(m.points, m.faces)
 P = np.eye(3)[None] - np.einsum("ti,tj->tij", n, n)
 DA = P @ m.tensors @ P

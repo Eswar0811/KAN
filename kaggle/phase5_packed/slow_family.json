@@ -1,0 +1,103 @@
+{
+ "T": 120.0,
+ "t_full_true": 17.488,
+ "t_full_healthy": 16.86,
+ "tensor": "reading B (inverse in-surface, ratio capped at 4)",
+ "true_scar": {
+  "inactive_scar_nodes": 246,
+  "K_own": 4.633437329067794,
+  "egm_ptp": 0.5770399240144684,
+  "egm_downslope": 0.19183928997209002
+ },
+ "family": [
+  {
+   "b": 0.05,
+   "inactive_scar_nodes": 0,
+   "K_own": 24.641289576253637,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 0.7453279602929617,
+   "egm_amplitude_score_abs_ln": 0.2939309423105056,
+   "egm_downslope_ratio_vs_true": 0.7311274395545629,
+   "egm_downslope_score_abs_ln": 0.3131674985111436,
+   "remote_AT_rms_pct_of_healthy_total": 0.467528274614626,
+   "remote_AT_mean_abs_pct_of_healthy_total": 0.29201843468330685,
+   "remote_AT_rms_pct_of_true_total": 0.4507391760065527,
+   "remote_AT_mean_abs_pct_of_true_total": 0.2815319538403793
+  },
+  {
+   "b": 0.1,
+   "inactive_scar_nodes": 0,
+   "K_own": 13.723591895561766,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 0.9416674903790708,
+   "egm_amplitude_score_abs_ln": 0.06010304933125173,
+   "egm_downslope_ratio_vs_true": 1.6235072128905852,
+   "egm_downslope_score_abs_ln": 0.4845887553538418,
+   "remote_AT_rms_pct_of_healthy_total": 0.6267535254234619,
+   "remote_AT_mean_abs_pct_of_healthy_total": 0.39736197028696896,
+   "remote_AT_rms_pct_of_true_total": 0.6042465941582551,
+   "remote_AT_mean_abs_pct_of_true_total": 0.3830925674198477
+  },
+  {
+   "b": 0.2,
+   "inactive_scar_nodes": 0,
+   "K_own": 7.012195189382881,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 1.0585917701616379,
+   "egm_amplitude_score_abs_ln": 0.05693950614517655,
+   "egm_downslope_ratio_vs_true": 2.6215546726315604,
+   "egm_downslope_score_abs_ln": 0.9637675282894458,
+   "remote_AT_rms_pct_of_healthy_total": 0.6442792145495564,
+   "remote_AT_mean_abs_pct_of_healthy_total": 0.4272001130940797,
+   "remote_AT_rms_pct_of_true_total": 0.6211429298550732,
+   "remote_AT_mean_abs_pct_of_true_total": 0.41185921241801143
+  },
+  {
+   "b": 0.4,
+   "inactive_scar_nodes": 0,
+   "K_own": 3.7228571130749812,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 1.4878297706228254,
+   "egm_amplitude_score_abs_ln": 0.39731852840339865,
+   "egm_downslope_ratio_vs_true": 4.399296488500551,
+   "egm_downslope_score_abs_ln": 1.4814446391634628,
+   "remote_AT_rms_pct_of_healthy_total": 0.3986390979877507,
+   "remote_AT_mean_abs_pct_of_healthy_total": 0.25616854036792447,
+   "remote_AT_rms_pct_of_true_total": 0.3843238330325639,
+   "remote_AT_mean_abs_pct_of_true_total": 0.24696944136569113
+  },
+  {
+   "b": 0.7,
+   "inactive_scar_nodes": 0,
+   "K_own": 2.0280691852524995,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 2.18508013861443,
+   "egm_amplitude_score_abs_ln": 0.7816525045863889,
+   "egm_downslope_ratio_vs_true": 6.704830262974225,
+   "egm_downslope_score_abs_ln": 1.9028282014205535,
+   "remote_AT_rms_pct_of_healthy_total": 1.2299712519473187,
+   "remote_AT_mean_abs_pct_of_healthy_total": 0.6226763789400594,
+   "remote_AT_rms_pct_of_true_total": 1.185802567922678,
+   "remote_AT_mean_abs_pct_of_true_total": 0.6003158593852586
+  },
+  {
+   "b": 1.0,
+   "inactive_scar_nodes": 0,
+   "K_own": 1.2809632241226332,
+   "n_remote": 8173,
+   "egm_ptp_ratio_vs_true": 2.722009078176553,
+   "egm_amplitude_score_abs_ln": 1.0013702393363335,
+   "egm_downslope_ratio_vs_true": 8.429949219775052,
+   "egm_downslope_score_abs_ln": 2.1317907482441445,
+   "remote_AT_rms_pct_of_healthy_total": 2.050745349722791,
+   "remote_AT_mean_abs_pct_of_healthy_total": 1.0353159195737376,
+   "remote_AT_rms_pct_of_true_total": 1.9771023900003581,
+   "remote_AT_mean_abs_pct_of_true_total": 0.9981373744289351
+  }
+ ],
+ "n_nodes": 8843,
+ "n_scar_nodes": 314,
+ "n_remote_nodes": 8173,
+ "remote_definition": "non-scar nodes >= 5 mm from any scar node, divided by the healthy total activation time",
+ "note": "Electrogram scores use |ln(ratio)| and are noise-free; the guide's amplitude score is defined differently."
+}
