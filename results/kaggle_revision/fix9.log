@@ -1,0 +1,4 @@
+7 maps with activation times
+Only VTK 'UNSTRUCTURED_GRID, STRUCTURED_POINTS, STRUCTURED_GRID, RECTILINEAR_GRID' supported (not POLYDATA).
+Error: Couldn't read file /kaggle/tmp/eam/data/meshes/P1/P1_with_erp_lat_bi.vtk 
+as vtk

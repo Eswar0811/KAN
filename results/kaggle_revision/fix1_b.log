@@ -1,0 +1,17 @@
+[09:37:35]   fitted ischemic seed=4: data loss 0.000648 (18s)
+[09:37:53]   fitted healthy seed=4: data loss 0.000253 (18s)
+{'seed': 4, 'training': 'data only', 'K_own_reference': 2.589, 'in_patch_reference': 0.0155, 'ring_reference': 0.006, 'K_own_fixed': 20.2361, 'in_patch_fixed': 0.0232, 'ring_fixed': 0.0011, 'K_own_adjusted': 2.265, 'in_patch_adjusted': 0.001, 'ring_adjusted': 0.0004, 'R2_V_reference': 0.9967, 'R2_V_alternative': 0.999, 'block_reference': True, 'block_alternative': False}
+{'seed': 4, 'training': 'data + physics', 'K_own_reference': 5.7599, 'in_patch_reference': 0.0057, 'ring_reference': 0.001, 'K_own_fixed': 22.0127, 'in_patch_fixed': 0.023, 'ring_fixed': 0.001, 'K_own_adjusted': 1.5348, 'in_patch_adjusted': 0.0004, 'ring_adjusted': 0.0002, 'R2_V_reference': 0.9981, 'R2_V_alternative': 0.9991, 'block_reference': True, 'block_alternative': False}
+[09:41:45]   fitted ischemic seed=5: data loss 0.000666 (19s)
+[09:42:07]   fitted healthy seed=5: data loss 0.000226 (22s)
+{'seed': 5, 'training': 'data only', 'K_own_reference': 2.0691, 'in_patch_reference': 0.0162, 'ring_reference': 0.0078, 'K_own_fixed': 21.5816, 'in_patch_fixed': 0.0219, 'ring_fixed': 0.001, 'K_own_adjusted': 2.2711, 'in_patch_adjusted': 0.0008, 'ring_adjusted': 0.0004, 'R2_V_reference': 0.9968, 'R2_V_alternative': 0.999, 'block_reference': True, 'block_alternative': False}
+{'seed': 5, 'training': 'data + physics', 'K_own_reference': 3.9878, 'in_patch_reference': 0.0051, 'ring_reference': 0.0013, 'K_own_fixed': 24.7883, 'in_patch_fixed': 0.0228, 'ring_fixed': 0.0009, 'K_own_adjusted': 1.3042, 'in_patch_adjusted': 0.0002, 'ring_adjusted': 0.0002, 'R2_V_reference': 0.9981, 'R2_V_alternative': 0.9993, 'block_reference': True, 'block_alternative': False}
+[09:45:53]   fitted ischemic seed=6: data loss 0.000676 (17s)
+[09:46:10]   fitted healthy seed=6: data loss 0.000242 (17s)
+{'seed': 6, 'training': 'data only', 'K_own_reference': 2.1207, 'in_patch_reference': 0.014, 'ring_reference': 0.0066, 'K_own_fixed': 24.251, 'in_patch_fixed': 0.0227, 'ring_fixed': 0.0009, 'K_own_adjusted': 1.6029, 'in_patch_adjusted': 0.0003, 'ring_adjusted': 0.0002, 'R2_V_reference': 0.9974, 'R2_V_alternative': 0.999, 'block_reference': True, 'block_alternative': False}
+{'seed': 6, 'training': 'data + physics', 'K_own_reference': 4.5797, 'in_patch_reference': 0.0056, 'ring_reference': 0.0012, 'K_own_fixed': 25.1722, 'in_patch_fixed': 0.0225, 'ring_fixed': 0.0009, 'K_own_adjusted': 1.8477, 'in_patch_adjusted': 0.0004, 'ring_adjusted': 0.0002, 'R2_V_reference': 0.9982, 'R2_V_alternative': 0.9993, 'block_reference': True, 'block_alternative': False}
+[09:50:01]   fitted ischemic seed=7: data loss 0.000873 (18s)
+[09:50:18]   fitted healthy seed=7: data loss 0.000248 (18s)
+{'seed': 7, 'training': 'data only', 'K_own_reference': 2.2378, 'in_patch_reference': 0.0201, 'ring_reference': 0.009, 'K_own_fixed': 22.1371, 'in_patch_fixed': 0.0236, 'ring_fixed': 0.0011, 'K_own_adjusted': 1.9011, 'in_patch_adjusted': 0.0005, 'ring_adjusted': 0.0003, 'R2_V_reference': 0.9959, 'R2_V_alternative': 0.999, 'block_reference': True, 'block_alternative': False}
+{'seed': 7, 'training': 'data + physics', 'K_own_reference': 5.5361, 'in_patch_reference': 0.008, 'ring_reference': 0.0014, 'K_own_fixed': 21.4302, 'in_patch_fixed': 0.0231, 'ring_fixed': 0.0011, 'K_own_adjusted': 1.5328, 'in_patch_adjusted': 0.0004, 'ring_adjusted': 0.0003, 'R2_V_reference': 0.9977, 'R2_V_alternative': 0.9991, 'block_reference': True, 'block_alternative': False}
+partial set of seeds finished
