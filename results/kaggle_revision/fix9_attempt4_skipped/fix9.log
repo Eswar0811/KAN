@@ -1,0 +1,72 @@
+7 maps with activation times
+
+ P1_with_erp_lat_bi.vtk nodes 12414 | node arrays {'erp_laplace': (12414,), 'bi': (12414,), 'Normals': (12414, 3), 'Ids': (12414,), 'lat': (12414,), 'cv': (12414,)} | cell arrays {}
+  extent [95. 79. 65.] mm
+  lat: array 'lat' range 2.2 to 140, missing 0.00
+  volt: array 'bi' range 0.01 to 4.96, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00119
+  dt lowered to 0.00119 for stability
+  [P1_with_erp_lat_bi] 12414 nodes x 7 maps, 50328 steps, 30s on cuda
+{"map": "P1_with_erp_lat_bi.vtk", "nodes": 12414, "lat_span_ms": 125.78715940000001, "local_scatter_ms_median": 3.466917568943907, "local_scatter_ms_p90": 16.702875086930835, "slowness_ms_per_mm_median": 1.874354990742293, "scar_threshold_mV": 0.1, "scar_area_mm2": 4613.013108004756, "scar_nodes": 4116, "blocked_nodes": 3543, "healthy_total_ms": 269.95303298680193, "remote_ms": {"0.05": 0.2918192640897346, "0.1": 1.401341748727541, "0.2": 2.6384172550887324, "0.4": 3.9179073194068637, "0.7": 5.135697592360709, "1.0": 6.025724155443527}}
+  dropped 13 degenerate triangles of 22152
+  dropped 4 nodes not used by any triangle
+
+ P2_with_erp_lat_bi.vtk nodes 11388 | node arrays {'lat': (11388,), 'Ids': (11388,), 'RegionId': (11388,), 'cv': (11388,), 'bi': (11388,), 'erp_laplace': (11388,)} | cell arrays {'Ids': (22139,), 'RegionId': (22139,)}
+  extent [76. 84. 85.] mm
+  lat: array 'lat' range 4.58 to 255, missing 0.00
+  volt: array 'bi' range 0.0168 to 16.1, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P2_with_erp_lat_bi.vtk", "nodes": 11388, "lat_span_ms": 163.24819999999994, "local_scatter_ms_median": 2.0065554194580875, "local_scatter_ms_p90": 13.070370760533871, "slowness_ms_per_mm_median": 1.3579953651957726, "skipped": "step bound too small, mesh has degenerate elements"}
+  dropped 19 degenerate triangles of 14359
+  dropped 9 nodes not used by any triangle
+
+ P3_with_erp_lat_bi.vtk nodes 7473 | node arrays {'lat': (7473,), 'erp_laplace': (7473,), 'cv': (7473,), 'bi': (7473,), 'Ids': (7473,)} | cell arrays {}
+  extent [83. 68. 48.] mm
+  lat: array 'lat' range 1.24 to 122, missing 0.00
+  volt: array 'bi' range 0.0129 to 8.92, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P3_with_erp_lat_bi.vtk", "nodes": 7473, "lat_span_ms": 89.87985280000001, "local_scatter_ms_median": 1.8544035370566643, "local_scatter_ms_p90": 6.874778721207033, "slowness_ms_per_mm_median": 1.2298570544220189, "skipped": "step bound too small, mesh has degenerate elements"}
+  dropped 15 degenerate triangles of 17109
+  dropped 8 nodes not used by any triangle
+
+ P4_with_erp_lat_bi.vtk nodes 8794 | node arrays {'lat': (8794,), 'bi': (8794,), 'Ids': (8794,), 'erp_laplace': (8794,)} | cell arrays {'Ids': (17094,)}
+  extent [78. 74. 54.] mm
+  lat: array 'lat' range 1.21 to 271, missing 0.00
+  volt: array 'bi' range 0.0189 to 13.6, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P4_with_erp_lat_bi.vtk", "nodes": 8794, "lat_span_ms": 244.0, "local_scatter_ms_median": 1.685639229195478, "local_scatter_ms_p90": 25.99499837029445, "slowness_ms_per_mm_median": 1.1683337257188147, "skipped": "step bound too small, mesh has degenerate elements"}
+  dropped 21 degenerate triangles of 14596
+  dropped 7 nodes not used by any triangle
+
+ P5_with_erp_lat_bi.vtk nodes 7589 | node arrays {'lat': (7589,), 'bi': (7589,), 'cv': (7589,), 'Ids': (7589,), 'erp_laplace': (7589,)} | cell arrays {'lat': (14575,), 'bi': (14575,), 'cv': (14575,), 'Ids': (14575,)}
+  extent [73. 61. 51.] mm
+  lat: array 'lat' range 12 to 99.6, missing 0.00
+  volt: array 'bi' range 0.0204 to 12.6, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P5_with_erp_lat_bi.vtk", "nodes": 7589, "lat_span_ms": 58.65885199999998, "local_scatter_ms_median": 1.2341151903854586, "local_scatter_ms_p90": 3.028032204391938, "slowness_ms_per_mm_median": 0.9002400087511992, "skipped": "step bound too small, mesh has degenerate elements"}
+  dropped 7 degenerate triangles of 21860
+  dropped 2 nodes not used by any triangle
+
+ P6_with_erp_lat_bi.vtk nodes 11234 | node arrays {'lat': (11234,), 'cv': (11234,), 'bi': (11234,), 'Ids': (11234,), 'erp_laplace': (11234,)} | cell arrays {}
+  extent [89. 70. 71.] mm
+  lat: array 'lat' range 3 to 159, missing 0.00
+  volt: array 'bi' range 0.01 to 11.1, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P6_with_erp_lat_bi.vtk", "nodes": 11234, "lat_span_ms": 125.346825, "local_scatter_ms_median": 2.249829545456062, "local_scatter_ms_p90": 11.194396262306228, "slowness_ms_per_mm_median": 1.3412303162959485, "skipped": "step bound too small, mesh has degenerate elements"}
+  dropped 16 degenerate triangles of 32427
+  dropped 6 nodes not used by any triangle
+
+ P7_with_erp_lat_bi.vtk nodes 16564 | node arrays {'bi': (16564,), 'RegionId': (16564,), 'Ids': (16564,), 'lat': (16564,), 'cv': (16564,), 'erp_laplace': (16564,)} | cell arrays {}
+  extent [115.  99.  67.] mm
+  lat: array 'lat' range 0.0786 to 212, missing 0.00
+  volt: array 'bi' range 0.0104 to 11.3, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00000
+  SKIPPED {"map": "P7_with_erp_lat_bi.vtk", "nodes": 16564, "lat_span_ms": 138.3198799, "local_scatter_ms_median": 1.9009619662822084, "local_scatter_ms_p90": 8.35412775883507, "slowness_ms_per_mm_median": 1.301214969493191, "skipped": "step bound too small, mesh has degenerate elements"}
+wrote /kaggle/working/rev_out/fix9_clinical_maps.json
