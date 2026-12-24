@@ -22,7 +22,7 @@ for d in (REPO, "/kaggle/working/rev", OUT, TMP + "/fix5b"): os.makedirs(d, exis
 def sh(c, cwd=None): print("$", c[:150]); subprocess.run(c, shell=True, check=True, cwd=cwd)
 sh("git init -q && (git remote add origin https://github.com/Eswar0811/KAN.git || true) && "
    "git fetch -q --depth 1 origin 2b6beb0edbbef190581b3370b259dacf22711662 && git checkout -q -f FETCH_HEAD", REPO)
-sh(f"{sys.executable} -m pip install -q meshio h5py scikit-image pyacvd pyvista")
+sh(f"{sys.executable} -m pip install -q meshio h5py scikit-image pyacvd pyvista pycpd")
 def get(url, dest):
     for i in range(4):
         try: urllib.request.urlretrieve(url, dest); return
@@ -35,7 +35,7 @@ get(RAW + "kaggle_rerun2/atrium_slow_conduction/atrium_family.npz", TMP + "/atri
 for n in ("fix5b_robustness", "fix5b_robustness_sd10", "fix5b_robustness_sd5"): get(RAW + f"kaggle_revision/{n}.json", f"{TMP}/fix5b/{n}.json")
 open("/kaggle/working/rev/__init__.py", "w").close()
 BASE = dict(os.environ, KAN_REPO=REPO, REV_OUT=OUT, REV_QUICK="1" if QUICK else "0", PYTHONPATH="/kaggle/working:" + REPO,
-            REV_FAMILY=TMP + "/atrium_family.npz", REV_FIX5B=TMP + "/fix5b", PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2")
+            REV_FAMILY=TMP + "/atrium_family.npz", REV_FIX5B=TMP + "/fix5b", PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2", REV_DEVICE="cpu")
 def run_group(jobs, slots=2):
     """Start jobs in order, `slots` at a time. A failure does not stop the others; its log is kept in rev_out."""
     todo, busy, bad = list(jobs), {}, []
