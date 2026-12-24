@@ -10,7 +10,8 @@
   step bound 0.00119
   dt lowered to 0.00119 for stability
   [P1_with_erp_lat_bi] 12414 nodes x 7 maps, 50328 steps, 27s on cuda
-{"map": "P1_with_erp_lat_bi.vtk", "nodes": 12414, "lat_span_ms": 125.78715940000001, "local_scatter_ms_median": 3.466917568943907, "local_scatter_ms_p90": 16.702875086930835, "slowness_ms_per_mm_median": 1.874354990742293, "clean": {"min_area_frac": 0.001, "min_angle_deg": 0.0, "step_bound": 0.0011921790020813674, "removed_triangles": 0, "removed_area_pct": 0.0}, "scar_threshold_mV": 0.1, "scar_area_mm2": 4613.013108004756, "scar_nodes": 4116, "blocked_nodes": 3543, "healthy_total_ms": 269.95303298680193, "remote_ms": {"0.05": 0.2918192640897346, "0.1": 1.401341748727541, "0.2": 2.6384172550887324, "0.4": 3.9179073194068637, "0.7": 5.135697592360709, "1.0": 6.025724155443527}}
+  diag {"far_nodes": 6374, "q_nodes": 6374, "pace_to_scar_mm": 18.53658442378207, "stim_nodes": 62, "stim_nodes_in_scar": 0, "blocked_active_in_q": 6374, "healthy_active_nodes": 12414, "n_nodes": 12414}
+{"map": "P1_with_erp_lat_bi.vtk", "nodes": 12414, "lat_span_ms": 125.78715940000001, "local_scatter_ms_median": 3.466917568943907, "local_scatter_ms_p90": 16.702875086930835, "slowness_ms_per_mm_median": 1.874354990742293, "clean": {"min_area_frac": 0.001, "min_angle_deg": 0.0, "step_bound": 0.0011921790020813674, "removed_triangles": 0, "removed_area_pct": 0.0}, "diag": {"far_nodes": 6374, "q_nodes": 6374, "pace_to_scar_mm": 18.53658442378207, "stim_nodes": 62, "stim_nodes_in_scar": 0, "blocked_active_in_q": 6374, "healthy_active_nodes": 12414, "n_nodes": 12414}, "scar_threshold_mV": 0.1, "scar_area_mm2": 4613.013108004756, "scar_nodes": 4116, "blocked_nodes": 3543, "healthy_total_ms": 269.95303298680193, "remote_ms": {"0.05": 0.2918192640897346, "0.1": 1.401341748727541, "0.2": 2.6384172550887324, "0.4": 3.9179073194068637, "0.7": 5.135697592360709, "1.0": 6.025724155443527}}
 
  P2_with_erp_lat_bi.vtk nodes 11392 | node arrays {'lat': (11392,), 'Ids': (11392,), 'RegionId': (11392,), 'cv': (11392,), 'bi': (11392,), 'erp_laplace': (11392,)} | cell arrays {'Ids': (22152,), 'RegionId': (22152,)}
   extent [76. 84. 85.] mm
@@ -25,7 +26,8 @@
   step bound 0.00071
   dt lowered to 0.00071 for stability
   [P2_with_erp_lat_bi] 11246 nodes x 7 maps, 84847 steps, 46s on cuda
-{"map": "P2_with_erp_lat_bi.vtk", "nodes": 11246, "lat_span_ms": 161.58119499999998, "local_scatter_ms_median": 2.0560181493661838, "local_scatter_ms_p90": 13.873307724724171, "slowness_ms_per_mm_median": 1.4088545488412012, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.0007071545543513065, "removed_triangles": 324, "removed_area_pct": 0.07935404015956687}, "scar_threshold_mV": 0.1, "scar_area_mm2": 604.7822878158669, "scar_nodes": 489, "blocked_nodes": 414, "healthy_total_ms": 323.4353829199573, "remote_ms": {"0.05": 0.24235821145408218, "0.1": 0.3229134060825521, "0.2": 0.3133169639267126, "0.4": 0.18524465309647148, "0.7": 1.2350453552204619, "1.0": 2.409157178868771}}
+  diag {"far_nodes": 10455, "q_nodes": 10455, "pace_to_scar_mm": 43.112172621332824, "stim_nodes": 64, "stim_nodes_in_scar": 0, "blocked_active_in_q": 10455, "healthy_active_nodes": 11246, "n_nodes": 11246}
+{"map": "P2_with_erp_lat_bi.vtk", "nodes": 11246, "lat_span_ms": 161.58119499999998, "local_scatter_ms_median": 2.0560181493661838, "local_scatter_ms_p90": 13.873307724724171, "slowness_ms_per_mm_median": 1.4088545488412012, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.0007071545543513065, "removed_triangles": 324, "removed_area_pct": 0.07935404015956687}, "diag": {"far_nodes": 10455, "q_nodes": 10455, "pace_to_scar_mm": 43.112172621332824, "stim_nodes": 64, "stim_nodes_in_scar": 0, "blocked_active_in_q": 10455, "healthy_active_nodes": 11246, "n_nodes": 11246}, "scar_threshold_mV": 0.1, "scar_area_mm2": 604.7822878158669, "scar_nodes": 489, "blocked_nodes": 414, "healthy_total_ms": 323.4353829199573, "remote_ms": {"0.05": 0.24235821145408218, "0.1": 0.3229134060825521, "0.2": 0.3133169639267126, "0.4": 0.18524465309647148, "0.7": 1.2350453552204619, "1.0": 2.409157178868771}}
 
  P3_with_erp_lat_bi.vtk nodes 7482 | node arrays {'lat': (7482,), 'erp_laplace': (7482,), 'cv': (7482,), 'bi': (7482,), 'Ids': (7482,)} | cell arrays {}
   extent [83. 68. 48.] mm
@@ -40,7 +42,8 @@
   step bound 0.00055
   dt lowered to 0.00055 for stability
   [P3_with_erp_lat_bi] 7330 nodes x 7 maps, 108591 steps, 58s on cuda
-{"map": "P3_with_erp_lat_bi.vtk", "nodes": 7330, "lat_span_ms": 89.3353813, "local_scatter_ms_median": 1.7802686813840896, "local_scatter_ms_p90": 6.949867077704016, "slowness_ms_per_mm_median": 1.186133216700589, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.000552530795601682, "removed_triangles": 297, "removed_area_pct": 0.11741280196615403}, "scar_threshold_mV": 0.1, "scar_area_mm2": 1321.2744730418435, "scar_nodes": 1175, "blocked_nodes": 1045, "healthy_total_ms": 232.7187103725472, "remote_ms": {"0.05": 0.038438025922384586, "0.1": 0.07845833184055992, "0.2": 0.21368532833955636, "0.4": 0.4548701947623261, "0.7": 0.7346152643612845, "1.0": 0.9619356308059968}}
+  diag {"far_nodes": 5654, "q_nodes": 5654, "pace_to_scar_mm": 40.279051594222025, "stim_nodes": 56, "stim_nodes_in_scar": 0, "blocked_active_in_q": 5654, "healthy_active_nodes": 7330, "n_nodes": 7330}
+{"map": "P3_with_erp_lat_bi.vtk", "nodes": 7330, "lat_span_ms": 89.3353813, "local_scatter_ms_median": 1.7802686813840896, "local_scatter_ms_p90": 6.949867077704016, "slowness_ms_per_mm_median": 1.186133216700589, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.000552530795601682, "removed_triangles": 297, "removed_area_pct": 0.11741280196615403}, "diag": {"far_nodes": 5654, "q_nodes": 5654, "pace_to_scar_mm": 40.279051594222025, "stim_nodes": 56, "stim_nodes_in_scar": 0, "blocked_active_in_q": 5654, "healthy_active_nodes": 7330, "n_nodes": 7330}, "scar_threshold_mV": 0.1, "scar_area_mm2": 1321.2744730418435, "scar_nodes": 1175, "blocked_nodes": 1045, "healthy_total_ms": 232.7187103725472, "remote_ms": {"0.05": 0.038438025922384586, "0.1": 0.07845833184055992, "0.2": 0.21368532833955636, "0.4": 0.4548701947623261, "0.7": 0.7346152643612845, "1.0": 0.9619356308059968}}
 
  P4_with_erp_lat_bi.vtk nodes 8802 | node arrays {'lat': (8802,), 'bi': (8802,), 'Ids': (8802,), 'erp_laplace': (8802,)} | cell arrays {'Ids': (17109,)}
   extent [78. 74. 54.] mm
@@ -55,7 +58,8 @@
   step bound 0.00039
   dt lowered to 0.00039 for stability
   [P4_with_erp_lat_bi] 8681 nodes x 7 maps, 155479 steps, 84s on cuda
-{"map": "P4_with_erp_lat_bi.vtk", "nodes": 8681, "lat_span_ms": 244.0, "local_scatter_ms_median": 1.678837322643425, "local_scatter_ms_p90": 25.184632553800583, "slowness_ms_per_mm_median": 1.1254490475782943, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.00038590418399193785, "removed_triangles": 246, "removed_area_pct": 0.08900340447342235}, "scar_threshold_mV": 0.1, "scar_area_mm2": 995.0809683880734, "scar_nodes": 798, "blocked_nodes": 702, "healthy_total_ms": 249.72168317587543, "remote_ms": {"0.05": 0.01922795668054726, "0.1": 0.030124660345252005, "0.2": 0.042249934385317156, "0.4": 0.052985049537958365, "0.7": 0.05859618701143468, "1.0": 0.059718944292098036}}
+  diag {"far_nodes": 7479, "q_nodes": 7479, "pace_to_scar_mm": 42.882581889737004, "stim_nodes": 57, "stim_nodes_in_scar": 0, "blocked_active_in_q": 7479, "healthy_active_nodes": 8681, "n_nodes": 8681}
+{"map": "P4_with_erp_lat_bi.vtk", "nodes": 8681, "lat_span_ms": 244.0, "local_scatter_ms_median": 1.678837322643425, "local_scatter_ms_p90": 25.184632553800583, "slowness_ms_per_mm_median": 1.1254490475782943, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.00038590418399193785, "removed_triangles": 246, "removed_area_pct": 0.08900340447342235}, "diag": {"far_nodes": 7479, "q_nodes": 7479, "pace_to_scar_mm": 42.882581889737004, "stim_nodes": 57, "stim_nodes_in_scar": 0, "blocked_active_in_q": 7479, "healthy_active_nodes": 8681, "n_nodes": 8681}, "scar_threshold_mV": 0.1, "scar_area_mm2": 995.0809683880734, "scar_nodes": 798, "blocked_nodes": 702, "healthy_total_ms": 249.72168317587543, "remote_ms": {"0.05": 0.01922795668054726, "0.1": 0.030124660345252005, "0.2": 0.042249934385317156, "0.4": 0.052985049537958365, "0.7": 0.05859618701143468, "1.0": 0.059718944292098036}}
 
  P5_with_erp_lat_bi.vtk nodes 7596 | node arrays {'lat': (7596,), 'bi': (7596,), 'cv': (7596,), 'Ids': (7596,), 'erp_laplace': (7596,)} | cell arrays {'lat': (14596,), 'bi': (14596,), 'cv': (14596,), 'Ids': (14596,)}
   extent [73. 61. 51.] mm
@@ -70,7 +74,8 @@
   step bound 0.00058
   dt lowered to 0.00058 for stability
   [P5_with_erp_lat_bi] 7461 nodes x 7 maps, 103903 steps, 55s on cuda
-{"map": "P5_with_erp_lat_bi.vtk", "nodes": 7461, "lat_span_ms": 57.94342, "local_scatter_ms_median": 1.2369118251667799, "local_scatter_ms_p90": 3.151605122009179, "slowness_ms_per_mm_median": 0.9077311709814102, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.0005774594630043153, "removed_triangles": 287, "removed_area_pct": 0.10661746211579406}, "scar_threshold_mV": 0.1, "scar_area_mm2": 977.6531734330016, "scar_nodes": 802, "blocked_nodes": 709, "healthy_total_ms": 227.31489456258072, "remote_ms": {"0.05": 0.2840464808072847, "0.1": 0.4278897914058509, "0.2": 0.5643433629603188, "0.4": 0.6249860628674078, "0.7": 0.5353887267686686, "1.0": 0.5991993247491209}}
+  diag {"far_nodes": 6282, "q_nodes": 6282, "pace_to_scar_mm": 23.972943212810573, "stim_nodes": 52, "stim_nodes_in_scar": 0, "blocked_active_in_q": 6282, "healthy_active_nodes": 7461, "n_nodes": 7461}
+{"map": "P5_with_erp_lat_bi.vtk", "nodes": 7461, "lat_span_ms": 57.94342, "local_scatter_ms_median": 1.2369118251667799, "local_scatter_ms_p90": 3.151605122009179, "slowness_ms_per_mm_median": 0.9077311709814102, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.0005774594630043153, "removed_triangles": 287, "removed_area_pct": 0.10661746211579406}, "diag": {"far_nodes": 6282, "q_nodes": 6282, "pace_to_scar_mm": 23.972943212810573, "stim_nodes": 52, "stim_nodes_in_scar": 0, "blocked_active_in_q": 6282, "healthy_active_nodes": 7461, "n_nodes": 7461}, "scar_threshold_mV": 0.1, "scar_area_mm2": 977.6531734330016, "scar_nodes": 802, "blocked_nodes": 709, "healthy_total_ms": 227.31489456258072, "remote_ms": {"0.05": 0.2840464808072847, "0.1": 0.4278897914058509, "0.2": 0.5643433629603188, "0.4": 0.6249860628674078, "0.7": 0.5353887267686686, "1.0": 0.5991993247491209}}
 
  P6_with_erp_lat_bi.vtk nodes 11236 | node arrays {'lat': (11236,), 'cv': (11236,), 'bi': (11236,), 'Ids': (11236,), 'erp_laplace': (11236,)} | cell arrays {}
   extent [89. 70. 71.] mm
@@ -84,12 +89,11 @@
   no fibre array found, isotropic conductivity used
   step bound 0.00040
   dt lowered to 0.00040 for stability
+  [P6_with_erp_lat_bi] 11115 nodes x 7 maps, 148526 steps, 80s on cuda
+  diag {"far_nodes": 8925, "q_nodes": 8925, "pace_to_scar_mm": 0.0, "stim_nodes": 54, "stim_nodes_in_scar": 54, "blocked_active_in_q": 0, "healthy_active_nodes": 11115, "n_nodes": 11115}
+  dt lowered to 0.00040 for stability
   [P6_with_erp_lat_bi] 11115 nodes x 7 maps, 148526 steps, 79s on cuda
-/usr/local/lib/python3.13/dist-packages/numpy/_core/fromnumeric.py:3904: RuntimeWarning: Mean of empty slice.
-  return _methods._mean(a, axis=axis, dtype=dtype,
-/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide
-  ret = ret.dtype.type(ret / rcount)
-{"map": "P6_with_erp_lat_bi.vtk", "nodes": 11115, "lat_span_ms": 124.71567, "local_scatter_ms_median": 2.347803255850163, "local_scatter_ms_p90": 11.381401163534397, "slowness_ms_per_mm_median": 1.423630924871048, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.00040397072187953604, "removed_triangles": 305, "removed_area_pct": 0.07803007152670333}, "scar_threshold_mV": 0.1, "scar_area_mm2": 1830.411289241096, "scar_nodes": 1534, "blocked_nodes": 1480, "healthy_total_ms": 324.24180119897807, "remote_ms": {"0.05": NaN, "0.1": NaN, "0.2": NaN, "0.4": NaN, "0.7": NaN, "1.0": NaN}}
+{"map": "P6_with_erp_lat_bi.vtk", "nodes": 11115, "lat_span_ms": 124.71567, "local_scatter_ms_median": 2.347803255850163, "local_scatter_ms_p90": 11.381401163534397, "slowness_ms_per_mm_median": 1.423630924871048, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.00040397072187953604, "removed_triangles": 305, "removed_area_pct": 0.07803007152670333}, "diag": {"far_nodes": 8925, "q_nodes": 8925, "pace_to_scar_mm": 0.0, "stim_nodes": 54, "stim_nodes_in_scar": 54, "blocked_active_in_q": 0, "healthy_active_nodes": 11115, "n_nodes": 11115, "blocked_active_in_q_fallback": 8925}, "pace_fallback": true, "pace_fallback_to_scar_mm": 9.433301888289161, "scar_threshold_mV": 0.1, "scar_area_mm2": 1830.411289241096, "scar_nodes": 1534, "blocked_nodes": 1338, "healthy_total_ms": 297.2567029253704, "remote_ms": {"0.05": 0.39212499652423266, "0.1": 0.5329786006196737, "0.2": 0.6222189555614784, "0.4": 0.8003226772541672, "0.7": 1.5368129843432539, "1.0": 2.7199839337026583}}
 
  P7_with_erp_lat_bi.vtk nodes 16570 | node arrays {'bi': (16570,), 'RegionId': (16570,), 'Ids': (16570,), 'lat': (16570,), 'cv': (16570,), 'erp_laplace': (16570,)} | cell arrays {}
   extent [115.  99.  67.] mm
@@ -103,6 +107,9 @@
   no fibre array found, isotropic conductivity used
   step bound 0.00047
   dt lowered to 0.00047 for stability
-  [P7_with_erp_lat_bi] 16453 nodes x 7 maps, 126331 steps, 69s on cuda
-{"map": "P7_with_erp_lat_bi.vtk", "nodes": 16453, "lat_span_ms": 129.35727919999957, "local_scatter_ms_median": 2.042209019942203, "local_scatter_ms_p90": 7.835721383370009, "slowness_ms_per_mm_median": 1.2559917989695595, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.000474941343521941, "removed_triangles": 281, "removed_area_pct": 0.04838647343971566}, "scar_threshold_mV": 0.1, "scar_area_mm2": 2162.5443428887966, "scar_nodes": 1786, "blocked_nodes": 1728, "healthy_total_ms": 340.5955752634402, "remote_ms": {"0.05": NaN, "0.1": NaN, "0.2": NaN, "0.4": NaN, "0.7": NaN, "1.0": NaN}}
+  [P7_with_erp_lat_bi] 16453 nodes x 7 maps, 126331 steps, 68s on cuda
+  diag {"far_nodes": 13930, "q_nodes": 13930, "pace_to_scar_mm": 0.0, "stim_nodes": 54, "stim_nodes_in_scar": 45, "blocked_active_in_q": 0, "healthy_active_nodes": 16453, "n_nodes": 16453}
+  dt lowered to 0.00047 for stability
+  [P7_with_erp_lat_bi] 16453 nodes x 7 maps, 126331 steps, 68s on cuda
+{"map": "P7_with_erp_lat_bi.vtk", "nodes": 16453, "lat_span_ms": 129.35727919999957, "local_scatter_ms_median": 2.042209019942203, "local_scatter_ms_p90": 7.835721383370009, "slowness_ms_per_mm_median": 1.2559917989695595, "clean": {"min_area_frac": 0.1, "min_angle_deg": 10.0, "step_bound": 0.000474941343521941, "removed_triangles": 281, "removed_area_pct": 0.04838647343971566}, "diag": {"far_nodes": 13930, "q_nodes": 13930, "pace_to_scar_mm": 0.0, "stim_nodes": 54, "stim_nodes_in_scar": 45, "blocked_active_in_q": 0, "healthy_active_nodes": 16453, "n_nodes": 16453, "blocked_active_in_q_fallback": 13930}, "pace_fallback": true, "pace_fallback_to_scar_mm": 26.827675982566955, "scar_threshold_mV": 0.1, "scar_area_mm2": 2162.5443428887966, "scar_nodes": 1786, "blocked_nodes": 1590, "healthy_total_ms": 345.7612803078512, "remote_ms": {"0.05": 0.22417699045121892, "0.1": 0.14526231703788933, "0.2": 0.44203688234850724, "0.4": 1.364029464509247, "0.7": 2.4112087714922477, "1.0": 3.2217068822099146}}
 wrote /kaggle/working/rev_out/fix9_clinical_maps.json

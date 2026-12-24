@@ -13,6 +13,16 @@
    "removed_triangles": 0,
    "removed_area_pct": 0.0
   },
+  "diag": {
+   "far_nodes": 6374,
+   "q_nodes": 6374,
+   "pace_to_scar_mm": 18.53658442378207,
+   "stim_nodes": 62,
+   "stim_nodes_in_scar": 0,
+   "blocked_active_in_q": 6374,
+   "healthy_active_nodes": 12414,
+   "n_nodes": 12414
+  },
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 4613.013108004756,
   "scar_nodes": 4116,
@@ -40,6 +50,16 @@
    "step_bound": 0.0007071545543513065,
    "removed_triangles": 324,
    "removed_area_pct": 0.07935404015956687
+  },
+  "diag": {
+   "far_nodes": 10455,
+   "q_nodes": 10455,
+   "pace_to_scar_mm": 43.112172621332824,
+   "stim_nodes": 64,
+   "stim_nodes_in_scar": 0,
+   "blocked_active_in_q": 10455,
+   "healthy_active_nodes": 11246,
+   "n_nodes": 11246
   },
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 604.7822878158669,
@@ -69,6 +89,16 @@
    "removed_triangles": 297,
    "removed_area_pct": 0.11741280196615403
   },
+  "diag": {
+   "far_nodes": 5654,
+   "q_nodes": 5654,
+   "pace_to_scar_mm": 40.279051594222025,
+   "stim_nodes": 56,
+   "stim_nodes_in_scar": 0,
+   "blocked_active_in_q": 5654,
+   "healthy_active_nodes": 7330,
+   "n_nodes": 7330
+  },
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 1321.2744730418435,
   "scar_nodes": 1175,
@@ -96,6 +126,16 @@
    "step_bound": 0.00038590418399193785,
    "removed_triangles": 246,
    "removed_area_pct": 0.08900340447342235
+  },
+  "diag": {
+   "far_nodes": 7479,
+   "q_nodes": 7479,
+   "pace_to_scar_mm": 42.882581889737004,
+   "stim_nodes": 57,
+   "stim_nodes_in_scar": 0,
+   "blocked_active_in_q": 7479,
+   "healthy_active_nodes": 8681,
+   "n_nodes": 8681
   },
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 995.0809683880734,
@@ -125,6 +165,16 @@
    "removed_triangles": 287,
    "removed_area_pct": 0.10661746211579406
   },
+  "diag": {
+   "far_nodes": 6282,
+   "q_nodes": 6282,
+   "pace_to_scar_mm": 23.972943212810573,
+   "stim_nodes": 52,
+   "stim_nodes_in_scar": 0,
+   "blocked_active_in_q": 6282,
+   "healthy_active_nodes": 7461,
+   "n_nodes": 7461
+  },
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 977.6531734330016,
   "scar_nodes": 802,
@@ -153,18 +203,31 @@
    "removed_triangles": 305,
    "removed_area_pct": 0.07803007152670333
   },
+  "diag": {
+   "far_nodes": 8925,
+   "q_nodes": 8925,
+   "pace_to_scar_mm": 0.0,
+   "stim_nodes": 54,
+   "stim_nodes_in_scar": 54,
+   "blocked_active_in_q": 0,
+   "healthy_active_nodes": 11115,
+   "n_nodes": 11115,
+   "blocked_active_in_q_fallback": 8925
+  },
+  "pace_fallback": true,
+  "pace_fallback_to_scar_mm": 9.433301888289161,
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 1830.411289241096,
   "scar_nodes": 1534,
-  "blocked_nodes": 1480,
-  "healthy_total_ms": 324.24180119897807,
+  "blocked_nodes": 1338,
+  "healthy_total_ms": 297.2567029253704,
   "remote_ms": {
-   "0.05": NaN,
-   "0.1": NaN,
-   "0.2": NaN,
-   "0.4": NaN,
-   "0.7": NaN,
-   "1.0": NaN
+   "0.05": 0.39212499652423266,
+   "0.1": 0.5329786006196737,
+   "0.2": 0.6222189555614784,
+   "0.4": 0.8003226772541672,
+   "0.7": 1.5368129843432539,
+   "1.0": 2.7199839337026583
   }
  },
  {
@@ -181,18 +244,31 @@
    "removed_triangles": 281,
    "removed_area_pct": 0.04838647343971566
   },
+  "diag": {
+   "far_nodes": 13930,
+   "q_nodes": 13930,
+   "pace_to_scar_mm": 0.0,
+   "stim_nodes": 54,
+   "stim_nodes_in_scar": 45,
+   "blocked_active_in_q": 0,
+   "healthy_active_nodes": 16453,
+   "n_nodes": 16453,
+   "blocked_active_in_q_fallback": 13930
+  },
+  "pace_fallback": true,
+  "pace_fallback_to_scar_mm": 26.827675982566955,
   "scar_threshold_mV": 0.1,
   "scar_area_mm2": 2162.5443428887966,
   "scar_nodes": 1786,
-  "blocked_nodes": 1728,
-  "healthy_total_ms": 340.5955752634402,
+  "blocked_nodes": 1590,
+  "healthy_total_ms": 345.7612803078512,
   "remote_ms": {
-   "0.05": NaN,
-   "0.1": NaN,
-   "0.2": NaN,
-   "0.4": NaN,
-   "0.7": NaN,
-   "1.0": NaN
+   "0.05": 0.22417699045121892,
+   "0.1": 0.14526231703788933,
+   "0.2": 0.44203688234850724,
+   "0.4": 1.364029464509247,
+   "0.7": 2.4112087714922477,
+   "1.0": 3.2217068822099146
   }
  }
 ]
