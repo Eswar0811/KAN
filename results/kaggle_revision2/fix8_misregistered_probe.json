@@ -1,0 +1,386 @@
+[
+ {
+  "noise": 0.05,
+  "offset_mm": 0,
+  "probes": 1,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 0,
+  "probes": 3,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 0,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 0,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 2,
+  "probes": 1,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 2,
+  "probes": 3,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 2,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 2,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 5,
+  "probes": 1,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 5,
+  "probes": 3,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 5,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 5,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 10,
+  "probes": 1,
+  "worst_power": 0.738,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 10,
+  "probes": 3,
+  "worst_power": 0.729,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 10,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.05,
+  "offset_mm": 10,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 0,
+  "probes": 1,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 0,
+  "probes": 3,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 0,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 0,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 2,
+  "probes": 1,
+  "worst_power": 0.915,
+  "worst_b": 0.05,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 2,
+  "probes": 3,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 2,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 2,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 5,
+  "probes": 1,
+  "worst_power": 0.538,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 5,
+  "probes": 3,
+  "worst_power": 0.994,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 5,
+  "probes": 5,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 5,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 10,
+  "probes": 1,
+  "worst_power": 0.189,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 10,
+  "probes": 3,
+  "worst_power": 0.15,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 10,
+  "probes": 5,
+  "worst_power": 0.451,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.1,
+  "offset_mm": 10,
+  "probes": 10,
+  "worst_power": 0.996,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 0,
+  "probes": 1,
+  "worst_power": 0.995,
+  "worst_b": 0.05,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 0,
+  "probes": 3,
+  "worst_power": 0.91,
+  "worst_b": 0.05,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 0,
+  "probes": 5,
+  "worst_power": 0.868,
+  "worst_b": 0.05,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 0,
+  "probes": 10,
+  "worst_power": 1.0,
+  "worst_b": null,
+  "allowed_shifts": 1
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 2,
+  "probes": 1,
+  "worst_power": 0.224,
+  "worst_b": 0.05,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 2,
+  "probes": 3,
+  "worst_power": 0.447,
+  "worst_b": 0.05,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 2,
+  "probes": 5,
+  "worst_power": 0.57,
+  "worst_b": 0.05,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 2,
+  "probes": 10,
+  "worst_power": 0.848,
+  "worst_b": 0.05,
+  "allowed_shifts": 9
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 5,
+  "probes": 1,
+  "worst_power": 0.133,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 5,
+  "probes": 3,
+  "worst_power": 0.35,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 5,
+  "probes": 5,
+  "worst_power": 0.701,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 5,
+  "probes": 10,
+  "worst_power": 0.988,
+  "worst_b": 0.05,
+  "allowed_shifts": 17
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 10,
+  "probes": 1,
+  "worst_power": 0.078,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 10,
+  "probes": 3,
+  "worst_power": 0.073,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 10,
+  "probes": 5,
+  "worst_power": 0.121,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ },
+ {
+  "noise": 0.2,
+  "offset_mm": 10,
+  "probes": 10,
+  "worst_power": 0.267,
+  "worst_b": 0.05,
+  "allowed_shifts": 25
+ }
+]

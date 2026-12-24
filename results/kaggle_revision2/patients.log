@@ -1,0 +1,27 @@
+[1/14] 06SR5RBREL16DQ6M8LWS 2.7 MB
+[2/14] 0RZDK210BSMWAA6467LU 2.1 MB
+[3/14] 1D7CUD1955YZPGK8XHJX 2.4 MB
+[4/14] 1GU15S0GJ6PFNARO469W 1.9 MB
+[5/14] 1MHBF3G6DCPWHSKG7XCP 2.1 MB
+[6/14] 23X6SY44VT9KFHR7S7OC 3.0 MB
+[7/14] 2XL5HSFSE93RMOJDRGR4 2.7 MB
+[8/14] 38CWS74285MFGZZXR09Z 2.8 MB
+[9/14] 3C2QTUNI0852XV7ZH4Q1 2.2 MB
+[10/14] 3DA0T2V6JJ2NLUAV6FWM 3.1 MB
+[11/14] 4498CA6DZWELOXCBRYRF 3.1 MB
+[12/14] 45C45I6IXAFGNRO067W9 2.2 MB
+[13/14] 4CHFJGF6ZUM7CMZTNFQF 3.3 MB
+[14/14] 4EPVTT1HPA8U60CDUKXE 3.0 MB
+14 cases in /kaggle/tmp/KAN/data/la2018
+OK {"case": "06SR5RBREL16DQ6M8LWS", "nodes": 9096, "area_cm2": 86.92086183236684, "loops_match": true, "clip_radius_factor": 1.5, "registration_mm": 1.6251090008224935, "seconds": 35.476755142211914}
+OK {"case": "0RZDK210BSMWAA6467LU", "nodes": 12424, "area_cm2": 120.68420177297465, "loops_match": true, "clip_radius_factor": 1.5, "registration_mm": 1.899732159263492, "seconds": 38.52913808822632}
+OK {"case": "1D7CUD1955YZPGK8XHJX", "nodes": 11329, "area_cm2": 106.34623330568748, "loops_match": false, "clip_radius_factor": 1.5, "registration_mm": 1.6768451491572856, "seconds": 33.75111103057861}
+OK {"case": "1GU15S0GJ6PFNARO469W", "nodes": 8835, "area_cm2": 78.70571372300508, "loops_match": false, "clip_radius_factor": 1.5, "registration_mm": 1.8528091238777946, "seconds": 23.11264681816101}
+OK {"case": "1MHBF3G6DCPWHSKG7XCP", "nodes": 8383, "area_cm2": 83.84813513685346, "loops_match": true, "clip_radius_factor": 1.5, "registration_mm": 1.5750010109810508, "seconds": 29.794002294540405}
+OK {"case": "23X6SY44VT9KFHR7S7OC", "nodes": 11660, "area_cm2": 102.63414852934874, "loops_match": false, "clip_radius_factor": 1.2, "registration_mm": 1.7857727890582886, "seconds": 34.14155125617981}
+2XL5HSFSE93RMOJDRGR4 skipped: mesh quality {'min_quality_gt_0p3': True, 'p01_quality_gt_0p3': True, 'no_non_manifold_edges': True, 'closed_surface': False, 'mean_edge_0p8_to_1p2mm': True}
+OK {"case": "38CWS74285MFGZZXR09Z", "nodes": 9106, "area_cm2": 87.74167425831867, "loops_match": false, "clip_radius_factor": 1.5, "registration_mm": 1.7607052578923623, "seconds": 29.546348333358765}
+OK {"case": "3C2QTUNI0852XV7ZH4Q1", "nodes": 8580, "area_cm2": 83.21237107452444, "loops_match": false, "clip_radius_factor": 1.5, "registration_mm": 1.847952381828618, "seconds": 24.818666219711304}
+OK {"case": "3DA0T2V6JJ2NLUAV6FWM", "nodes": 13003, "area_cm2": 132.5433706845803, "loops_match": true, "clip_radius_factor": 1.5, "registration_mm": 2.579406442033795, "seconds": 32.76199769973755}
+OK {"case": "4498CA6DZWELOXCBRYRF", "nodes": 12042, "area_cm2": 115.40535964611436, "loops_match": true, "clip_radius_factor": 1.5, "registration_mm": 1.7087047963835342, "seconds": 30.49254536628723}
+wrote /kaggle/working/rev_out/patients_build.json

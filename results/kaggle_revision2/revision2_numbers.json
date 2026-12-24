@@ -1,0 +1,1556 @@
+{
+ "fix2_m95_omnibus_remote_t2.2ms_pos0mm": {
+  "value": 1500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t2.2ms_pos0mm": {
+  "value": 100,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t2.2ms_pos0mm": {
+  "value": 150,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t2.2ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t2.2ms_pos2mm": {
+  "value": 750,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t2.2ms_pos2mm": {
+  "value": 1500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t4.4ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t4.4ms_pos0mm": {
+  "value": 300,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t4.4ms_pos0mm": {
+  "value": 750,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t4.4ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t4.4ms_pos2mm": {
+  "value": 1000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t4.4ms_pos2mm": {
+  "value": 2000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t8.7ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t8.7ms_pos0mm": {
+  "value": 1500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t8.7ms_pos0mm": {
+  "value": 3000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t8.7ms_pos2mm": {
+  "value": 2000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t2.2ms_pos0mm": {
+  "value": 200,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t2.2ms_pos0mm": {
+  "value": 30,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos0mm": {
+  "value": 500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t2.2ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t2.2ms_pos2mm": {
+  "value": 500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t4.4ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t4.4ms_pos0mm": {
+  "value": 150,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t4.4ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t4.4ms_pos2mm": {
+  "value": 500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t8.7ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t8.7ms_pos0mm": {
+  "value": 500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t8.7ms_pos2mm": {
+  "value": 1000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_near_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_near_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t2.2ms_pos0mm": {
+  "value": 3000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t2.2ms_pos0mm": {
+  "value": 150,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos0mm": {
+  "value": 200,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t2.2ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t2.2ms_pos2mm": {
+  "value": 1000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos2mm": {
+  "value": 1500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t4.4ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t4.4ms_pos0mm": {
+  "value": 500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos0mm": {
+  "value": 750,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t4.4ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t4.4ms_pos2mm": {
+  "value": 1500,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos2mm": {
+  "value": 2000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t8.7ms_pos0mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t8.7ms_pos0mm": {
+  "value": 2000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos0mm": {
+  "value": 3000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t8.7ms_pos2mm": {
+  "value": 3000,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos2mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_omnibus_remote_far_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_remote_far_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos5mm": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix2_probe_scaling.json",
+  "note": "probes for 95 % worst-case power over b = 0.05-0.7; None = not reached by 3,000"
+ },
+ "fix5b_block_called_block_sd15_K0_n300": {
+  "value": 0.115,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K0_n300": {
+  "value": 0.11625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K0_n300": {
+  "value": 0.0012500000000000011,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K0_n300": {
+  "value": 0.010000000000000009,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K0_n1000": {
+  "value": 0.12375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K0_n1000": {
+  "value": 0.12375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K0_n1000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K0_n1000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K0_n3000": {
+  "value": 0.125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K0_n3000": {
+  "value": 0.125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K0_n3000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K0_n3000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K10_n300": {
+  "value": 0.35875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K10_n300": {
+  "value": 0.34625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K10_n300": {
+  "value": 0.014999999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K10_n300": {
+  "value": 0.05999999999999994,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K10_n1000": {
+  "value": 0.42375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K10_n1000": {
+  "value": 0.39375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K10_n1000": {
+  "value": 0.029999999999999978,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K10_n1000": {
+  "value": 0.09999999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K10_n3000": {
+  "value": 0.455,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K10_n3000": {
+  "value": 0.4325,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K10_n3000": {
+  "value": 0.022500000000000006,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K10_n3000": {
+  "value": 0.12,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K40_n300": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K40_n300": {
+  "value": 0.005,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K40_n300": {
+  "value": 0.0012499999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K40_n300": {
+  "value": 0.009999999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K40_n1000": {
+  "value": 0.16,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K40_n1000": {
+  "value": 0.17375000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K40_n1000": {
+  "value": 0.013750000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K40_n1000": {
+  "value": 0.06,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd15_K40_n3000": {
+  "value": 0.37875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd15_K40_n3000": {
+  "value": 0.41125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd15_K40_n3000": {
+  "value": 0.035,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd15_K40_n3000": {
+  "value": 0.14,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K0_n300": {
+  "value": 0.105,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K0_n300": {
+  "value": 0.10375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K0_n300": {
+  "value": 0.0012500000000000011,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K0_n300": {
+  "value": 0.010000000000000009,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K0_n1000": {
+  "value": 0.11625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K0_n1000": {
+  "value": 0.11375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K0_n1000": {
+  "value": 0.0025000000000000022,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K0_n1000": {
+  "value": 0.020000000000000018,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K0_n3000": {
+  "value": 0.125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K0_n3000": {
+  "value": 0.125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K0_n3000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K0_n3000": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K10_n300": {
+  "value": 0.35625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K10_n300": {
+  "value": 0.33,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K10_n300": {
+  "value": 0.026249999999999996,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K10_n300": {
+  "value": 0.08999999999999997,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K10_n1000": {
+  "value": 0.42375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K10_n1000": {
+  "value": 0.39625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K10_n1000": {
+  "value": 0.027500000000000024,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K10_n1000": {
+  "value": 0.10000000000000009,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K10_n3000": {
+  "value": 0.48125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K10_n3000": {
+  "value": 0.45875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K10_n3000": {
+  "value": 0.022499999999999992,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K10_n3000": {
+  "value": 0.09000000000000008,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K40_n300": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K40_n300": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K40_n300": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K40_n300": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K40_n1000": {
+  "value": 0.14125000000000001,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K40_n1000": {
+  "value": 0.16,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K40_n1000": {
+  "value": 0.018749999999999996,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K40_n1000": {
+  "value": 0.08000000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd10_K40_n3000": {
+  "value": 0.3825,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd10_K40_n3000": {
+  "value": 0.41625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd10_K40_n3000": {
+  "value": 0.03375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd10_K40_n3000": {
+  "value": 0.12,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K0_n300": {
+  "value": 0.04375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K0_n300": {
+  "value": 0.034999999999999996,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K0_n300": {
+  "value": 0.00875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K0_n300": {
+  "value": 0.07,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K0_n1000": {
+  "value": 0.025,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K0_n1000": {
+  "value": 0.01875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K0_n1000": {
+  "value": 0.006250000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K0_n1000": {
+  "value": 0.05000000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K0_n3000": {
+  "value": 0.00875,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K0_n3000": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K0_n3000": {
+  "value": 0.005000000000000001,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K0_n3000": {
+  "value": 0.04000000000000001,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K10_n300": {
+  "value": 0.3275,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K10_n300": {
+  "value": 0.3125,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K10_n300": {
+  "value": 0.014999999999999979,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K10_n300": {
+  "value": 0.03999999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K10_n1000": {
+  "value": 0.385,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K10_n1000": {
+  "value": 0.3475,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K10_n1000": {
+  "value": 0.03750000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K10_n1000": {
+  "value": 0.11000000000000004,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K10_n3000": {
+  "value": 0.41625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K10_n3000": {
+  "value": 0.37375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K10_n3000": {
+  "value": 0.0425,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K10_n3000": {
+  "value": 0.19,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K40_n300": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K40_n300": {
+  "value": 0.00375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K40_n300": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K40_n300": {
+  "value": 0.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K40_n1000": {
+  "value": 0.12625,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K40_n1000": {
+  "value": 0.135,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K40_n1000": {
+  "value": 0.011249999999999993,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K40_n1000": {
+  "value": 0.03999999999999998,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix5b_block_called_block_sd5_K40_n3000": {
+  "value": 0.36375,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_slow_called_block_sd5_K40_n3000": {
+  "value": 0.405,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean over 8 fibre fields"
+ },
+ "fix5b_gap_mean_sd5_K40_n3000": {
+  "value": 0.046250000000000006,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "mean absolute gap over 8 fibre fields"
+ },
+ "fix5b_gap_max_sd5_K40_n3000": {
+  "value": 0.15000000000000002,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix5b_discrimination.json",
+  "note": "largest gap over 8 fibre fields"
+ },
+ "fix7b_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "patient atria with a simulated LGE scar"
+ },
+ "fix7b_atria_above_2p2ms_b0.05": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "atria where remote difference between block and b = 0.05 exceeds 2.2 ms"
+ },
+ "fix7b_max_remote_ms_b0.05": {
+  "value": 16.69177492815773,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7b_atria_above_2p2ms_b0.1": {
+  "value": 7,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "atria where remote difference between block and b = 0.1 exceeds 2.2 ms"
+ },
+ "fix7b_max_remote_ms_b0.1": {
+  "value": 46.97002645272023,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7b_atria_above_2p2ms_b0.4": {
+  "value": 8,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "atria where remote difference between block and b = 0.4 exceeds 2.2 ms"
+ },
+ "fix7b_max_remote_ms_b0.4": {
+  "value": 99.9589585158771,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7b_atria_above_2p2ms_b0.7": {
+  "value": 8,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "atria where remote difference between block and b = 0.7 exceeds 2.2 ms"
+ },
+ "fix7b_max_remote_ms_b0.7": {
+  "value": 115.93569326923617,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7b_atria_b01_fully_active": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "atria where the b = 0.1 scar activates completely"
+ },
+ "fix7b_max_remote_ms_b0.1_fully_active": {
+  "value": 46.97002645272023,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7b_lge_scar.json",
+  "note": "largest remote difference among those atria"
+ },
+ "fix7c_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "patient atria with a simulated LGE scar"
+ },
+ "fix7c_atria_above_2p2ms_b0.05": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "atria where remote difference between block and b = 0.05 exceeds 2.2 ms"
+ },
+ "fix7c_max_remote_ms_b0.05": {
+  "value": 3.743497848510742,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7c_atria_above_2p2ms_b0.1": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "atria where remote difference between block and b = 0.1 exceeds 2.2 ms"
+ },
+ "fix7c_max_remote_ms_b0.1": {
+  "value": 7.749326705932617,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7c_atria_above_2p2ms_b0.4": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "atria where remote difference between block and b = 0.4 exceeds 2.2 ms"
+ },
+ "fix7c_max_remote_ms_b0.4": {
+  "value": 50.40945053100586,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7c_atria_above_2p2ms_b0.7": {
+  "value": 7,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "atria where remote difference between block and b = 0.7 exceeds 2.2 ms"
+ },
+ "fix7c_max_remote_ms_b0.7": {
+  "value": 88.83489227294922,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "largest remote difference over the atria"
+ },
+ "fix7c_atria_b01_fully_active": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "atria where the b = 0.1 scar activates completely"
+ },
+ "fix7c_max_remote_ms_b0.1_fully_active": {
+  "value": null,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
+  "note": "largest remote difference among those atria"
+ },
+ "fix8_power_noise0.05_offset0mm_probes1": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset0mm_probes3": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset0mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset0mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset2mm_probes1": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset2mm_probes3": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset2mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset2mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset5mm_probes1": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset5mm_probes3": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset5mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset5mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset10mm_probes1": {
+  "value": 0.738,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset10mm_probes3": {
+  "value": 0.729,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset10mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.05_offset10mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset0mm_probes1": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset0mm_probes3": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset0mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset0mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset2mm_probes1": {
+  "value": 0.915,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset2mm_probes3": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset2mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset2mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset5mm_probes1": {
+  "value": 0.538,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset5mm_probes3": {
+  "value": 0.994,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset5mm_probes5": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset5mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset10mm_probes1": {
+  "value": 0.189,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset10mm_probes3": {
+  "value": 0.15,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset10mm_probes5": {
+  "value": 0.451,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.1_offset10mm_probes10": {
+  "value": 0.996,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset0mm_probes1": {
+  "value": 0.995,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset0mm_probes3": {
+  "value": 0.91,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset0mm_probes5": {
+  "value": 0.868,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset0mm_probes10": {
+  "value": 1.0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset2mm_probes1": {
+  "value": 0.224,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset2mm_probes3": {
+  "value": 0.447,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset2mm_probes5": {
+  "value": 0.57,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset2mm_probes10": {
+  "value": 0.848,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset5mm_probes1": {
+  "value": 0.133,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset5mm_probes3": {
+  "value": 0.35,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset5mm_probes5": {
+  "value": 0.701,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset5mm_probes10": {
+  "value": 0.988,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset10mm_probes1": {
+  "value": 0.078,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset10mm_probes3": {
+  "value": 0.073,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset10mm_probes5": {
+  "value": 0.121,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ },
+ "fix8_power_noise0.2_offset10mm_probes10": {
+  "value": 0.267,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
+  "note": "worst case over b and offset direction; 5 % false alarms"
+ }
+}
