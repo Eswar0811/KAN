@@ -44,3 +44,17 @@ With 2 mm or 5 mm probe position error no rule reached 95% power with up to 300 
 - "15 probes" or "29 probes" as the planned or headline result.
 - "remote recordings cannot see / miss the slow twin" (0 of 6 intervals overlap).
 - "twin fitting error exceeds the signal" without naming the MLP.
+
+## Revision results now in the manuscript (added with `scripts/revision_numbers.py`)
+
+The manuscript (`manuscript/main.tex`, built from `main.template.tex`) now has Methods 2.9 and Results 3.7, sections `revision_*` in
+`results/paper_numbers.json`, and these changed claims:
+
+- The 0.40% remote difference at b = 0.4 depends slightly on the mesh: 0.40, 0.45, 0.48% at 1.09, 0.55, 0.27 mm. It stays below 1% for b <= 0.4
+  at every level, but not for b = 0.7 (>= 1.13%) or b = 1.0 (>= 1.92%). The abstract says "0.40 to 0.48%".
+- With data from a different model (human atrial cell, finer mesh, fibre error), a true block is read as slow conduction and called conducting with
+  confidence (99 to 100% of repeats with 300 probes). A flexible twin (40 correction fields) cuts this to 10 to 18% at 300 probes and 22 to 25% at 3,000,
+  so the blind spot is narrowed, not closed; with 10 fields conducting scars are called block in 31 to 35%. Probe budgets are best-case figures.
+- Clinical maps (exploratory): remote difference at b = 0.4 below the recorded scatter in 6 of 7 maps (not P1, a very large scar). P6 and P7 are paced
+  from the earliest node outside the scar because their earliest site lies inside it.
+- Physics-trained planar twins (Fix 1) and the patchy-scar and human-cell-plane checks (Fixes 6, 7a) leave the conclusions unchanged.

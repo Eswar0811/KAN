@@ -4386,5 +4386,660 @@
   "source_file": "results/kaggle_channel/all_cases.json",
   "source": "results/kaggle_channel/all_cases.json",
   "note": "Phase 4.5, design fixed before the run (results/phase4/design_45.md)"
+ },
+ "revision_physics_twins": {
+  "source_file": "results/kaggle_revision/fix1_physics_twins.json",
+  "source": "results/kaggle_revision/fix1_physics_twins.json",
+  "status": "supplement",
+  "note": "Fix 1: planar twins retrained with the physics terms (6,000 steps, 8 seeds); mean and 95% interval over seeds. The conclusion is unchanged.",
+  "n_seeds": 8,
+  "steps": 6000,
+  "by_training": {
+   "data only": {
+    "K_own_reference": {
+     "mean": 2.5149183915171363,
+     "lo": 2.0574494669988663,
+     "hi": 2.972387316035406
+    },
+    "in_patch_reference": {
+     "mean": 0.017541943701715693,
+     "lo": 0.015416243109726661,
+     "hi": 0.019667644293704725
+    },
+    "ring_reference": {
+     "mean": 0.007236803188692105,
+     "lo": 0.005756484965415824,
+     "hi": 0.008717121411968388
+    },
+    "K_own_fixed": {
+     "mean": 21.486141688464638,
+     "lo": 19.67104738994683,
+     "hi": 23.301235986982448
+    },
+    "in_patch_fixed": {
+     "mean": 0.022737721198048087,
+     "lo": 0.02227339540973526,
+     "hi": 0.023202046986360914
+    },
+    "ring_fixed": {
+     "mean": 0.0010685312154028832,
+     "lo": 0.0009686517506471297,
+     "hi": 0.0011684106801586366
+    },
+    "K_own_adjusted": {
+     "mean": 2.0735954680268756,
+     "lo": 1.8352754724507025,
+     "hi": 2.3119154636030483
+    },
+    "in_patch_adjusted": {
+     "mean": 0.0007722658121284212,
+     "lo": 0.00044954052628510866,
+     "hi": 0.0010949910979717338
+    },
+    "ring_adjusted": {
+     "mean": 0.0003592617259735171,
+     "lo": 0.0002301913924107926,
+     "hi": 0.0004883320595362416
+    },
+    "R2_V_reference": {
+     "mean": 0.9964771089002018,
+     "lo": 0.9960148324367981,
+     "hi": 0.9969393853636055
+    },
+    "R2_V_alternative": {
+     "mean": 0.9989725718707376,
+     "lo": 0.9989380461903002,
+     "hi": 0.999007097551175
+    },
+    "adjusted_below_reference_upper_bound": true,
+    "seeds_adjusted_flagged": 0
+   },
+   "data + physics": {
+    "K_own_reference": {
+     "mean": 5.202165244639828,
+     "lo": 4.6756918569643915,
+     "hi": 5.728638632315265
+    },
+    "in_patch_reference": {
+     "mean": 0.0065760810704490885,
+     "lo": 0.005702559614355448,
+     "hi": 0.007449602526542729
+    },
+    "ring_reference": {
+     "mean": 0.0012675014132029296,
+     "lo": 0.001138972065032802,
+     "hi": 0.0013960307613730572
+    },
+    "K_own_fixed": {
+     "mean": 22.94209134289578,
+     "lo": 21.218916889667057,
+     "hi": 24.6652657961245
+    },
+    "in_patch_fixed": {
+     "mean": 0.02279840566950706,
+     "lo": 0.022609787402105112,
+     "hi": 0.02298702393690901
+    },
+    "ring_fixed": {
+     "mean": 0.001001458050575878,
+     "lo": 0.0009191160582552231,
+     "hi": 0.0010838000428965327
+    },
+    "K_own_adjusted": {
+     "mean": 1.5075846771013077,
+     "lo": 1.3345219661246426,
+     "hi": 1.6806473880779729
+    },
+    "in_patch_adjusted": {
+     "mean": 0.00038828527816715884,
+     "lo": 0.0003173867486960637,
+     "hi": 0.00045918380763825396
+    },
+    "ring_adjusted": {
+     "mean": 0.00026261232287018367,
+     "lo": 0.0001984914728985921,
+     "hi": 0.00032673317284177524
+    },
+    "R2_V_reference": {
+     "mean": 0.997912385321287,
+     "lo": 0.9977422662060847,
+     "hi": 0.9980825044364893
+    },
+    "R2_V_alternative": {
+     "mean": 0.9991191433511506,
+     "lo": 0.998999387606488,
+     "hi": 0.9992388990958132
+    },
+    "adjusted_below_reference_upper_bound": true,
+    "seeds_adjusted_flagged": 0
+   }
+  }
+ },
+ "revision_mesh_convergence": {
+  "source_file": "results/kaggle_revision/fix4_convergence.json",
+  "source": "results/kaggle_revision/fix4_convergence.json",
+  "status": "primary",
+  "note": "Fix 4: the b = 0.4 remote difference (the paper's 0.40 %) depends slightly on the mesh; all alternatives conduct at every level.",
+  "levels": [
+   {
+    "edge_mm": 1.09,
+    "nodes": 8843,
+    "dt": 0.004,
+    "blocked_area_mm2": 232.42617055393927,
+    "remote_pct_b04": 0.39861819886942457,
+    "remote_pct_b10": 2.0512105638089957,
+    "alternatives_all_conduct": true
+   },
+   {
+    "edge_mm": 1.09,
+    "nodes": 8843,
+    "dt": 0.002,
+    "blocked_area_mm2": 232.42617055393927,
+    "remote_pct_b04": 0.39885190630160533,
+    "remote_pct_b10": 2.05134640119808,
+    "alternatives_all_conduct": true
+   },
+   {
+    "edge_mm": 0.545,
+    "nodes": 35133,
+    "dt": 0.0008414165148242924,
+    "blocked_area_mm2": 249.2152372073307,
+    "remote_pct_b04": 0.44842880844456257,
+    "remote_pct_b10": 1.9613903560038788,
+    "alternatives_all_conduct": true
+   },
+   {
+    "edge_mm": 0.2725,
+    "nodes": 140045,
+    "dt": 0.00019603700487839584,
+    "blocked_area_mm2": 195.8502558294537,
+    "remote_pct_b04": 0.47797970453193983,
+    "remote_pct_b10": 1.9240579516592256,
+    "alternatives_all_conduct": true
+   }
+  ],
+  "remote_pct_b04_min": 0.39861819886942457,
+  "remote_pct_b04_max": 0.47797970453193983,
+  "all_alternatives_conduct": true,
+  "max_remote_pct_over_all_b_and_levels": 2.05134640119808,
+  "remote_pct_max_b_le_04": 0.8273759446496178,
+  "remote_pct_min_b07": 1.1313795116434426,
+  "remote_pct_min_b10": 1.9240579516592256
+ },
+ "revision_independent_truth": {
+  "source_file": "results/kaggle_revision/fix5_independent_truth.json",
+  "source": "results/kaggle_revision/fix5_independent_truth.json",
+  "status": "primary",
+  "note": "Fix 5: truth from a different cell model, a finer mesh and perturbed fibres. A true block (b = 0.00025) is read as slow conduction and called conducting with confidence.",
+  "rows": [
+   {
+    "truth": "same model (inverse crime)",
+    "true_b": 0.00025,
+    "best_b": 0.00025,
+    "model_mismatch_rms_ms": 3.403533847254669e-06,
+    "signal_block_vs_b04_ms": 0.866807758808136,
+    "p_conducting_300": 0.00129616530957676,
+    "p_conducting_3000": 3.4144918073731555e-41,
+    "p_conducting_300_aware": 0.001937540361412217,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "same model (inverse crime)",
+    "true_b": 0.2,
+    "best_b": 0.2,
+    "model_mismatch_rms_ms": 3.3788260369987143e-06,
+    "signal_block_vs_b04_ms": 0.866807758808136,
+    "p_conducting_300": 0.9646685250812145,
+    "p_conducting_3000": 0.9999999999999334,
+    "p_conducting_300_aware": 0.9314154778521341,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "same model (inverse crime)",
+    "true_b": 0.4,
+    "best_b": 0.4,
+    "model_mismatch_rms_ms": 3.422113931387404e-06,
+    "signal_block_vs_b04_ms": 0.866807758808136,
+    "p_conducting_300": 0.9982435613638342,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9892890694421587,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "same model (inverse crime)",
+    "true_b": 1.0,
+    "best_b": 1.0,
+    "model_mismatch_rms_ms": 3.3433511021522587e-06,
+    "signal_block_vs_b04_ms": 0.866807758808136,
+    "p_conducting_300": 1.0,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 1.0,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "human atrial cell, fine mesh",
+    "true_b": 0.00025,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 3.464711915878332,
+    "signal_block_vs_b04_ms": 0.03924288973212242,
+    "p_conducting_300": 0.9999999999999788,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9998881245772867,
+    "wrong_and_confident_300": 1.0,
+    "wrong_and_confident_3000": 1.0,
+    "wrong_and_confident_300_aware": 1.0,
+    "wrong_and_confident_3000_aware": 1.0
+   },
+   {
+    "truth": "human atrial cell, fine mesh",
+    "true_b": 0.2,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 3.466993803294917,
+    "signal_block_vs_b04_ms": 0.03924288973212242,
+    "p_conducting_300": 0.9999999999999887,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.999374387005889,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "human atrial cell, fine mesh",
+    "true_b": 0.4,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 3.4605893216112475,
+    "signal_block_vs_b04_ms": 0.03924288973212242,
+    "p_conducting_300": 0.9999999999986496,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9999733964572944,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "human atrial cell, fine mesh",
+    "true_b": 1.0,
+    "best_b": 1.0,
+    "model_mismatch_rms_ms": 3.261460924612146,
+    "signal_block_vs_b04_ms": 0.03924288973212242,
+    "p_conducting_300": 1.0,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9999999999999989,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "+ fibres 15 deg, pacing 3 mm",
+    "true_b": 0.00025,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 7.047478677342571,
+    "signal_block_vs_b04_ms": 0.1407541036605835,
+    "p_conducting_300": 0.989999946509134,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9644649463415501,
+    "wrong_and_confident_300": 0.99,
+    "wrong_and_confident_3000": 1.0,
+    "wrong_and_confident_300_aware": 0.84,
+    "wrong_and_confident_3000_aware": 1.0
+   },
+   {
+    "truth": "+ fibres 15 deg, pacing 3 mm",
+    "true_b": 0.2,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 7.051697155269709,
+    "signal_block_vs_b04_ms": 0.1407541036605835,
+    "p_conducting_300": 0.9999999997812691,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9415668199192478,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "+ fibres 15 deg, pacing 3 mm",
+    "true_b": 0.4,
+    "best_b": 0.7,
+    "model_mismatch_rms_ms": 7.038485751088791,
+    "signal_block_vs_b04_ms": 0.1407541036605835,
+    "p_conducting_300": 0.9999999999999399,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9679168596003318,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   },
+   {
+    "truth": "+ fibres 15 deg, pacing 3 mm",
+    "true_b": 1.0,
+    "best_b": 1.0,
+    "model_mismatch_rms_ms": 6.724489734231829,
+    "signal_block_vs_b04_ms": 0.1407541036605835,
+    "p_conducting_300": 1.0,
+    "p_conducting_3000": 1.0,
+    "p_conducting_300_aware": 0.9999964968061179,
+    "wrong_and_confident_300": 0.0,
+    "wrong_and_confident_3000": 0.0,
+    "wrong_and_confident_300_aware": 0.0,
+    "wrong_and_confident_3000_aware": 0.0
+   }
+  ]
+ },
+ "revision_flexible_twin": {
+  "source_file": "results/kaggle_revision/fix5b_robustness.json",
+  "source": "results/kaggle_revision/fix5b_robustness.json",
+  "status": "primary",
+  "note": "Fix 5b: fibre direction error (5, 10, 15 degrees) with 0, 10 or 40 correction fields in the twin; fractions over 8 seeds x 100 repeats. sd 15 is fix5b_robustness.json; sd 5 and 10 are the *_sd5/_sd10 files.",
+  "by_fibre_sd_deg": {
+   "5": {
+    "0": {
+     "n_seeds": 8,
+     "mismatch_ms": 6.356313220236764,
+     "signal_ms": 0.07625663187354803,
+     "block_called_conducting_300": 0.94875,
+     "block_called_conducting_300_aware": 0.8725,
+     "block_found_300": 0.04375,
+     "conducting_called_block_300": 0.034999999999999996,
+     "block_called_conducting_3000": 0.99,
+     "block_called_conducting_3000_aware": 0.98875,
+     "block_found_3000": 0.00875,
+     "conducting_called_block_3000": 0.00375
+    },
+    "10": {
+     "n_seeds": 8,
+     "mismatch_ms": 4.0785084944300305,
+     "signal_ms": 0.07625663187354803,
+     "block_called_conducting_300": 0.5575,
+     "block_called_conducting_300_aware": 0.3825,
+     "block_found_300": 0.3275,
+     "conducting_called_block_300": 0.3125,
+     "block_called_conducting_3000": 0.565,
+     "block_called_conducting_3000_aware": 0.52125,
+     "block_found_3000": 0.41625,
+     "conducting_called_block_3000": 0.37375
+    },
+    "40": {
+     "n_seeds": 8,
+     "mismatch_ms": 2.1975319489668053,
+     "signal_ms": 0.07625663187354803,
+     "block_called_conducting_300": 0.105,
+     "block_called_conducting_300_aware": 0.0225,
+     "block_found_300": 0.00375,
+     "conducting_called_block_300": 0.00375,
+     "block_called_conducting_3000": 0.225,
+     "block_called_conducting_3000_aware": 0.195,
+     "block_found_3000": 0.36375,
+     "conducting_called_block_3000": 0.405
+    }
+   },
+   "10": {
+    "0": {
+     "n_seeds": 8,
+     "mismatch_ms": 6.589926103140153,
+     "signal_ms": 0.07037847023457289,
+     "block_called_conducting_300": 0.8925,
+     "block_called_conducting_300_aware": 0.87,
+     "block_found_300": 0.105,
+     "conducting_called_block_300": 0.10375,
+     "block_called_conducting_3000": 0.875,
+     "block_called_conducting_3000_aware": 0.875,
+     "block_found_3000": 0.125,
+     "conducting_called_block_3000": 0.125
+    },
+    "10": {
+     "n_seeds": 8,
+     "mismatch_ms": 4.228187645151275,
+     "signal_ms": 0.07037847023457289,
+     "block_called_conducting_300": 0.56375,
+     "block_called_conducting_300_aware": 0.39875,
+     "block_found_300": 0.35625,
+     "conducting_called_block_300": 0.33,
+     "block_called_conducting_3000": 0.515,
+     "block_called_conducting_3000_aware": 0.50625,
+     "block_found_3000": 0.48125,
+     "conducting_called_block_3000": 0.45875
+    },
+    "40": {
+     "n_seeds": 8,
+     "mismatch_ms": 2.2479068112411147,
+     "signal_ms": 0.07037847023457289,
+     "block_called_conducting_300": 0.14125,
+     "block_called_conducting_300_aware": 0.04,
+     "block_found_300": 0.00375,
+     "conducting_called_block_300": 0.00375,
+     "block_called_conducting_3000": 0.25,
+     "block_called_conducting_3000_aware": 0.25,
+     "block_found_3000": 0.3825,
+     "conducting_called_block_3000": 0.41625
+    }
+   },
+   "15": {
+    "0": {
+     "n_seeds": 8,
+     "mismatch_ms": 6.849071940667236,
+     "signal_ms": 0.061929297633469105,
+     "block_called_conducting_300": 0.88375,
+     "block_called_conducting_300_aware": 0.865,
+     "block_found_300": 0.115,
+     "conducting_called_block_300": 0.11625,
+     "block_called_conducting_3000": 0.875,
+     "block_called_conducting_3000_aware": 0.875,
+     "block_found_3000": 0.125,
+     "conducting_called_block_3000": 0.125
+    },
+    "10": {
+     "n_seeds": 8,
+     "mismatch_ms": 4.402037544153182,
+     "signal_ms": 0.061929297633469105,
+     "block_called_conducting_300": 0.5325,
+     "block_called_conducting_300_aware": 0.40125,
+     "block_found_300": 0.35875,
+     "conducting_called_block_300": 0.34625,
+     "block_called_conducting_3000": 0.53,
+     "block_called_conducting_3000_aware": 0.5075,
+     "block_found_3000": 0.455,
+     "conducting_called_block_3000": 0.4325
+    },
+    "40": {
+     "n_seeds": 8,
+     "mismatch_ms": 2.3166878902793866,
+     "signal_ms": 0.061929297633469105,
+     "block_called_conducting_300": 0.17625,
+     "block_called_conducting_300_aware": 0.0475,
+     "block_found_300": 0.00375,
+     "conducting_called_block_300": 0.005,
+     "block_called_conducting_3000": 0.25125,
+     "block_called_conducting_3000_aware": 0.25,
+     "block_found_3000": 0.37875,
+     "conducting_called_block_3000": 0.41125
+    }
+   }
+  }
+ },
+ "revision_human_atrial_plane": {
+  "source_file": "results/kaggle_revision/fix6_human_atrial_plane.json",
+  "source": "results/kaggle_revision/fix6_human_atrial_plane.json",
+  "status": "supplement",
+  "note": "Fix 6: human atrial cell (Courtemanche-type) on a 2-D plane, two grids; remote difference at b = 0.4.",
+  "grids": [
+   {
+    "dx": 0.4,
+    "healthy_total_ms": 76.52049255371094,
+    "inactive_in_patch_true": 1903,
+    "inactive_in_patch_alternatives_max": 0,
+    "remote_ms_b04": 0.19033783674240112,
+    "remote_pct_b04": 0.24874098598957062,
+    "remote_ms_b10": 2.522355079650879,
+    "lesion_amp_ln_b04": 1.6848174333572388
+   },
+   {
+    "dx": 0.2,
+    "healthy_total_ms": 68.19574737548828,
+    "inactive_in_patch_true": 6712,
+    "inactive_in_patch_alternatives_max": 0,
+    "remote_ms_b04": 0.15643034875392914,
+    "remote_pct_b04": 0.22938431799411774,
+    "remote_ms_b10": 2.2150230407714844,
+    "lesion_amp_ln_b04": 1.6815500259399414
+   }
+  ]
+ },
+ "revision_patchy_scar": {
+  "source_file": "results/kaggle_revision/fix7_patchy_scar.json",
+  "source": "results/kaggle_revision/fix7_patchy_scar.json",
+  "status": "supplement",
+  "note": "Fix 7a: a patchy scar (30-90 % of scar nodes blocked, 4 random layouts each) against the best uniformly slow twin.",
+  "by_blocked_fraction": {
+   "0.3": {
+    "n": 4,
+    "smallest_remote_ms_min": 0.5444311470019527,
+    "smallest_remote_ms_max": 0.781189269545404,
+    "lesion_amp_abs_ln_median_min": 0.09833961959742311,
+    "lesion_amp_abs_ln_median_max": 0.1532492912000773,
+    "twin_inactive_max": 0
+   },
+   "0.5": {
+    "n": 4,
+    "smallest_remote_ms_min": 0.38011844022561325,
+    "smallest_remote_ms_max": 0.9265993540078052,
+    "lesion_amp_abs_ln_median_min": 0.12050730569831548,
+    "lesion_amp_abs_ln_median_max": 0.24265728696112754,
+    "twin_inactive_max": 0
+   },
+   "0.7": {
+    "n": 4,
+    "smallest_remote_ms_min": 0.5722631833319414,
+    "smallest_remote_ms_max": 0.8997845506580424,
+    "lesion_amp_abs_ln_median_min": 0.131921130680798,
+    "lesion_amp_abs_ln_median_max": 0.34934697714337815,
+    "twin_inactive_max": 0
+   },
+   "0.9": {
+    "n": 4,
+    "smallest_remote_ms_min": 0.8181236657014358,
+    "smallest_remote_ms_max": 0.9239814499831241,
+    "lesion_amp_abs_ln_median_min": 0.10398967256517387,
+    "lesion_amp_abs_ln_median_max": 0.5842612398271443,
+    "twin_inactive_max": 0
+   }
+  }
+ },
+ "revision_clinical_maps": {
+  "source_file": "results/kaggle_revision/fix9_clinical_maps.json",
+  "source": "results/kaggle_revision/fix9_clinical_maps.json",
+  "status": "exploratory",
+  "note": "Fix 9: 7 clinical electroanatomical maps (Zenodo 10726677). Mesh cleaned for a stable step; P6 and P7 are paced from the earliest remote node (their earliest activation lies inside the scar). Isotropic conductivity, one scar threshold.",
+  "maps": [
+   {
+    "map": "P1_with_erp_lat_bi.vtk",
+    "nodes": 12414,
+    "scar_area_mm2": 4613.013108004756,
+    "scar_nodes": 4116,
+    "blocked_nodes": 3543,
+    "healthy_total_ms": 269.95303298680193,
+    "local_scatter_ms_median": 3.466917568943907,
+    "remote_ms_b04": 3.9179073194068637,
+    "remote_ms_b10": 6.025724155443527,
+    "pace_fallback": false,
+    "removed_area_pct": 0.0
+   },
+   {
+    "map": "P2_with_erp_lat_bi.vtk",
+    "nodes": 11246,
+    "scar_area_mm2": 604.7822878158669,
+    "scar_nodes": 489,
+    "blocked_nodes": 414,
+    "healthy_total_ms": 323.4353829199573,
+    "local_scatter_ms_median": 2.0560181493661838,
+    "remote_ms_b04": 0.18524465309647148,
+    "remote_ms_b10": 2.409157178868771,
+    "pace_fallback": false,
+    "removed_area_pct": 0.07935404015956687
+   },
+   {
+    "map": "P3_with_erp_lat_bi.vtk",
+    "nodes": 7330,
+    "scar_area_mm2": 1321.2744730418435,
+    "scar_nodes": 1175,
+    "blocked_nodes": 1045,
+    "healthy_total_ms": 232.7187103725472,
+    "local_scatter_ms_median": 1.7802686813840896,
+    "remote_ms_b04": 0.4548701947623261,
+    "remote_ms_b10": 0.9619356308059968,
+    "pace_fallback": false,
+    "removed_area_pct": 0.11741280196615403
+   },
+   {
+    "map": "P4_with_erp_lat_bi.vtk",
+    "nodes": 8681,
+    "scar_area_mm2": 995.0809683880734,
+    "scar_nodes": 798,
+    "blocked_nodes": 702,
+    "healthy_total_ms": 249.72168317587543,
+    "local_scatter_ms_median": 1.678837322643425,
+    "remote_ms_b04": 0.052985049537958365,
+    "remote_ms_b10": 0.059718944292098036,
+    "pace_fallback": false,
+    "removed_area_pct": 0.08900340447342235
+   },
+   {
+    "map": "P5_with_erp_lat_bi.vtk",
+    "nodes": 7461,
+    "scar_area_mm2": 977.6531734330016,
+    "scar_nodes": 802,
+    "blocked_nodes": 709,
+    "healthy_total_ms": 227.31489456258072,
+    "local_scatter_ms_median": 1.2369118251667799,
+    "remote_ms_b04": 0.6249860628674078,
+    "remote_ms_b10": 0.5991993247491209,
+    "pace_fallback": false,
+    "removed_area_pct": 0.10661746211579406
+   },
+   {
+    "map": "P6_with_erp_lat_bi.vtk",
+    "nodes": 11115,
+    "scar_area_mm2": 1830.411289241096,
+    "scar_nodes": 1534,
+    "blocked_nodes": 1338,
+    "healthy_total_ms": 297.2567029253704,
+    "local_scatter_ms_median": 2.347803255850163,
+    "remote_ms_b04": 0.8003226772541672,
+    "remote_ms_b10": 2.7199839337026583,
+    "pace_fallback": true,
+    "removed_area_pct": 0.07803007152670333
+   },
+   {
+    "map": "P7_with_erp_lat_bi.vtk",
+    "nodes": 16453,
+    "scar_area_mm2": 2162.5443428887966,
+    "scar_nodes": 1786,
+    "blocked_nodes": 1590,
+    "healthy_total_ms": 345.7612803078512,
+    "local_scatter_ms_median": 2.042209019942203,
+    "remote_ms_b04": 1.364029464509247,
+    "remote_ms_b10": 3.2217068822099146,
+    "pace_fallback": true,
+    "removed_area_pct": 0.04838647343971566
+   }
+  ],
+  "n_maps": 7,
+  "n_remote_below_scatter_b04": 6
  }
 }
