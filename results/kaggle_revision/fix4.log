@@ -1,0 +1,11 @@
+  [sub0] 8843 nodes x 7 maps, 10000 steps, 6s on cuda
+{"sub": 0, "nodes": 8843, "edge_mm": 1.09, "dt": 0.004, "healthy_total": 16.856831118703923, "blocked_area_mm2": 232.42617055393927, "blocked_share_of_scar": 0.8721211736536084, "alternatives_all_conduct": true, "remote_pct": {"0.05": 0.467671403798496, "0.1": 0.6268357221684226, "0.2": 0.644400205894528, "0.4": 0.39861819886942457, "0.7": 1.230140561584691, "1.0": 2.0512105638089957}}
+  [sub0] 8843 nodes x 7 maps, 20000 steps, 11s on cuda
+{"sub": 0, "nodes": 8843, "edge_mm": 1.09, "dt": 0.002, "healthy_total": 16.840775103580626, "blocked_area_mm2": 232.42617055393927, "blocked_share_of_scar": 0.8721211736536084, "alternatives_all_conduct": true, "remote_pct": {"0.05": 0.46811012966086674, "0.1": 0.6272951229729988, "0.2": 0.6446007889800802, "0.4": 0.39885190630160533, "0.7": 1.2304732188434768, "1.0": 2.05134640119808}}
+  dt lowered to 0.00084 for stability
+  [sub1] 35133 nodes x 7 maps, 47539 steps, 52s on cuda
+{"sub": 1, "nodes": 35133, "edge_mm": 0.545, "dt": 0.0008414165148242924, "healthy_total": 16.811813367576345, "blocked_area_mm2": 249.2152372073307, "blocked_share_of_scar": 0.9351179544352561, "alternatives_all_conduct": true, "remote_pct": {"0.05": 0.6135267947134526, "0.1": 0.768330311065477, "0.2": 0.7750915797984896, "0.4": 0.44842880844456257, "0.7": 1.159471129831103, "1.0": 1.9613903560038788}}
+  dt lowered to 0.00020 for stability
+  [sub2] 140045 nodes x 7 maps, 204043 steps, 1003s on cuda
+{"sub": 2, "nodes": 140045, "edge_mm": 0.2725, "dt": 0.00019603700487839584, "healthy_total": 16.802714438529772, "blocked_area_mm2": 195.8502558294537, "blocked_share_of_scar": 0.7348791857959204, "alternatives_all_conduct": true, "remote_pct": {"0.05": 0.6713376010923341, "0.1": 0.8234767330190564, "0.2": 0.8273759446496178, "0.4": 0.47797970453193983, "0.7": 1.1313795116434426, "1.0": 1.9240579516592256}}
+wrote /kaggle/working/rev_out/fix4_convergence.json

@@ -8,6 +8,7 @@ Usage: python scripts/build_manuscript_tex.py        then  python scripts/check_
 import json
 import math
 import re
+import statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,14 +99,54 @@ def tab2_rows():
     return "\n".join(rows)
 
 
+# ---------------------------------------------------------------- revision results (Fixes 1, 4, 5, 5b, 6, 7a, 9)
+RP = P["revision_physics_twins"]["by_training"]["data + physics"]
+MC = P["revision_mesh_convergence"]
+mlev = [MC["levels"][0], MC["levels"][2], MC["levels"][3]]               # 1.09 (dt 0.004), 0.55, 0.27 mm
+IT = {(r["truth"], r["true_b"]): r for r in P["revision_independent_truth"]["rows"]}
+it_h, it_f = IT[("human atrial cell, fine mesh", 0.00025)], IT[("+ fibres 15 deg, pacing 3 mm", 0.00025)]
+FT = P["revision_flexible_twin"]["by_fibre_sd_deg"]
+
+
+def span(key, K, d=2, scale=1.0):
+    v = [FT[sd][K][key] * scale for sd in FT]
+    return f"{min(v):.{d}f} to {max(v):.{d}f}"
+
+
+def pct_span(key, K):
+    v = [round(100 * FT[sd][K][key]) for sd in FT]
+    return f"{min(v)} to {max(v)}"
+
+
+HP = P["revision_human_atrial_plane"]["grids"]
+PS = P["revision_patchy_scar"]["by_blocked_fraction"]
+CM = P["revision_clinical_maps"]
+cm = CM["maps"]
+
+
+# facts the Results text relies on (the build stops if a later rerun breaks them)
+assert MC["remote_pct_max_b_le_04"] < 1.0 and MC["remote_pct_min_b07"] > 1.0, "mesh-convergence wording no longer holds"
+assert all(it["wrong_and_confident_300"] == 0 and it["wrong_and_confident_3000"] == 0 for (tr, bb), it in IT.items() if tr != "same model (inverse crime)" and bb != 0.00025), "a conducting scar is now called a block"
+assert CM["n_maps"] == 7, "the text says seven clinical maps"
+assert all(g["inactive_in_patch_alternatives_max"] == 0 for g in HP), "an alternative now blocks on the plane"
+
+
+def clin_rows():
+    rows = []
+    for i, m in enumerate(cm, 1):
+        pf = "$^{\\dagger}$" if m["pace_fallback"] else ""
+        rows.append(f"P{i}{pf} & {thin(round(m['scar_area_mm2']))} & {m['local_scatter_ms_median']:.2f} & {m['remote_ms_b04']:.2f} & {m['remote_ms_b10']:.2f} \\\\")
+    return "\n".join(rows)
+
+
 ABSTRACT = (
     "Cardiac digital twins are often checked by how well they satisfy the governing equation. We asked whether this check can confirm a reported conduction block "
     "when tissue conductivity is unobserved, and which measurements are needed. We simulated conduction block on a plane and in a public "
     "fibre-resolved left atrium. Neural twins were compared with alternative twins reporting healthy or slowly conducting scar "
     "with a matching conductivity, and we tested remote activation times and lesion electrograms. "
-    f"On the plane, the adjusted alternative twin had a lower residual contrast than the reference twin ({ci(pl['K_own_adjusted'])} against {ci(pl['K_own_reference'])}; eight seeds) "
+    f"On the plane, the adjusted alternative twin had a lower residual contrast than the reference twin ({ci(pl['K_own_adjusted'])} against {ci(pl['K_own_reference'])}) "
     f"and showed no block in any seed. On the atrium the healthy alternative activated all {A['inactive_scar_nodes_true']} inactive scar nodes, and remote recordings rejected it. "
-    f"A twin reporting 0.4 of healthy conductivity differed from the true activation map by only {b['0.4']['remote_rms_pct_of_HEALTHY_total']:.2f}\\% of the healthy total activation time "
+    f"A twin reporting 0.4 of healthy conductivity differed from the true activation map by {MC['remote_pct_b04_min']:.2f} to {MC['remote_pct_b04_max']:.2f}\\% of the healthy total activation time "
     f"(root mean square). Over 300 activation-time probes were needed to reject held-out slow-conduction twins with 95\\% power at 1\\% timing error, "
     "whereas one lesion amplitude probe sufficed in simulation. A low residual does not confirm a conduction block, nor do remote recordings "
     "when slow conduction is possible; confirmation needs a recording at the lesion."
@@ -173,6 +214,31 @@ V = {
     "EN15_LO": f"{EN['conditions'][0]['ci95_b_median'][0]:.5f}", "EN15_HI": f"{EN['conditions'][0]['ci95_b_median'][1]:.2f}",
     "EN_SEP": str(sum(s["separated"] for s in sep)), "EN_N": str(len(sep)),
     "CH_INACT": f"{min(ch_inact)} to {max(ch_inact)}", "CH_MIN_RANGE": f"{min(ch_min):.2f} to {max(ch_min):.2f}",
+    # revision
+    "FX1_REF": ci(RP["K_own_reference"]), "FX1_FIXED": ci(RP["K_own_fixed"]), "FX1_ADJ": ci(RP["K_own_adjusted"]), "FX1_FLAG": str(RP["seeds_adjusted_flagged"]),
+    "MC_EDGES": ", ".join(f"{m['edge_mm']:.2f}" for m in mlev[:-1]) + f" and {mlev[-1]['edge_mm']:.2f}",
+    "MC_REM": ", ".join(f"{m['remote_pct_b04']:.2f}" for m in mlev[:-1]) + f" and {mlev[-1]['remote_pct_b04']:.2f}",
+    "MC_AREA": ", ".join(f"{m['blocked_area_mm2']:.0f}" for m in mlev[:-1]) + f" and {mlev[-1]['blocked_area_mm2']:.0f}",
+    "MC_REM_MAX": f"{MC['remote_pct_b04_max']:.2f}",
+    "MC_NODES_FINE": thin(mlev[-1]["nodes"]), "MC_DT0": f"{MC['levels'][0]['remote_pct_b04']:.3f}", "MC_DT1": f"{MC['levels'][1]['remote_pct_b04']:.3f}",
+    "F5_BEST": f(it_h["best_b"], 1), "F5_MM_H": f(it_h["model_mismatch_rms_ms"], 1), "F5_MM_F": f(it_f["model_mismatch_rms_ms"], 1),
+    "F5_SIG_H": f(it_h["signal_block_vs_b04_ms"], 3), "F5_SIG_F": f(it_f["signal_block_vs_b04_ms"], 3),
+    "F5_WC_H": f"{100 * it_h['wrong_and_confident_300']:.0f}", "F5_WC_F300": f"{100 * it_f['wrong_and_confident_300']:.0f}", "F5_WC_F3000": f"{100 * it_f['wrong_and_confident_3000']:.0f}",
+    "F5_WCA_H": f"{100 * it_h['wrong_and_confident_300_aware']:.0f}", "F5_WCA_F": f"{100 * it_f['wrong_and_confident_300_aware']:.0f}",
+    "F5B_K0_300": pct_span("block_called_conducting_300", "0"), "F5B_K10_300": pct_span("block_called_conducting_300", "10"), "F5B_K40_300": pct_span("block_called_conducting_300", "40"),
+    "F5B_K0_3000": pct_span("block_called_conducting_3000", "0"), "F5B_K40_3000": pct_span("block_called_conducting_3000", "40"),
+    "F5B_FA_K10": pct_span("conducting_called_block_300", "10"), "F5B_FA_K40": f"{max(100 * FT[sd]['40']['conducting_called_block_300'] for sd in FT):.1f}",
+    "F5B_FOUND_K40_3000": pct_span("block_found_3000", "40"),
+    "F5B_MM_K0": f"{st.mean(FT[sd]['0']['mismatch_ms'] for sd in FT):.1f}", "F5B_MM_K40": f"{st.mean(FT[sd]['40']['mismatch_ms'] for sd in FT):.1f}", "F5B_SIG": span("signal_ms", "0", 2),
+    "F6_PCT": f"{HP[0]['remote_pct_b04']:.2f} and {HP[1]['remote_pct_b04']:.2f}", "F6_MS": f"{HP[0]['remote_ms_b04']:.2f} and {HP[1]['remote_ms_b04']:.2f}",
+    "F6_INACT": f"{HP[0]['inactive_in_patch_true']:,} and {HP[1]['inactive_in_patch_true']:,}".replace(",", "\\,"),
+    "F7_REM": f"{min(g['smallest_remote_ms_min'] for g in PS.values()):.1f} to {max(g['smallest_remote_ms_max'] for g in PS.values()):.1f}",
+    "F7_AMP_LOW": f"{min(PS['0.3']['lesion_amp_abs_ln_median_min'], PS['0.5']['lesion_amp_abs_ln_median_min']):.2f} to {max(PS['0.3']['lesion_amp_abs_ln_median_max'], PS['0.5']['lesion_amp_abs_ln_median_max']):.2f}",
+    "F7_AMP_HIGH": f"{PS['0.9']['lesion_amp_abs_ln_median_min']:.2f} to {PS['0.9']['lesion_amp_abs_ln_median_max']:.2f}",
+    "F9_N": str(CM["n_maps"]), "F9_BELOW": str(CM["n_remote_below_scatter_b04"]),
+    "F9_REMOVED": f"{min(m['removed_area_pct'] for m in cm):.2f} to {max(m['removed_area_pct'] for m in cm):.2f}",
+    "F9_P1_MS": f(cm[0]["remote_ms_b04"], 1), "F9_P1_SC": f(cm[0]["local_scatter_ms_median"], 1),
+    "F9_ROWS": clin_rows(),
     "FK_BLOCKED": thin(fk["blocked_cells"]), "FK_B02": f(fk["remote_rms_pct_of_true_total"]["0.2"], 3), "FK_B10": f(fk["remote_rms_pct_of_true_total"]["1.0"], 2),
 }
 

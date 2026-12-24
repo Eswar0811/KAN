@@ -1,0 +1,31 @@
+7 maps with activation times
+
+ P1_with_erp_lat_bi.vtk nodes 12414 | node arrays {'erp_laplace': (12414,), 'bi': (12414,), 'Normals': (12414, 3), 'Ids': (12414,), 'lat': (12414,), 'cv': (12414,)} | cell arrays {}
+  extent [95. 79. 65.] mm
+  lat: array 'lat' range 2.2 to 140, missing 0.00
+  volt: array 'bi' range 0.01 to 4.96, missing 0.00
+  no fibre array found, isotropic conductivity used
+  step bound 0.00119
+  dt lowered to 0.00119 for stability
+  [P1_with_erp_lat_bi] 12414 nodes x 7 maps, 50328 steps, 28s on cuda
+{"map": "P1_with_erp_lat_bi.vtk", "nodes": 12414, "lat_span_ms": 125.78715940000001, "local_scatter_ms_median": 3.466917568943907, "local_scatter_ms_p90": 16.702875086930835, "slowness_ms_per_mm_median": 1.874354990742293, "scar_threshold_mV": 0.1, "scar_area_mm2": 4613.013108004756, "scar_nodes": 4116, "blocked_nodes": 3543, "healthy_total_ms": 269.95303298680193, "remote_ms": {"0.05": 0.2918192640897346, "0.1": 1.401341748727541, "0.2": 2.6384172550887324, "0.4": 3.9179073194068637, "0.7": 5.135697592360709, "1.0": 6.025724155443527}}
+  dropped 13 degenerate triangles of 22152
+
+ P2_with_erp_lat_bi.vtk nodes 11392 | node arrays {'lat': (11392,), 'Ids': (11392,), 'RegionId': (11392,), 'cv': (11392,), 'bi': (11392,), 'erp_laplace': (11392,)} | cell arrays {'Ids': (22139,), 'RegionId': (22139,)}
+  extent [76. 84. 85.] mm
+  lat: array 'lat' range 4.58 to 255, missing 0.00
+  volt: array 'bi' range 0.0168 to 16.1, missing 0.00
+  no fibre array found, isotropic conductivity used
+/kaggle/working/rev/core.py:69: RuntimeWarning: invalid value encountered in divide
+  v = np.zeros((self.n, w)); v[mask] = K.data; val[:, :, j] = v / ML[:, None]
+  step bound nan
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/rev/fix9_clinical_maps.py", line 89, in <module>
+    r = simulate(ops9, AP(), np.linalg.norm(P - pace, axis=1) <= 5, float(os.environ.get("REV_T9", 60)), .004, log=f.stem)["act"]
+        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/rev/core.py", line 229, in simulate
+    assert np.isfinite(y[0].sum().item()), "solution blew up"
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: solution blew up

@@ -1,0 +1,590 @@
+[
+ {
+  "truth": "same model (inverse crime)",
+  "true_b": 0.00025,
+  "best_b_all_nodes": 0.00025,
+  "model_mismatch_rms_ms": 3.403533847254669e-06,
+  "signal_block_vs_04_ms": 0.866807758808136,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.27622823875453034,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.2445356677128082,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.04504857043474764,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.06439887482889758,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.00129616530957676,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.001937540361412217,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 2.0522835765257602e-08,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 6.274404116793171e-11,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 3.4144918073731555e-41,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 2.879717986624709e-37,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "same model (inverse crime)",
+  "true_b": 0.2,
+  "best_b_all_nodes": 0.2,
+  "model_mismatch_rms_ms": 3.3788260369987143e-06,
+  "signal_block_vs_04_ms": 0.866807758808136,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.4209300165261134,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.44992489574347644,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.801571892620081,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.8084162016272576,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.9646685250812145,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9314154778521341,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 0.9999123654786795,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 0.9996617328375365,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 0.9999999999999334,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 0.9999999999989729,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "same model (inverse crime)",
+  "true_b": 0.4,
+  "best_b_all_nodes": 0.4,
+  "model_mismatch_rms_ms": 3.422113931387404e-06,
+  "signal_block_vs_04_ms": 0.866807758808136,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.41477829910834885,
+    "wrong_and_confident": 0.01
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.41707745075236957,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.8422621634077823,
+    "wrong_and_confident": 0.04
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.8528671556746268,
+    "wrong_and_confident": 0.03
+   },
+   "300": {
+    "mean_prob_conducting": 0.9982435613638342,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9892890694421587,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 0.9999999999999847,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "same model (inverse crime)",
+  "true_b": 1.0,
+  "best_b_all_nodes": 1.0,
+  "model_mismatch_rms_ms": 3.3433511021522587e-06,
+  "signal_block_vs_04_ms": 0.866807758808136,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.9513300413902516,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.9604598519933698,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "human atrial cell, fine mesh",
+  "true_b": 0.00025,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 3.464711915878332,
+  "signal_block_vs_04_ms": 0.03924288973212242,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7105878458198319,
+    "wrong_and_confident": 0.42
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.5321176835724701,
+    "wrong_and_confident": 0.08
+   },
+   "100": {
+    "mean_prob_conducting": 0.9801551657087398,
+    "wrong_and_confident": 0.97
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.9653079228658709,
+    "wrong_and_confident": 0.83
+   },
+   "300": {
+    "mean_prob_conducting": 0.9999999999999788,
+    "wrong_and_confident": 1.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9998881245772867,
+    "wrong_and_confident": 1.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   }
+  }
+ },
+ {
+  "truth": "human atrial cell, fine mesh",
+  "true_b": 0.2,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 3.466993803294917,
+  "signal_block_vs_04_ms": 0.03924288973212242,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7041533563078757,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.5206568747718755,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9895268669407601,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.9354040127942109,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.9999999999999887,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.999374387005889,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "human atrial cell, fine mesh",
+  "true_b": 0.4,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 3.4605893216112475,
+  "signal_block_vs_04_ms": 0.03924288973212242,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7525352550526331,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.48500949779855945,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.99696835093813,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.9388296714812252,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.9999999999986496,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9999733964572944,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "human atrial cell, fine mesh",
+  "true_b": 1.0,
+  "best_b_all_nodes": 1.0,
+  "model_mismatch_rms_ms": 3.261460924612146,
+  "signal_block_vs_04_ms": 0.03924288973212242,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.8563729436781172,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.6687265498476995,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9999999999999863,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.9999956050205125,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9999999999999989,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "+ fibres 15 deg, pacing 3 mm",
+  "true_b": 0.00025,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 7.047478677342571,
+  "signal_block_vs_04_ms": 0.1407541036605835,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7226117568337008,
+    "wrong_and_confident": 0.4
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.4064338701503569,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9410813073315992,
+    "wrong_and_confident": 0.91
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.7033776926440083,
+    "wrong_and_confident": 0.2
+   },
+   "300": {
+    "mean_prob_conducting": 0.989999946509134,
+    "wrong_and_confident": 0.99
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9644649463415501,
+    "wrong_and_confident": 0.84
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 0.9999997236523132,
+    "wrong_and_confident": 1.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 1.0
+   }
+  }
+ },
+ {
+  "truth": "+ fibres 15 deg, pacing 3 mm",
+  "true_b": 0.2,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 7.051697155269709,
+  "signal_block_vs_04_ms": 0.1407541036605835,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7331460370187967,
+    "wrong_and_confident": 0.01
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.41503956318545204,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9757744893732565,
+    "wrong_and_confident": 0.01
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.6900083636451945,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.9999999997812691,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9415668199192478,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 0.9999999718120398,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "+ fibres 15 deg, pacing 3 mm",
+  "true_b": 0.4,
+  "best_b_all_nodes": 0.7,
+  "model_mismatch_rms_ms": 7.038485751088791,
+  "signal_block_vs_04_ms": 0.1407541036605835,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.7547311181474038,
+    "wrong_and_confident": 0.03
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.4138663284357276,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9638767094018271,
+    "wrong_and_confident": 0.01
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.6769746087147397,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 0.9999999999999399,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9679168596003318,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 0.9999996378230006,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ },
+ {
+  "truth": "+ fibres 15 deg, pacing 3 mm",
+  "true_b": 1.0,
+  "best_b_all_nodes": 1.0,
+  "model_mismatch_rms_ms": 6.724489734231829,
+  "signal_block_vs_04_ms": 0.1407541036605835,
+  "probes": {
+   "15": {
+    "mean_prob_conducting": 0.8685597243992998,
+    "wrong_and_confident": 0.0
+   },
+   "15_aware": {
+    "mean_prob_conducting": 0.4986515631002421,
+    "wrong_and_confident": 0.0
+   },
+   "100": {
+    "mean_prob_conducting": 0.9999998199724693,
+    "wrong_and_confident": 0.0
+   },
+   "100_aware": {
+    "mean_prob_conducting": 0.9725761075856053,
+    "wrong_and_confident": 0.0
+   },
+   "300": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "300_aware": {
+    "mean_prob_conducting": 0.9999964968061179,
+    "wrong_and_confident": 0.0
+   },
+   "1000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "1000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   },
+   "3000_aware": {
+    "mean_prob_conducting": 1.0,
+    "wrong_and_confident": 0.0
+   }
+  }
+ }
+]

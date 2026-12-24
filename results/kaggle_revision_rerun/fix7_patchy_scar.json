@@ -1,0 +1,178 @@
+[
+ {
+  "blocked_fraction": 0.3,
+  "seed": 0,
+  "inactive_scar_nodes_true": 237,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.27795185580386567,
+  "smallest_remote_ms": 0.6028008395180445,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.09833961959742311
+ },
+ {
+  "blocked_fraction": 0.3,
+  "seed": 1,
+  "inactive_scar_nodes_true": 261,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.7,
+  "smallest_remote_pct": 0.36020687591910944,
+  "smallest_remote_ms": 0.781189269545404,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.1532492912000773
+ },
+ {
+  "blocked_fraction": 0.3,
+  "seed": 2,
+  "inactive_scar_nodes_true": 259,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.7,
+  "smallest_remote_pct": 0.26488153360174926,
+  "smallest_remote_ms": 0.5744549190584715,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.1432369907372551
+ },
+ {
+  "blocked_fraction": 0.3,
+  "seed": 3,
+  "inactive_scar_nodes_true": 248,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.55,
+  "smallest_remote_pct": 0.25103755294635766,
+  "smallest_remote_ms": 0.5444311470019527,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.12209900069660728
+ },
+ {
+  "blocked_fraction": 0.5,
+  "seed": 0,
+  "inactive_scar_nodes_true": 475,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.3,
+  "smallest_remote_pct": 0.1752728578985618,
+  "smallest_remote_ms": 0.38011844022561325,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.20896312488461743
+ },
+ {
+  "blocked_fraction": 0.5,
+  "seed": 1,
+  "inactive_scar_nodes_true": 445,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.4272555596290322,
+  "smallest_remote_ms": 0.9265993540078052,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.17097523641424506
+ },
+ {
+  "blocked_fraction": 0.5,
+  "seed": 2,
+  "inactive_scar_nodes_true": 453,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.3,
+  "smallest_remote_pct": 0.22404302784944746,
+  "smallest_remote_ms": 0.485887474595999,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.12050730569831548
+ },
+ {
+  "blocked_fraction": 0.5,
+  "seed": 3,
+  "inactive_scar_nodes_true": 449,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.2946418638789895,
+  "smallest_remote_ms": 0.6389968593292843,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.24265728696112754
+ },
+ {
+  "blocked_fraction": 0.7,
+  "seed": 0,
+  "inactive_scar_nodes_true": 714,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.3,
+  "smallest_remote_pct": 0.4148912365135546,
+  "smallest_remote_ms": 0.8997845506580424,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.32716737523184025
+ },
+ {
+  "blocked_fraction": 0.7,
+  "seed": 1,
+  "inactive_scar_nodes_true": 670,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.3,
+  "smallest_remote_pct": 0.26387092284495645,
+  "smallest_remote_ms": 0.5722631833319414,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.2773952483972229
+ },
+ {
+  "blocked_fraction": 0.7,
+  "seed": 2,
+  "inactive_scar_nodes_true": 660,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.4000038134289747,
+  "smallest_remote_ms": 0.8674978400415909,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.34934697714337815
+ },
+ {
+  "blocked_fraction": 0.7,
+  "seed": 3,
+  "inactive_scar_nodes_true": 688,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.05,
+  "smallest_remote_pct": 0.3318387520620262,
+  "smallest_remote_ms": 0.719666640645713,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.131921130680798
+ },
+ {
+  "blocked_fraction": 0.9,
+  "seed": 0,
+  "inactive_scar_nodes_true": 929,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.3880231950359585,
+  "smallest_remote_ms": 0.8415151863033422,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.5842612398271443
+ },
+ {
+  "blocked_fraction": 0.9,
+  "seed": 1,
+  "inactive_scar_nodes_true": 904,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.05,
+  "smallest_remote_pct": 0.3772373498029417,
+  "smallest_remote_ms": 0.8181236657014358,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.10398967256517387
+ },
+ {
+  "blocked_fraction": 0.9,
+  "seed": 2,
+  "inactive_scar_nodes_true": 909,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.42604844239515727,
+  "smallest_remote_ms": 0.9239814499831241,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.5472790144004742
+ },
+ {
+  "blocked_fraction": 0.9,
+  "seed": 3,
+  "inactive_scar_nodes_true": 980,
+  "scar_nodes": 1185,
+  "best_uniform_b": 0.4,
+  "smallest_remote_pct": 0.3915578307943306,
+  "smallest_remote_ms": 0.8491808354366248,
+  "twin_inactive": 0,
+  "lesion_amp_abs_ln_median": 0.5585021059168815
+ }
+]
