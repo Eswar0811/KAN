@@ -41,17 +41,25 @@ if r5:
     ax[0].plot([0, 1], [q["block_called_block"], q["slow_called_block"]], "-s", color="k", lw=2)
     ax[0].set(xticks=[0, 1], xticklabels=["blocked", "slow"], ylabel="share of repeats called 'block'", ylim=(0, 1), title="(a) 15° fibre error", xlim=(-.3, 1.3))
 if r7b and r7c:
+    # an atrium is comparable when the blocked and slow runs activate (almost) the same remote nodes; others are drawn as grey crosses
+    def comparable(q):
+        v = q["remote_ms"].get("0.4"); os_ = (q.get("remote_one_sided") or {}).get("0.4")
+        return v is not None and os_ is not None and os_ <= 0.10 * q["remote_nodes"]
     for r, lab, mk in ((r7b, "Aliev-Panfilov", "o"), (r7c, "human atrial cell", "s")):
-        ok = [q for q in r if "remote_ms" in q]
-        ax[1].plot(range(len(ok)), [q["remote_ms"]["0.4"] for q in ok], mk, color="k", mfc="none" if mk == "s" else "k", label=lab + ", b = 0.4")
-    ax[1].axhline(2.2, ls="--", color="0.5", lw=.8); ax[1].set(yscale="log", xlabel="patient atrium", ylabel="remote difference, ms", title="(b) LGE scar"); ax[1].legend(frameon=False, fontsize=7)
+        rows_ = [(i, q) for i, q in enumerate(r) if "remote_ms" in q and q["remote_ms"].get("0.4") is not None]
+        good = [(i, q["remote_ms"]["0.4"]) for i, q in rows_ if comparable(q)]
+        bad = [(i, q["remote_ms"]["0.4"]) for i, q in rows_ if not comparable(q)]
+        if good: ax[1].plot(*zip(*good), mk, color="k", mfc="none" if mk == "s" else "k", label=lab + ", b = 0.4")
+        if bad: ax[1].plot(*zip(*bad), "x", color="0.6", ms=5, label="runs not comparable" if mk == "o" else None)
+    ax[1].axhline(2.2, ls="--", color="0.5", lw=.8); ax[1].set(yscale="log", xlabel="patient atrium", ylabel="remote difference, ms", title="(b) LGE scar", ylim=(1e-3, 1e3))
+    ax[1].legend(frameon=False, fontsize=6.5, loc="lower right")
 if r8:
     for n, st_ in ((.05, "-"), (.2, "--")):
         for m, c in ((1, "k"), (10, "0.5")):
             pts_ = sorted((q["offset_mm"], q["worst_power"]) for q in r8 if q["noise"] == n and q["probes"] == m)
             if pts_: ax[2].plot(*zip(*pts_), st_, color=c, marker="o", ms=3, label=f"{m} probe{'s' if m > 1 else ''}, noise {int(n * 100)}%")
     ax[2].axhline(.95, lw=.6, color="0.7"); ax[2].set(xlabel="placement error, mm", ylabel="worst-case power", ylim=(0, 1.02), title="(c) lesion probe"); ax[2].legend(frameon=False, fontsize=6.5)
-fig.savefig(OUT / "revision_main_figure.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "revision_main_figure.png", dpi=300); fig.savefig(OUT / "revision_main_figure.pdf"); plt.close(fig)
 
 # ---- numbers file for results/paper_numbers.json: every entry {value, status, source, note}
 SRC = lambda n: f"results/kaggle_revision2/{n}.json"; num = {}
