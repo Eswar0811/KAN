@@ -5251,7 +5251,7 @@
   "status": "exploratory",
   "source_file": "results/kaggle_revision2/fix8_misregistered_probe.json",
   "source": "results/kaggle_revision2/fix8_misregistered_probe.json",
-  "description": "Fix 8: lesion probe with a registration offset. Designed after the earlier results on the same atrium; see the script docstring for the exact test.",
+  "description": "SUPERSEDED by revision2b_lesion_probe_lr (goodness-of-fit statistic was not monotone in probes). Fix 8: lesion probe with a registration offset. Designed after the earlier results on the same atrium; see the script docstring for the exact test.",
   "numbers": {
    "fix8_power_noise0.05_offset0mm_probes1": 1.0,
    "fix8_power_noise0.05_offset0mm_probes3": 1.0,
@@ -5326,7 +5326,7 @@
   "status": "exploratory",
   "source_file": "results/kaggle_revision2/fix7c_lge_human_cell.json",
   "source": "results/kaggle_revision2/fix7c_lge_human_cell.json",
-  "description": "Fix 7c: LGE scars, human atrial cell, 10 atria. Designed after the earlier results on the same atrium; see the script docstring for the exact test.",
+  "description": "SUPERSEDED, DO NOT USE: run on the unrefined mesh where healthy tissue did not activate every node. Replaced by revision2b_lge_human_cell. Fix 7c: LGE scars, human atrial cell, 10 atria. Designed after the earlier results on the same atrium; see the script docstring for the exact test.",
   "numbers": {
    "fix7c_atria": 10,
    "fix7c_atria_above_2p2ms_b0.05": 2,
@@ -5339,6 +5339,968 @@
    "fix7c_max_remote_ms_b0.7": 88.83489227294922,
    "fix7c_atria_b01_fully_active": 0,
    "fix7c_max_remote_ms_b0.1_fully_active": null
+  }
+ },
+ "revision2b_probe_scaling": {
+  "status": "exploratory",
+  "source_file": "results/kaggle_revision2b/revision2b_numbers.json",
+  "source": "results/kaggle_revision2b/revision2b_numbers.json",
+  "description": "Revision 2b fix 2: probes for 95% worst-case power up to 8,000, three tests, 200 draws. Designed after the earlier results on the same atrium. Raw results: results/kaggle_revision2b/fix2_probe_scaling_8000.json.",
+  "numbers": {
+   "fix2_m95_omnibus_remote_t2.2ms_pos0mm": {
+    "value": 1500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t2.2ms_pos0mm": {
+    "value": 100,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t2.2ms_pos0mm": {
+    "value": 150,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t2.2ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t2.2ms_pos2mm": {
+    "value": 750,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t2.2ms_pos2mm": {
+    "value": 1500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t2.2ms_pos5mm": {
+    "value": 4000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t2.2ms_pos5mm": {
+    "value": 6000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t4.4ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t4.4ms_pos0mm": {
+    "value": 300,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t4.4ms_pos0mm": {
+    "value": 750,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t4.4ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t4.4ms_pos2mm": {
+    "value": 1000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t4.4ms_pos2mm": {
+    "value": 2000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t4.4ms_pos5mm": {
+    "value": 4000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t4.4ms_pos5mm": {
+    "value": 8000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t8.7ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t8.7ms_pos0mm": {
+    "value": 1500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t8.7ms_pos0mm": {
+    "value": 3000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t8.7ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t8.7ms_pos2mm": {
+    "value": 2000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t8.7ms_pos2mm": {
+    "value": 4000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_remote_t8.7ms_pos5mm": {
+    "value": 6000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 8000 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t2.2ms_pos0mm": {
+    "value": 200,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t2.2ms_pos0mm": {
+    "value": 30,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos0mm": {
+    "value": 500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t2.2ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t2.2ms_pos2mm": {
+    "value": 500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t4.4ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t4.4ms_pos0mm": {
+    "value": 150,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t4.4ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t4.4ms_pos2mm": {
+    "value": 500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t8.7ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t8.7ms_pos0mm": {
+    "value": 500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t8.7ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t8.7ms_pos2mm": {
+    "value": 1000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_near_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_remote_near_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_near_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 1303 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t2.2ms_pos0mm": {
+    "value": 3000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t2.2ms_pos0mm": {
+    "value": 150,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos0mm": {
+    "value": 200,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t2.2ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t2.2ms_pos2mm": {
+    "value": 1000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos2mm": {
+    "value": 1500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t2.2ms_pos5mm": {
+    "value": 4000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t2.2ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t4.4ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t4.4ms_pos0mm": {
+    "value": 500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos0mm": {
+    "value": 750,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t4.4ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t4.4ms_pos2mm": {
+    "value": 1500,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos2mm": {
+    "value": 2000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t4.4ms_pos5mm": {
+    "value": 6000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t4.4ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t8.7ms_pos0mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t8.7ms_pos0mm": {
+    "value": 2000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos0mm": {
+    "value": 3000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t8.7ms_pos2mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t8.7ms_pos2mm": {
+    "value": 3000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos2mm": {
+    "value": 6000,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_omnibus_remote_far_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_remote_far_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   },
+   "fix2_m95_optimal_shared_error_remote_far_t8.7ms_pos5mm": {
+    "value": null,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix2_probe_scaling_8000.json",
+    "note": "None = not reached by 6870 probes"
+   }
+  }
+ },
+ "revision2b_lge_aliev_panfilov": {
+  "status": "exploratory",
+  "source_file": "results/kaggle_revision2b/revision2b_numbers.json",
+  "source": "results/kaggle_revision2b/revision2b_numbers.json",
+  "description": "Revision 2b fix 7b: LGE scars, Aliev-Panfilov, 10 atria, three classes (region missing / timing > 2.2 ms / hidden). Exploratory. Raw results: results/kaggle_revision2b/fix7b_lge_scar.json.",
+  "numbers": {
+   "fix7b_b0.05_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.05 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.05_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.05 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.05_hidden": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.05 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.1_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.1 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.1_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.1 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.1_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.1 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.4_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.4 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.4_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.4 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.4_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.4 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.7_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.7 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.7_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.7 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7b_b0.7_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "valid atria where block vs b = 0.7 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7b_valid_atria": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7b_lge_scar.json",
+    "note": "healthy tissue activates every node"
+   }
+  }
+ },
+ "revision2b_lge_human_cell": {
+  "status": "exploratory",
+  "source_file": "results/kaggle_revision2b/revision2b_numbers.json",
+  "source": "results/kaggle_revision2b/revision2b_numbers.json",
+  "description": "Revision 2b fix 7c: LGE scars, human atrial cell on the once-refined mesh, 9 valid of 10 atria (3DA0T2V6 left out: healthy run left 271 nodes inactive). Replaces revision2_lge_human_cell. Exploratory. Raw results: results/kaggle_revision2b/fix7c_lge_human_cell.json.",
+  "numbers": {
+   "fix7c_b0.05_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.05 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.05_timing": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.05 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.05_hidden": {
+    "value": 9,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.05 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.1_region": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.1 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.1_timing": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.1 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.1_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.1 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.4_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.4 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.4_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.4 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.4_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.4 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.7_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.7 is: region missing; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.7_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.7 is: timing > 2.2 ms; region = at least 20 remote nodes"
+   },
+   "fix7c_b0.7_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "valid atria where block vs b = 0.7 is: hidden; region = at least 20 remote nodes"
+   },
+   "fix7c_valid_atria": {
+    "value": 9,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix7c_lge_human_cell.json",
+    "note": "healthy tissue activates every node"
+   }
+  }
+ },
+ "revision2b_lesion_probe_lr": {
+  "status": "exploratory",
+  "source_file": "results/kaggle_revision2b/revision2b_numbers.json",
+  "source": "results/kaggle_revision2b/revision2b_numbers.json",
+  "description": "Revision 2b fix 8: lesion probe worst-case power, likelihood-ratio test on the saved electrograms. Replaces the goodness-of-fit numbers in revision2_lesion_probe. Exploratory. Raw results: results/kaggle_revision2b/fix8_lr.json.",
+  "numbers": {
+   "fix8lr_power_noise0.05_offset0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset2.0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset2.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset2.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset2.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset5.0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset5.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset5.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset5.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset10.0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset10.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset10.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.05_offset10.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset2.0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset2.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset2.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset2.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset5.0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset5.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset5.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset5.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset10.0mm_probes1": {
+    "value": 0.958,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset10.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset10.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.1_offset10.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset0mm_probes1": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset2.0mm_probes1": {
+    "value": 0.987,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset2.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset2.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset2.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset5.0mm_probes1": {
+    "value": 0.83,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset5.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset5.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset5.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset10.0mm_probes1": {
+    "value": 0.5265,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset10.0mm_probes3": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset10.0mm_probes5": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   },
+   "fix8lr_power_noise0.2_offset10.0mm_probes10": {
+    "value": 1.0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b/fix8_lr.json",
+    "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   }
   }
  }
 }
