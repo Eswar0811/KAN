@@ -1,0 +1,2864 @@
+[
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.115,
+  "slow_called_block": 0.11625,
+  "gap_mean": 0.0012500000000000011,
+  "gap_max": 0.010000000000000009,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.92,
+    "slow": 0.93
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.1075,
+  "slow_called_block": 0.1075,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.86,
+    "slow": 0.86
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.12375,
+  "slow_called_block": 0.12375,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.99,
+    "slow": 0.99
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.125,
+  "slow_called_block": 0.125,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 1.0,
+    "slow": 1.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.125,
+  "slow_called_block": 0.125,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 1.0,
+    "slow": 1.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.125,
+  "slow_called_block": 0.125,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 1.0,
+    "slow": 1.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.35875,
+  "slow_called_block": 0.34625,
+  "gap_mean": 0.014999999999999998,
+  "gap_max": 0.05999999999999994,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.58,
+    "slow": 0.52
+   },
+   {
+    "seed": 2,
+    "block": 0.73,
+    "slow": 0.72
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.99,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.51,
+    "slow": 0.48
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.06,
+    "slow": 0.05
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.07375,
+  "slow_called_block": 0.07375000000000001,
+  "gap_mean": 0.0025000000000000005,
+  "gap_max": 0.010000000000000009,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.08,
+    "slow": 0.07
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.44,
+    "slow": 0.45
+   },
+   {
+    "seed": 5,
+    "block": 0.07,
+    "slow": 0.07
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.42375,
+  "slow_called_block": 0.39375,
+  "gap_mean": 0.029999999999999978,
+  "gap_max": 0.09999999999999998,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.74,
+    "slow": 0.64
+   },
+   {
+    "seed": 2,
+    "block": 0.94,
+    "slow": 0.9
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.62,
+    "slow": 0.56
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.09,
+    "slow": 0.05
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.39125,
+  "slow_called_block": 0.355,
+  "gap_mean": 0.036250000000000004,
+  "gap_max": 0.10999999999999999,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.58,
+    "slow": 0.47
+   },
+   {
+    "seed": 2,
+    "block": 0.93,
+    "slow": 0.86
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.6,
+    "slow": 0.5
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.02,
+    "slow": 0.01
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.455,
+  "slow_called_block": 0.4325,
+  "gap_mean": 0.022500000000000006,
+  "gap_max": 0.12,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.87,
+    "slow": 0.75
+   },
+   {
+    "seed": 2,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.77,
+    "slow": 0.71
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.4575,
+  "slow_called_block": 0.4275,
+  "gap_mean": 0.03,
+  "gap_max": 0.12,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.9,
+    "slow": 0.79
+   },
+   {
+    "seed": 2,
+    "block": 1.0,
+    "slow": 0.99
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.76,
+    "slow": 0.64
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.00375,
+  "slow_called_block": 0.005,
+  "gap_mean": 0.0012499999999999998,
+  "gap_max": 0.009999999999999998,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.02,
+    "slow": 0.03
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.01,
+    "slow": 0.01
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0,
+  "slow_called_block": 0.0,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.16,
+  "slow_called_block": 0.17375000000000002,
+  "gap_mean": 0.013750000000000002,
+  "gap_max": 0.06,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.45,
+    "slow": 0.51
+   },
+   {
+    "seed": 2,
+    "block": 0.22,
+    "slow": 0.23
+   },
+   {
+    "seed": 3,
+    "block": 0.38,
+    "slow": 0.39
+   },
+   {
+    "seed": 4,
+    "block": 0.05,
+    "slow": 0.05
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.18,
+    "slow": 0.21
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0175,
+  "slow_called_block": 0.0175,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.1,
+    "slow": 0.1
+   },
+   {
+    "seed": 2,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 3,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.02,
+    "slow": 0.02
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.37875,
+  "slow_called_block": 0.41125,
+  "gap_mean": 0.035,
+  "gap_max": 0.14,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.99,
+    "slow": 1.0
+   },
+   {
+    "seed": 2,
+    "block": 0.64,
+    "slow": 0.78
+   },
+   {
+    "seed": 3,
+    "block": 0.96,
+    "slow": 0.95
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.06,
+    "slow": 0.09
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.38,
+    "slow": 0.47
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 15,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.28125,
+  "slow_called_block": 0.315,
+  "gap_mean": 0.033749999999999995,
+  "gap_max": 0.09999999999999998,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.84,
+    "slow": 0.94
+   },
+   {
+    "seed": 2,
+    "block": 0.29,
+    "slow": 0.36
+   },
+   {
+    "seed": 3,
+    "block": 0.91,
+    "slow": 0.91
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.01
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.21,
+    "slow": 0.3
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.105,
+  "slow_called_block": 0.10375,
+  "gap_mean": 0.0012500000000000011,
+  "gap_max": 0.010000000000000009,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.84,
+    "slow": 0.83
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.08875,
+  "slow_called_block": 0.08625,
+  "gap_mean": 0.0025000000000000022,
+  "gap_max": 0.020000000000000018,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.71,
+    "slow": 0.69
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.11625,
+  "slow_called_block": 0.11375,
+  "gap_mean": 0.0025000000000000022,
+  "gap_max": 0.020000000000000018,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.93,
+    "slow": 0.91
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.11125,
+  "slow_called_block": 0.10875,
+  "gap_mean": 0.0025000000000000022,
+  "gap_max": 0.020000000000000018,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.89,
+    "slow": 0.87
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.125,
+  "slow_called_block": 0.125,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 1.0,
+    "slow": 1.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.125,
+  "slow_called_block": 0.125,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 1.0,
+    "slow": 1.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.35625,
+  "slow_called_block": 0.33,
+  "gap_mean": 0.026249999999999996,
+  "gap_max": 0.08999999999999997,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.59,
+    "slow": 0.5
+   },
+   {
+    "seed": 2,
+    "block": 0.57,
+    "slow": 0.51
+   },
+   {
+    "seed": 3,
+    "block": 0.04,
+    "slow": 0.03
+   },
+   {
+    "seed": 4,
+    "block": 0.98,
+    "slow": 0.98
+   },
+   {
+    "seed": 5,
+    "block": 0.67,
+    "slow": 0.62
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.07875,
+  "slow_called_block": 0.07625,
+  "gap_mean": 0.005,
+  "gap_max": 0.01999999999999999,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.1,
+    "slow": 0.1
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.01,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.36,
+    "slow": 0.37
+   },
+   {
+    "seed": 5,
+    "block": 0.16,
+    "slow": 0.14
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.42375,
+  "slow_called_block": 0.39625,
+  "gap_mean": 0.027500000000000024,
+  "gap_max": 0.10000000000000009,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.79,
+    "slow": 0.69
+   },
+   {
+    "seed": 2,
+    "block": 0.8,
+    "slow": 0.72
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.8,
+    "slow": 0.76
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.38875,
+  "slow_called_block": 0.355,
+  "gap_mean": 0.03375,
+  "gap_max": 0.10999999999999999,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.6,
+    "slow": 0.52
+   },
+   {
+    "seed": 2,
+    "block": 0.72,
+    "slow": 0.61
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.79,
+    "slow": 0.71
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.48125,
+  "slow_called_block": 0.45875,
+  "gap_mean": 0.022499999999999992,
+  "gap_max": 0.09000000000000008,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.91,
+    "slow": 0.82
+   },
+   {
+    "seed": 2,
+    "block": 0.98,
+    "slow": 0.93
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.96,
+    "slow": 0.92
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.48,
+  "slow_called_block": 0.46375,
+  "gap_mean": 0.01625,
+  "gap_max": 0.06000000000000005,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.89,
+    "slow": 0.83
+   },
+   {
+    "seed": 2,
+    "block": 0.97,
+    "slow": 0.92
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.98,
+    "slow": 0.96
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.00375,
+  "slow_called_block": 0.00375,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.02,
+    "slow": 0.02
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.01,
+    "slow": 0.01
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0,
+  "slow_called_block": 0.0,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.14125000000000001,
+  "slow_called_block": 0.16,
+  "gap_mean": 0.018749999999999996,
+  "gap_max": 0.08000000000000002,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.32,
+    "slow": 0.4
+   },
+   {
+    "seed": 2,
+    "block": 0.23,
+    "slow": 0.26
+   },
+   {
+    "seed": 3,
+    "block": 0.34,
+    "slow": 0.36
+   },
+   {
+    "seed": 4,
+    "block": 0.05,
+    "slow": 0.05
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.19,
+    "slow": 0.21
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.018750000000000003,
+  "slow_called_block": 0.018750000000000003,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.07,
+    "slow": 0.07
+   },
+   {
+    "seed": 2,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 3,
+    "block": 0.02,
+    "slow": 0.02
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.05,
+    "slow": 0.05
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.3825,
+  "slow_called_block": 0.41625,
+  "gap_mean": 0.03375,
+  "gap_max": 0.12,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.94,
+    "slow": 0.97
+   },
+   {
+    "seed": 2,
+    "block": 0.66,
+    "slow": 0.78
+   },
+   {
+    "seed": 3,
+    "block": 0.91,
+    "slow": 0.92
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.06,
+    "slow": 0.06
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.49,
+    "slow": 0.6
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 10,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.26875,
+  "slow_called_block": 0.305,
+  "gap_mean": 0.03624999999999999,
+  "gap_max": 0.10000000000000003,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.68,
+    "slow": 0.76
+   },
+   {
+    "seed": 2,
+    "block": 0.37,
+    "slow": 0.43
+   },
+   {
+    "seed": 3,
+    "block": 0.8,
+    "slow": 0.84
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.01
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.3,
+    "slow": 0.4
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.04375,
+  "slow_called_block": 0.034999999999999996,
+  "gap_mean": 0.00875,
+  "gap_max": 0.07,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.04,
+    "slow": 0.04
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.31,
+    "slow": 0.24
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.02125,
+  "slow_called_block": 0.01875,
+  "gap_mean": 0.0025000000000000014,
+  "gap_max": 0.010000000000000009,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.01,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.16,
+    "slow": 0.15
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.025,
+  "slow_called_block": 0.01875,
+  "gap_mean": 0.006250000000000002,
+  "gap_max": 0.05000000000000002,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.2,
+    "slow": 0.15
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0175,
+  "slow_called_block": 0.00875,
+  "gap_mean": 0.00875,
+  "gap_max": 0.07,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.14,
+    "slow": 0.07
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.00875,
+  "slow_called_block": 0.00375,
+  "gap_mean": 0.005000000000000001,
+  "gap_max": 0.04000000000000001,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.07,
+    "slow": 0.03
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 0,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0075,
+  "slow_called_block": 0.00125,
+  "gap_mean": 0.0062499999999999995,
+  "gap_max": 0.049999999999999996,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.06,
+    "slow": 0.01
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.3275,
+  "slow_called_block": 0.3125,
+  "gap_mean": 0.014999999999999979,
+  "gap_max": 0.03999999999999998,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.5,
+    "slow": 0.48
+   },
+   {
+    "seed": 2,
+    "block": 0.37,
+    "slow": 0.36
+   },
+   {
+    "seed": 3,
+    "block": 0.21,
+    "slow": 0.17
+   },
+   {
+    "seed": 4,
+    "block": 0.83,
+    "slow": 0.81
+   },
+   {
+    "seed": 5,
+    "block": 0.71,
+    "slow": 0.68
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.08,
+  "slow_called_block": 0.07250000000000001,
+  "gap_mean": 0.007499999999999998,
+  "gap_max": 0.03,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.11,
+    "slow": 0.1
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.12,
+    "slow": 0.1
+   },
+   {
+    "seed": 4,
+    "block": 0.17,
+    "slow": 0.17
+   },
+   {
+    "seed": 5,
+    "block": 0.24,
+    "slow": 0.21
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.385,
+  "slow_called_block": 0.3475,
+  "gap_mean": 0.03750000000000002,
+  "gap_max": 0.11000000000000004,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.76,
+    "slow": 0.7
+   },
+   {
+    "seed": 2,
+    "block": 0.46,
+    "slow": 0.35
+   },
+   {
+    "seed": 3,
+    "block": 0.12,
+    "slow": 0.07
+   },
+   {
+    "seed": 4,
+    "block": 0.93,
+    "slow": 0.9
+   },
+   {
+    "seed": 5,
+    "block": 0.81,
+    "slow": 0.76
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.33249999999999996,
+  "slow_called_block": 0.3025,
+  "gap_mean": 0.029999999999999975,
+  "gap_max": 0.1,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.57,
+    "slow": 0.52
+   },
+   {
+    "seed": 2,
+    "block": 0.26,
+    "slow": 0.16
+   },
+   {
+    "seed": 3,
+    "block": 0.02,
+    "slow": 0.02
+   },
+   {
+    "seed": 4,
+    "block": 0.96,
+    "slow": 0.93
+   },
+   {
+    "seed": 5,
+    "block": 0.85,
+    "slow": 0.79
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.41625,
+  "slow_called_block": 0.37375,
+  "gap_mean": 0.0425,
+  "gap_max": 0.19,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.88,
+    "slow": 0.77
+   },
+   {
+    "seed": 2,
+    "block": 0.45,
+    "slow": 0.26
+   },
+   {
+    "seed": 3,
+    "block": 0.01,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 0.99,
+    "slow": 0.96
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 10,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.4225,
+  "slow_called_block": 0.39,
+  "gap_mean": 0.03250000000000001,
+  "gap_max": 0.2,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.87,
+    "slow": 0.82
+   },
+   {
+    "seed": 2,
+    "block": 0.5,
+    "slow": 0.3
+   },
+   {
+    "seed": 3,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 4,
+    "block": 1.0,
+    "slow": 1.0
+   },
+   {
+    "seed": 5,
+    "block": 1.0,
+    "slow": 0.99
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.00375,
+  "slow_called_block": 0.00375,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.02,
+    "slow": 0.02
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.01,
+    "slow": 0.01
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 300,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.0,
+  "slow_called_block": 0.0,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 2,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 3,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.0,
+    "slow": 0.0
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.12625,
+  "slow_called_block": 0.135,
+  "gap_mean": 0.011249999999999993,
+  "gap_max": 0.03999999999999998,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.17,
+    "slow": 0.18
+   },
+   {
+    "seed": 2,
+    "block": 0.27,
+    "slow": 0.3
+   },
+   {
+    "seed": 3,
+    "block": 0.24,
+    "slow": 0.24
+   },
+   {
+    "seed": 4,
+    "block": 0.07,
+    "slow": 0.06
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.26,
+    "slow": 0.3
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 1000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.01625,
+  "slow_called_block": 0.01625,
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.04,
+    "slow": 0.04
+   },
+   {
+    "seed": 2,
+    "block": 0.02,
+    "slow": 0.02
+   },
+   {
+    "seed": 3,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 6,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.06,
+    "slow": 0.06
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": false,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.36375,
+  "slow_called_block": 0.405,
+  "gap_mean": 0.046250000000000006,
+  "gap_max": 0.15000000000000002,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.73,
+    "slow": 0.79
+   },
+   {
+    "seed": 2,
+    "block": 0.65,
+    "slow": 0.8
+   },
+   {
+    "seed": 3,
+    "block": 0.61,
+    "slow": 0.65
+   },
+   {
+    "seed": 4,
+    "block": 0.02,
+    "slow": 0.03
+   },
+   {
+    "seed": 5,
+    "block": 0.1,
+    "slow": 0.12
+   },
+   {
+    "seed": 6,
+    "block": 0.05,
+    "slow": 0.03
+   },
+   {
+    "seed": 7,
+    "block": 0.75,
+    "slow": 0.82
+   }
+  ]
+ },
+ {
+  "fibre_sd_deg": 5,
+  "correction_fields": 40,
+  "probes": 3000,
+  "mismatch_aware": true,
+  "n_fibre_fields": 8,
+  "block_called_block": 0.2175,
+  "slow_called_block": 0.25,
+  "gap_mean": 0.035,
+  "gap_max": 0.09000000000000002,
+  "per_field": [
+   {
+    "seed": 0,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 1,
+    "block": 0.35,
+    "slow": 0.43
+   },
+   {
+    "seed": 2,
+    "block": 0.4,
+    "slow": 0.47
+   },
+   {
+    "seed": 3,
+    "block": 0.35,
+    "slow": 0.44
+   },
+   {
+    "seed": 4,
+    "block": 0.0,
+    "slow": 0.0
+   },
+   {
+    "seed": 5,
+    "block": 0.01,
+    "slow": 0.01
+   },
+   {
+    "seed": 6,
+    "block": 0.01,
+    "slow": 0.0
+   },
+   {
+    "seed": 7,
+    "block": 0.62,
+    "slow": 0.65
+   }
+  ]
+ }
+]

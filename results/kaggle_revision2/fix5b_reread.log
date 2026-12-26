@@ -1,0 +1,10 @@
+wrote /kaggle/working/rev_out/fix5b_discrimination.json
+sd 15 K  0: block->block 0.12  slow->block 0.12  gap 0.00 (max 0.00)
+sd 15 K 10: block->block 0.42  slow->block 0.39  gap 0.03 (max 0.10)
+sd 15 K 40: block->block 0.16  slow->block 0.17  gap 0.01 (max 0.06)
+sd 10 K  0: block->block 0.12  slow->block 0.11  gap 0.00 (max 0.02)
+sd 10 K 10: block->block 0.42  slow->block 0.40  gap 0.03 (max 0.10)
+sd 10 K 40: block->block 0.14  slow->block 0.16  gap 0.02 (max 0.08)
+sd  5 K  0: block->block 0.03  slow->block 0.02  gap 0.01 (max 0.05)
+sd  5 K 10: block->block 0.39  slow->block 0.35  gap 0.04 (max 0.11)
+sd  5 K 40: block->block 0.13  slow->block 0.14  gap 0.01 (max 0.04)
