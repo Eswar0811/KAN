@@ -124,43 +124,68 @@ CM = P["revision_clinical_maps"]
 cm = CM["maps"]
 
 
-# ---- Revision 2 (exploratory) values; computed from results/kaggle_revision2 and the revision2_* sections
-R2 = {k: P[k]["numbers"] for k in ("revision2_probe_scaling", "revision2_fix5b_reread", "revision2_lesion_probe")}
-_n2, _n5, _n8 = R2["revision2_probe_scaling"], R2["revision2_fix5b_reread"], R2["revision2_lesion_probe"]
+# ---- Revision 2 / 2b (exploratory) values; Revision 2b replaces the fix 2, 7b, 7c and 8 numbers of Revision 2
+def _v(d, k):
+    x = d[k]
+    return x["value"] if isinstance(x, dict) else x
+
+
+_n2 = P["revision2b_probe_scaling"]["numbers"]
+_n5 = P["revision2_fix5b_reread"]["numbers"]
+_n8 = P["revision2b_lesion_probe_lr"]["numbers"]
+_nb, _nc = P["revision2b_lge_aliev_panfilov"]["numbers"], P["revision2b_lge_human_cell"]["numbers"]
 
 
 def _m95(kind, pos):
-    v = _n2[f"fix2_m95_{kind}_remote_t2.2ms_pos{pos}mm"]
-    return thin(v) if v else "more than 3\\,000"
+    v = _v(_n2, f"fix2_m95_{kind}_remote_t2.2ms_pos{pos}mm")
+    return thin(v) if v else "more than 8\\,000"
 
 
-assert _n2["fix2_m95_omnibus_remote_t2.2ms_pos2mm"] is None and all(_n2[f"fix2_m95_{k}_remote_t2.2ms_pos5mm"] is None for k in ("omnibus", "optimal", "optimal_shared_error")), "probe-scaling wording no longer holds"
-assert _n2["fix2_m95_omnibus_remote_t2.2ms_pos0mm"] and _n2["fix2_m95_optimal_remote_t2.2ms_pos2mm"], "probe-scaling wording no longer holds"
+# values below 3,000 probes must equal the Revision 2 values (guide 2b, check 4)
+assert [_v(_n2, f"fix2_m95_{k}_remote_t2.2ms_pos0mm") for k in ("omnibus", "optimal", "optimal_shared_error")] == [1500, 100, 150], "fix 2 no longer reproduces Revision 2"
+assert _v(_n2, "fix2_m95_omnibus_remote_t2.2ms_pos2mm") is None and _v(_n2, "fix2_m95_optimal_remote_t2.2ms_pos2mm") == 750 and _v(_n2, "fix2_m95_optimal_shared_error_remote_t2.2ms_pos2mm") == 1500
+assert _v(_n2, "fix2_m95_omnibus_remote_t2.2ms_pos5mm") is None and _v(_n2, "fix2_m95_optimal_remote_t2.2ms_pos5mm"), "probe-scaling wording no longer holds"
 _gap = max(v for k, v in _n5.items() if k.startswith("fix5b_gap_mean_"))
 assert _gap <= 0.05 + 1e-9, "the flexible twin now separates block from slow tissue; the wording must change"
 
 
 def _l(noise, off, m=1):
-    return f"{_n8[f'fix8_power_noise{noise}_offset{off}mm_probes{m}']:.2f}"
+    o = "0" if off == 0 else f"{off}.0"
+    return f"{_v(_n8, f'fix8lr_power_noise{noise}_offset{o}mm_probes{m}'):.2f}"
 
 
-def _lge(name):
-    d = json.loads((ROOT / f"results/kaggle_revision2/{name}.json").read_text())
-    rows = d if isinstance(d, list) else d["rows"]
-    comp = []
-    for q in rows:
-        v = q["remote_ms"].get("0.4"); os_ = (q.get("remote_one_sided") or {}).get("0.4")
-        if v is not None and os_ is not None and os_ <= 0.10 * q["remote_nodes"]:
-            comp.append(q)
-    return rows, comp
+assert _l("0.2", 10, 3) == "1.00" and float(_l("0.1", 10)) >= 0.95 and float(_l("0.2", 10)) < 0.6, "lesion-probe wording no longer holds"
 
 
-_b_rows, _b = _lge("fix7b_lge_scar")
-_c_rows, _c = _lge("fix7c_lge_human_cell")
-assert len(_b_rows) == len(_c_rows) == 10, "the text says ten atria"
+def _rows(name):
+    d = json.loads((ROOT / f"results/kaggle_revision2b/{name}.json").read_text())
+    return d if isinstance(d, list) else d["rows"]
+
+
+_b_rows, _c_rows = _rows("fix7b_lge_scar"), _rows("fix7c_lge_human_cell")
+assert len(_b_rows) == len(_c_rows) == 10 and _v(_nb, "fix7b_valid_atria") == 10, "the text says ten atria"
+_c_bad = [q for q in _c_rows if q["healthy_inactive"] > 0]
+assert len(_c_bad) == 1 and _v(_nc, "fix7c_valid_atria") == 9, "the text names one invalid human-cell atrium"
 _sh = [100 * q["scar_share_of_wall"] for q in _b_rows]
-_ab = lambda rows, k: sum(q["remote_ms"][k] > 2.2 for q in rows)
-assert 0 < _ab(_b, "0.4") < len(_b) and 0 < _ab(_c, "0.4") < len(_c), "the LGE wording ('most atria, not all') no longer holds"
+_cls = lambda n, tag, b: tuple(_v(n, f"{tag}_b{b}_{c}") for c in ("region", "timing", "hidden"))
+for _n, _t, _k in ((_nb, "fix7b", 10), (_nc, "fix7c", 9)):
+    assert all(sum(_cls(_n, _t, b)) == _k for b in ("0.05", "0.4")), "class counts do not add up"
+assert _cls(_nb, "fix7b", "0.4")[2] > 0 and _cls(_nc, "fix7c", "0.4")[2] > 0 and _cls(_nc, "fix7c", "0.05")[2] == 9, "the LGE wording no longer holds"
+# the atria where a region is missing are the ones with the largest scars (the text says so)
+_rm = [q for q in _b_rows if q["remote_region_missed"]["0.4"] >= 20]
+_rm_ids = {q["case"] for q in _rm}
+_big = {q["case"] for q in sorted(_b_rows, key=lambda q: -q["scar_share_of_wall"])[: len(_rm)]}
+assert len(_rm) == _cls(_nb, "fix7b", "0.4")[0] and _rm_ids == _big, "region-missing atria are no longer the largest scars"
+_rm_sh = [100 * q["scar_share_of_wall"] for q in _rm]
+
+
+def _lgev(pref, n, tag):
+    out = {}
+    for b, key in (("0.05", "005"), ("0.4", "04")):
+        r, t, h = _cls(n, tag, b)
+        out.update({f"LGE_{pref}_R{key}": str(r), f"LGE_{pref}_T{key}": str(t), f"LGE_{pref}_H{key}": str(h), f"LGE_{pref}_D{key}": str(r + t)})
+    return out
+
 
 # facts the Results text relies on (the build stops if a later rerun breaks them)
 assert MC["remote_pct_max_b_le_04"] < 1.0 and MC["remote_pct_min_b07"] > 1.0, "mesh-convergence wording no longer holds"
@@ -180,14 +205,14 @@ def clin_rows():
 ABSTRACT = (
     "Cardiac digital twins are often checked by how well they satisfy the governing equation. We asked whether this check confirms a conduction block "
     "when conductivity is unobserved, and what measurements are needed. We simulated conduction block on a plane and in a "
-    "fibre-resolved left atrium. Neural twins were compared with alternative twins reporting healthy or slowly conducting scar, "
-    "and we tested remote activation times and lesion electrograms. "
+    "fibre-resolved left atrium. Neural twins were compared with alternative twins reporting healthy or slow scar, "
+    "and tested remote activation times and lesion electrograms. "
     f"On the plane, the adjusted alternative twin had a lower residual contrast than the reference twin ({ci(pl['K_own_adjusted'])} against {ci(pl['K_own_reference'])}) "
-    f"and no seed showed block. On the atrium the healthy alternative activated all {A['inactive_scar_nodes_true']} inactive scar nodes, and remote recordings rejected it. "
-    f"A twin reporting 0.4 of healthy conductivity differed from the true map by {MC['remote_pct_b04_min']:.2f} to {MC['remote_pct_b04_max']:.2f}\\% of the healthy total activation time. "
-    f"Over 300 activation-time probes were needed to reject held-out slow-conduction twins with 95\\% power at 1\\% timing error, "
-    "whereas one accurately placed lesion amplitude probe sufficed in simulation. On image-derived scars in ten atria, remote timing "
-    "separated moderately slow but rarely near-block twins (exploratory). A low residual does not confirm a block, nor do remote recordings "
+    f"and no seed showed block. On the atrium the healthy alternative activated {A['inactive_scar_nodes_true']} inactive scar nodes, and remote recordings rejected it. "
+    f"A twin at 0.4 of healthy conductivity differed from the true map by {MC['remote_pct_b04_min']:.2f} to {MC['remote_pct_b04_max']:.2f}\\% of the healthy total activation time. "
+    f"Over 300 probes were needed to reject held-out slow-conduction twins with 95\\% power at 1\\% timing error, "
+    "whereas one accurately placed lesion probe sufficed in simulation. On ten image-derived scars, remote timing "
+    "separated moderately slow twins from block, but not near-block twins with the human cell (exploratory). A low residual does not confirm a block, nor do remote recordings "
     "when slow conduction is possible; confirmation needs a lesion recording."
 )
 abs_words = len(re.sub(r"\\%", "%", ABSTRACT).split())
@@ -280,13 +305,15 @@ V = {
     "F9_ROWS": clin_rows(),
     "R2_OPT0": _m95("optimal", 0), "R2_SH0": _m95("optimal_shared_error", 0), "R2_OMN0": _m95("omnibus", 0),
     "R2_OPT2": _m95("optimal", 2), "R2_SH2": _m95("optimal_shared_error", 2),
+    "R2_OPT5": _m95("optimal", 5), "R2_SH5": _m95("optimal_shared_error", 5),
     "R2_BB": f"{100 * _n5['fix5b_block_called_block_sd15_K10_n1000']:.0f}", "R2_SB": f"{100 * _n5['fix5b_slow_called_block_sd15_K10_n1000']:.0f}", "R2_GAPMAX": f(_gap, 2),
     **{f"R2_L{nz}_{o}": _l(nzk, o) for nz, nzk in (("05", "0.05"), ("10", "0.1"), ("20", "0.2")) for o in (0, 2, 5, 10)},
-    "R2_L20_5_10": _l("0.2", 5, 10), "R2_L20_10_10": _l("0.2", 10, 10),
+    "R2_L20_10_3": _l("0.2", 10, 3),
     "LGE_SHMIN": f"{min(_sh):.0f}", "LGE_SHMAX": f"{max(_sh):.0f}", "LGE_NBIG": str(sum(x > 20 for x in _sh)),
     "LGE_ALIGN": f"{max(q['align_median_voxels'] for q in _b_rows):.2f}",
-    "LGE_B_N": str(len(_b)), "LGE_B_005": str(_ab(_b, "0.05")), "LGE_B_04": str(_ab(_b, "0.4")), "LGE_B_MAX": f"{max(q['remote_ms']['0.4'] for q in _b):.0f}", "LGE_B_BAD": str(10 - len(_b)),
-    "LGE_C_N": str(len(_c)), "LGE_C_005": str(_ab(_c, "0.05")), "LGE_C_04": str(_ab(_c, "0.4")), "LGE_C_BAD": str(10 - len(_c)),
+    "LGE_B_N": "10", "LGE_C_N": "9", **_lgev("B", _nb, "fix7b"), **_lgev("C", _nc, "fix7c"),
+    "LGE_RM_SHMIN": f"{min(_rm_sh):.0f}", "LGE_RM_SHMAX": f"{max(_rm_sh):.0f}", "LGE_RM_N": str(len(_rm)),
+    "LGE_C_BADCASE": _c_bad[0]["case"][:8], "LGE_C_BADN": str(_c_bad[0]["healthy_inactive"]),
     "FK_BLOCKED": thin(fk["blocked_cells"]), "FK_B02": f(fk["remote_rms_pct_of_true_total"]["0.2"], 3), "FK_B10": f(fk["remote_rms_pct_of_true_total"]["1.0"], 2),
 }
 

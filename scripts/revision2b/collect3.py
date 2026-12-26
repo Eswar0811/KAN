@@ -64,7 +64,7 @@ if r5:
     q = next(q for q in r5 if q["fibre_sd_deg"] == 15 and q["correction_fields"] == 10 and q["probes"] == 1000 and not q["mismatch_aware"])
     for f in q["per_field"]: ax[0].plot([0, 1], [f["block"], f["slow"]], "-o", color="0.6", lw=.8, ms=3)
     ax[0].plot([0, 1], [q["block_called_block"], q["slow_called_block"]], "-s", color="k", lw=2, label="mean of 8 fibre fields")
-    ax[0].set(xticks=[0, 1], xticklabels=["tissue blocked", "tissue slow"], xlim=(-.3, 1.3), ylim=(0, 1), ylabel='share called "block"', title="Verdict does not follow the tissue")
+    ax[0].set(xticks=[0, 1], xticklabels=["tissue blocked", "tissue slow"], xlim=(-.3, 1.3), ylim=(0, 1.3), yticks=[0, .2, .4, .6, .8, 1], ylabel='share called "block"', title="Flexible twin")
     ax[0].legend(loc="upper center")
 cols = {"region missing": "#0B5FA5", "timing > 2.2 ms": "#7FA7CF", "hidden": "#B35900"}; x = 0; ticks = []
 for nm in ("Aliev-Panfilov", "human atrial cell"):
@@ -75,11 +75,11 @@ for nm in ("Aliev-Panfilov", "human atrial cell"):
             v = counts[(nm, b)][k]; ax[1].bar(x, v, bottom=y0, color=c, hatch="//" if k == "hidden" else None, edgecolor="white", label=k if x == 0 else None); y0 += v
         ticks.append((x, f"b={b}\n{'AP' if nm.startswith('A') else 'human'}")); x += 1
     x += .5
-if ticks: ax[1].set(xticks=[t for t, _ in ticks], xticklabels=[l for _, l in ticks], ylabel="patient atria", title="Patient LGE scars: often seen remotely"); ax[1].legend(loc="upper left", bbox_to_anchor=(0, 1.02))
+if ticks: ax[1].set(xticks=[t for t, _ in ticks], xticklabels=[l for _, l in ticks], ylabel="patient atria", ylim=(0, 15), yticks=[0, 2, 4, 6, 8, 10], title="Image-derived scars"); ax[1].legend(loc="upper center")
 if r8l:
     for m, st in ((1, "-"), (10, "--")):
         p = sorted((q["offset_mm"], q["worst_power"]) for q in r8l if q["noise"] == (.1 if not QUICK else .05) and q["probes"] == m)
         ax[2].plot(*zip(*p), st, marker="o", ms=4, color="k", label=f"{m} probe{'s' if m > 1 else ''}")
     ax[2].axhline(.95, color="0.6", lw=.7, ls=":"); ax[2].set(xlabel="registration offset (mm)", ylabel="worst-case power", ylim=(-.03, 1.05), title="Lesion probe, 10% noise"); ax[2].legend(loc="lower left")
-for i, l in enumerate("abc"): ax[i].text(-.25, 1.08, l, transform=ax[i].transAxes, fontweight="bold", fontsize=10)
-fig.savefig(OUT / "revision2b_figure.png", dpi=400); print("wrote figure")
+for i, l in enumerate("abc"): ax[i].text(-.2, 1.06, l, transform=ax[i].transAxes, fontweight="bold", fontsize=10)
+fig.savefig(OUT / "revision2b_figure.png", dpi=400); fig.savefig(OUT / "revision_main_figure.pdf"); print("wrote figure")
