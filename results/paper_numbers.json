@@ -5925,7 +5925,7 @@
   "status": "exploratory",
   "source_file": "results/kaggle_revision2b/revision2b_numbers.json",
   "source": "results/kaggle_revision2b/revision2b_numbers.json",
-  "description": "Revision 2b fix 7c: LGE scars, human atrial cell on the once-refined mesh, 9 valid of 10 atria (3DA0T2V6 left out: healthy run left 271 nodes inactive). Replaces revision2_lge_human_cell. Exploratory. Raw results: results/kaggle_revision2b/fix7c_lge_human_cell.json.",
+  "description": "SUPERSEDED by revision2b_t600 (350 ms limit left 3DA0T2V6 unfinished). Revision 2b fix 7c: LGE scars, human atrial cell on the once-refined mesh, 9 valid of 10 atria (3DA0T2V6 left out: healthy run left 271 nodes inactive). Replaces revision2_lge_human_cell. Exploratory. Raw results: results/kaggle_revision2b/fix7c_lge_human_cell.json.",
   "numbers": {
    "fix7c_b0.05_region": {
     "value": 0,
@@ -6300,6 +6300,414 @@
     "status": "exploratory",
     "source": "results/kaggle_revision2b/fix8_lr.json",
     "note": "likelihood ratio, worst case over b and direction, 5 % false alarms"
+   }
+  }
+ },
+ "revision2b_t600": {
+  "status": "exploratory",
+  "source_file": "results/kaggle_revision2b_t600/t600_numbers.json",
+  "source": "results/kaggle_revision2b_t600/t600_numbers.json",
+  "description": "Revision 2b follow-up: fix 7c human cell simulated for 600 ms (10 of 10 atria valid; replaces the 350 ms counts in revision2b_lge_human_cell) and fix 7b at scar thresholds k = 2.5 and 3 SD above the blood pool. Raw results: results/kaggle_revision2b_t600/fix7c_lge_human_cell_T600.json and fix7b_lge_scar_k.json. Exploratory.",
+  "numbers": {
+   "humancell_350ms_valid_atria": {
+    "value": 9,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.05_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.05_timing": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.05_hidden": {
+    "value": 9,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.1_region": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.1_timing": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.1_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.2_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.2_timing": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.2_hidden": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.4_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.4_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.4_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.7_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.7_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_350ms_b0.7_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_valid_atria": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.05_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.05_timing": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.05_hidden": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.1_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.1_timing": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.1_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.2_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.2_timing": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.2_hidden": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.4_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.4_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.4_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.7_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.7_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "humancell_600ms_b0.7_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_valid_atria": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.05_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.05_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.05_hidden": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.1_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.1_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.1_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.2_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.2_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.2_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.4_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.4_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.4_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.7_region": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.7_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2_b0.7_hidden": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_valid_atria": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.05_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.05_timing": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.05_hidden": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.1_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.1_timing": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.1_hidden": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.2_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.2_timing": {
+    "value": 7,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.2_hidden": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.4_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.4_timing": {
+    "value": 8,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.4_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.7_region": {
+    "value": 0,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.7_timing": {
+    "value": 8,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k2.5_b0.7_hidden": {
+    "value": 2,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_valid_atria": {
+    "value": 10,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.05_region": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.05_timing": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.05_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.1_region": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.1_timing": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.1_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.2_region": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.2_timing": {
+    "value": 3,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.2_hidden": {
+    "value": 6,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.4_region": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.4_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.4_hidden": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.7_region": {
+    "value": 1,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.7_timing": {
+    "value": 4,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
+   },
+   "AP_k3_b0.7_hidden": {
+    "value": 5,
+    "status": "exploratory",
+    "source": "results/kaggle_revision2b_t600/t600_numbers.json"
    }
   }
  }

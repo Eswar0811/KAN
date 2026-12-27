@@ -4,4 +4,6 @@ healthy tissue (06SR5R: 532 of 9,096 nodes never activate; refined: all activate
 tissue activated every node; rows where it did not are invalid."""
 from rev.lge_run import *
 REFINE = int(os.environ.get("REV_REFINE", 1))
-save("fix7c_lge_human_cell" + os.environ.get("REV_PART", ""), run(CRN, "CRN", refine=REFINE, T=350.0, dt=0.02, scale_D=0.2, units_ms=1.0))
+T = float(os.environ.get("REV_T", 350))                              # ms of simulated time; 350 in the first 2b run
+NAME = "fix7c_lge_human_cell" + (f"_T{T:g}" if "REV_T" in os.environ else "")
+save(NAME + os.environ.get("REV_PART", ""), run(CRN, "CRN", refine=REFINE, T=T, dt=0.02, scale_D=0.2, units_ms=1.0))

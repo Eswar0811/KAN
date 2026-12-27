@@ -133,7 +133,7 @@ def _v(d, k):
 _n2 = P["revision2b_probe_scaling"]["numbers"]
 _n5 = P["revision2_fix5b_reread"]["numbers"]
 _n8 = P["revision2b_lesion_probe_lr"]["numbers"]
-_nb, _nc = P["revision2b_lge_aliev_panfilov"]["numbers"], P["revision2b_lge_human_cell"]["numbers"]
+_nb, _t6 = P["revision2b_lge_aliev_panfilov"]["numbers"], P["revision2b_t600"]["numbers"]   # fix 7c at 600 ms, fix 7b at k = 2.5 and 3
 
 
 def _m95(kind, pos):
@@ -157,20 +157,22 @@ def _l(noise, off, m=1):
 assert _l("0.2", 10, 3) == "1.00" and float(_l("0.1", 10)) >= 0.95 and float(_l("0.2", 10)) < 0.6, "lesion-probe wording no longer holds"
 
 
-def _rows(name):
-    d = json.loads((ROOT / f"results/kaggle_revision2b/{name}.json").read_text())
+def _rows(name, folder="kaggle_revision2b"):
+    d = json.loads((ROOT / f"results/{folder}/{name}.json").read_text())
     return d if isinstance(d, list) else d["rows"]
 
 
-_b_rows, _c_rows = _rows("fix7b_lge_scar"), _rows("fix7c_lge_human_cell")
+_b_rows, _c_rows = _rows("fix7b_lge_scar"), _rows("fix7c_lge_human_cell_T600", "kaggle_revision2b_t600")
 assert len(_b_rows) == len(_c_rows) == 10 and _v(_nb, "fix7b_valid_atria") == 10, "the text says ten atria"
-_c_bad = [q for q in _c_rows if q["healthy_inactive"] > 0]
-assert len(_c_bad) == 1 and _v(_nc, "fix7c_valid_atria") == 9, "the text names one invalid human-cell atrium"
+assert all(q["healthy_all_active"] and max(q["remote_twin_missed"].values()) <= 5 for q in _c_rows) and _v(_t6, "humancell_600ms_valid_atria") == 10, "the text says all ten human-cell atria are valid at 600 ms"
+_c350 = next(q for q in _rows("fix7c_lge_human_cell") if q["healthy_inactive"] > 0)       # the atrium the 350 ms run left unfinished
+_c600 = next(q for q in _c_rows if q["case"] == _c350["case"])
 _sh = [100 * q["scar_share_of_wall"] for q in _b_rows]
 _cls = lambda n, tag, b: tuple(_v(n, f"{tag}_b{b}_{c}") for c in ("region", "timing", "hidden"))
-for _n, _t, _k in ((_nb, "fix7b", 10), (_nc, "fix7c", 9)):
+for _n, _t, _k in ((_nb, "fix7b", 10), (_t6, "humancell_600ms", 10), (_t6, "AP_k2.5", 10), (_t6, "AP_k3", 10)):
     assert all(sum(_cls(_n, _t, b)) == _k for b in ("0.05", "0.4")), "class counts do not add up"
-assert _cls(_nb, "fix7b", "0.4")[2] > 0 and _cls(_nc, "fix7c", "0.4")[2] > 0 and _cls(_nc, "fix7c", "0.05")[2] == 9, "the LGE wording no longer holds"
+assert _cls(_nb, "fix7b", "0.4")[2] > 0 and _cls(_t6, "humancell_600ms", "0.4")[2] > 0 and _cls(_t6, "humancell_600ms", "0.05") == (0, 0, 10), "the LGE wording no longer holds"
+assert _cls(_t6, "AP_k2.5", "0.4")[0] == 0 and _cls(_t6, "AP_k3", "0.4")[0] == 1, "the threshold-sensitivity wording no longer holds"
 # the atria where a region is missing are the ones with the largest scars (the text says so)
 _rm = [q for q in _b_rows if q["remote_region_missed"]["0.4"] >= 20]
 _rm_ids = {q["case"] for q in _rm}
@@ -311,9 +313,9 @@ V = {
     "R2_L20_10_3": _l("0.2", 10, 3),
     "LGE_SHMIN": f"{min(_sh):.0f}", "LGE_SHMAX": f"{max(_sh):.0f}", "LGE_NBIG": str(sum(x > 20 for x in _sh)),
     "LGE_ALIGN": f"{max(q['align_median_voxels'] for q in _b_rows):.2f}",
-    "LGE_B_N": "10", "LGE_C_N": "9", **_lgev("B", _nb, "fix7b"), **_lgev("C", _nc, "fix7c"),
+    "LGE_B_N": "10", "LGE_C_N": "10", "LGE_K_N": "10", **_lgev("B", _nb, "fix7b"), **_lgev("C", _t6, "humancell_600ms"), **_lgev("K25", _t6, "AP_k2.5"), **_lgev("K3", _t6, "AP_k3"),
     "LGE_RM_SHMIN": f"{min(_rm_sh):.0f}", "LGE_RM_SHMAX": f"{max(_rm_sh):.0f}", "LGE_RM_N": str(len(_rm)),
-    "LGE_C_BADCASE": _c_bad[0]["case"][:8], "LGE_C_BADN": str(_c_bad[0]["healthy_inactive"]),
+    "LGE_C_350CASE": _c350["case"][:8], "LGE_C_350MS": f"{_c600['healthy_total_ms']:.0f}",
     "FK_BLOCKED": thin(fk["blocked_cells"]), "FK_B02": f(fk["remote_rms_pct_of_true_total"]["0.2"], 3), "FK_B10": f(fk["remote_rms_pct_of_true_total"]["1.0"], 2),
 }
 

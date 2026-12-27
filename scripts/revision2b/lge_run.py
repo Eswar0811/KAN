@@ -13,6 +13,8 @@ def run(model, tag, refine, T, dt, scale_D, units_ms):
     sel = os.environ.get("REV_CASES")                                  # e.g. "0::2" to split the atria over two GPUs
     paths = patients()
     if sel: paths = paths[slice(*[int(x) if x else None for x in sel.split(":")])]
+    names = [x for x in os.environ.get("REV_CASE_NAMES", "").split(",") if x]   # e.g. "1D7CUD,3DA0T2": only atria whose name starts so
+    if names: paths = [p for p in paths if any(str(np.load(p)["case"]).startswith(x) for x in names)]
     rows = []
     for path in paths:
         case, pts, faces, D, stim = load_case(path)

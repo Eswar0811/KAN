@@ -1,0 +1,402 @@
+{
+ "humancell_350ms_valid_atria": {
+  "value": 9,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.05_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.05_timing": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.05_hidden": {
+  "value": 9,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.1_region": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.1_timing": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.1_hidden": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.2_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.2_timing": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.2_hidden": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.4_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.4_timing": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.4_hidden": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.7_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.7_timing": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_350ms_b0.7_hidden": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_valid_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.05_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.05_timing": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.05_hidden": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.1_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.1_timing": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.1_hidden": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.2_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.2_timing": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.2_hidden": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.4_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.4_timing": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.4_hidden": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.7_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.7_timing": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "humancell_600ms_b0.7_hidden": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_valid_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.05_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.05_timing": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.05_hidden": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.1_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.1_timing": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.1_hidden": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.2_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.2_timing": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.2_hidden": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.4_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.4_timing": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.4_hidden": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.7_region": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.7_timing": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2_b0.7_hidden": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_valid_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.05_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.05_timing": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.05_hidden": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.1_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.1_timing": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.1_hidden": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.2_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.2_timing": {
+  "value": 7,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.2_hidden": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.4_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.4_timing": {
+  "value": 8,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.4_hidden": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.7_region": {
+  "value": 0,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.7_timing": {
+  "value": 8,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k2.5_b0.7_hidden": {
+  "value": 2,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_valid_atria": {
+  "value": 10,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.05_region": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.05_timing": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.05_hidden": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.1_region": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.1_timing": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.1_hidden": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.2_region": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.2_timing": {
+  "value": 3,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.2_hidden": {
+  "value": 6,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.4_region": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.4_timing": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.4_hidden": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.7_region": {
+  "value": 1,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.7_timing": {
+  "value": 4,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ },
+ "AP_k3_b0.7_hidden": {
+  "value": 5,
+  "status": "exploratory",
+  "source": "results/kaggle_revision2b_t600/"
+ }
+}
