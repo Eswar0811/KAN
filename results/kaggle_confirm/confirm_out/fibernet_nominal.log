@@ -1,0 +1,4 @@
+  [fibernet block/healthy] 8843 nodes x 2 maps, 7750 steps, 4s on cuda
+  [nominal] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__nominal.npz
+have fibernet__nominal.npz

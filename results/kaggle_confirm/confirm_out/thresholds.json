@@ -1,0 +1,142 @@
+{
+ "single|amplitude|1": {
+  "block_above": 0.4792360054829734,
+  "conducting_below": -0.6013424256290142,
+  "misfit_max": 2.0165661299956406
+ },
+ "single|amplitude|3": {
+  "block_above": 0.24316667255692065,
+  "conducting_below": -0.3467085143534674,
+  "misfit_max": 1.6239309526300294
+ },
+ "single|amplitude|6": {
+  "block_above": 0.21127180862331538,
+  "conducting_below": -0.276629077770094,
+  "misfit_max": 1.3991994312396077
+ },
+ "single|amplitude|10": {
+  "block_above": 0.18400824702487015,
+  "conducting_below": -0.23031965365327645,
+  "misfit_max": 1.3121976224499448
+ },
+ "single|shape|1": {
+  "block_above": 0.11739207804203033,
+  "conducting_below": -0.399251252412796,
+  "misfit_max": 1.0
+ },
+ "single|shape|3": {
+  "block_above": 0.042941488325595856,
+  "conducting_below": -0.14685101807117462,
+  "misfit_max": 0.8746127486228943
+ },
+ "single|shape|6": {
+  "block_above": 0.03026171587407589,
+  "conducting_below": -0.11867181211709976,
+  "misfit_max": 0.7646772861480713
+ },
+ "single|shape|10": {
+  "block_above": 0.021097755059599876,
+  "conducting_below": -0.0947800949215889,
+  "misfit_max": 0.7086852192878723
+ },
+ "single|shape, any site|1": {
+  "block_above": 0.11633201688528061,
+  "conducting_below": -0.3175581693649292,
+  "misfit_max": 0.9999610781669617
+ },
+ "single|shape, any site|3": {
+  "block_above": 0.02436906471848488,
+  "conducting_below": -0.13073064386844635,
+  "misfit_max": 0.8072198629379272
+ },
+ "single|shape, any site|6": {
+  "block_above": 0.017620259895920753,
+  "conducting_below": -0.10070127993822098,
+  "misfit_max": 0.6873459219932556
+ },
+ "single|shape, any site|10": {
+  "block_above": 0.012765713967382908,
+  "conducting_below": -0.08642750233411789,
+  "misfit_max": 0.6326127648353577
+ },
+ "single|timing|100": {
+  "block_above": 1.0895154939678917,
+  "conducting_below": -14.050379949199986,
+  "misfit_max": 89.3144163258583
+ },
+ "single|timing|300": {
+  "block_above": 0.712060103646712,
+  "conducting_below": -9.56332005482711,
+  "misfit_max": 79.28727938228084
+ },
+ "ensemble|amplitude|1": {
+  "block_above": 0.43884582906449426,
+  "conducting_below": -0.6319339752883841,
+  "misfit_max": 1.966164129605229
+ },
+ "ensemble|amplitude|3": {
+  "block_above": 0.23249913941436814,
+  "conducting_below": -0.3400817817645582,
+  "misfit_max": 1.538636612181422
+ },
+ "ensemble|amplitude|6": {
+  "block_above": 0.20303466769980597,
+  "conducting_below": -0.26543326446179966,
+  "misfit_max": 1.3505312436932373
+ },
+ "ensemble|amplitude|10": {
+  "block_above": 0.17592876017908973,
+  "conducting_below": -0.2204192630883679,
+  "misfit_max": 1.2786052760953108
+ },
+ "ensemble|shape|1": {
+  "block_above": 0.10106878727674484,
+  "conducting_below": -0.3761584460735321,
+  "misfit_max": 0.9947206974029541
+ },
+ "ensemble|shape|3": {
+  "block_above": 0.037045832723379135,
+  "conducting_below": -0.12554457783699036,
+  "misfit_max": 0.8277871608734131
+ },
+ "ensemble|shape|6": {
+  "block_above": 0.02084105648100376,
+  "conducting_below": -0.09847816079854965,
+  "misfit_max": 0.7165773510932922
+ },
+ "ensemble|shape|10": {
+  "block_above": 0.010121398605406284,
+  "conducting_below": -0.07519679516553879,
+  "misfit_max": 0.6695976853370667
+ },
+ "ensemble|shape, any site|1": {
+  "block_above": 0.06856577098369598,
+  "conducting_below": -0.292062371969223,
+  "misfit_max": 0.9951620101928711
+ },
+ "ensemble|shape, any site|3": {
+  "block_above": 0.024950379505753517,
+  "conducting_below": -0.11433565616607666,
+  "misfit_max": 0.7223539352416992
+ },
+ "ensemble|shape, any site|6": {
+  "block_above": 0.01912221871316433,
+  "conducting_below": -0.08568070828914642,
+  "misfit_max": 0.6830979585647583
+ },
+ "ensemble|shape, any site|10": {
+  "block_above": 0.013895335607230663,
+  "conducting_below": -0.07010197639465332,
+  "misfit_max": 0.6179268956184387
+ },
+ "ensemble|timing|100": {
+  "block_above": 1.06121633883938,
+  "conducting_below": -14.455532849239482,
+  "misfit_max": 90.0832063445867
+ },
+ "ensemble|timing|300": {
+  "block_above": 0.7200065089853556,
+  "conducting_below": -9.493817812039566,
+  "misfit_max": 78.62834837839773
+ }
+}

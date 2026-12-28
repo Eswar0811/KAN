@@ -1,0 +1,170 @@
+  dt lowered to 0.00217 for stability
+  [pt_0RZDK210_disc block/healthy] 12424 nodes x 2 maps, 14295 steps, 8s on cuda
+  [nominal] 12424 nodes x 11 maps, 14299 steps, 9s on cuda
+saved pt_0RZDK210_disc__nominal.npz
+have pt_0RZDK210_disc__nominal.npz
+  [lib_k7] 12424 nodes x 11 maps, 14299 steps, 9s on cuda
+saved pt_0RZDK210_disc__lib_k7.npz
+  [lib_k9] 12424 nodes x 11 maps, 14299 steps, 9s on cuda
+saved pt_0RZDK210_disc__lib_k9.npz
+  [lib_a13] 12424 nodes x 11 maps, 14299 steps, 9s on cuda
+saved pt_0RZDK210_disc__lib_a13.npz
+  [lib_a17] 12424 nodes x 11 maps, 14299 steps, 9s on cuda
+saved pt_0RZDK210_disc__lib_a17.npz
+  [human] 49356 nodes x 11 maps, 20000 steps, 193s on cuda
+saved pt_0RZDK210_disc__human.npz
+  [human_mix] 49356 nodes x 11 maps, 20000 steps, 193s on cuda
+saved pt_0RZDK210_disc__human_mix.npz
+  dt lowered to 0.00217 for stability
+  [pt_0RZDK210_image block/healthy] 12424 nodes x 2 maps, 14295 steps, 8s on cuda
+  [nominal] 12424 nodes x 11 maps, 11484 steps, 8s on cuda
+saved pt_0RZDK210_image__nominal.npz
+have pt_0RZDK210_image__nominal.npz
+  [lib_k7] 12424 nodes x 11 maps, 11484 steps, 8s on cuda
+saved pt_0RZDK210_image__lib_k7.npz
+  [lib_k9] 12424 nodes x 11 maps, 11484 steps, 8s on cuda
+saved pt_0RZDK210_image__lib_k9.npz
+  [lib_a13] 12424 nodes x 11 maps, 11484 steps, 8s on cuda
+saved pt_0RZDK210_image__lib_a13.npz
+  [lib_a17] 12424 nodes x 11 maps, 11484 steps, 8s on cuda
+saved pt_0RZDK210_image__lib_a17.npz
+  [human] 49356 nodes x 11 maps, 20000 steps, 193s on cuda
+saved pt_0RZDK210_image__human.npz
+  [human_mix] 49356 nodes x 11 maps, 20000 steps, 193s on cuda
+saved pt_0RZDK210_image__human_mix.npz
+  dt lowered to 0.00317 for stability
+  [pt_1GU15S0G_disc block/healthy] 8835 nodes x 2 maps, 9775 steps, 6s on cuda
+  [nominal] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_disc__nominal.npz
+have pt_1GU15S0G_disc__nominal.npz
+  [lib_k7] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_disc__lib_k7.npz
+  [lib_k9] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_disc__lib_k9.npz
+  [lib_a13] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_disc__lib_a13.npz
+  [lib_a17] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_disc__lib_a17.npz
+  [human] 35202 nodes x 11 maps, 20000 steps, 169s on cuda
+saved pt_1GU15S0G_disc__human.npz
+  [human_mix] 35202 nodes x 11 maps, 20000 steps, 166s on cuda
+saved pt_1GU15S0G_disc__human_mix.npz
+  dt lowered to 0.00317 for stability
+  [pt_1GU15S0G_image block/healthy] 8835 nodes x 2 maps, 9775 steps, 6s on cuda
+  [nominal] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_image__nominal.npz
+have pt_1GU15S0G_image__nominal.npz
+  [lib_k7] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_image__lib_k7.npz
+  [lib_k9] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_image__lib_k9.npz
+  [lib_a13] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_image__lib_a13.npz
+  [lib_a17] 8835 nodes x 11 maps, 9778 steps, 6s on cuda
+saved pt_1GU15S0G_image__lib_a17.npz
+  [human] 35202 nodes x 11 maps, 20000 steps, 166s on cuda
+saved pt_1GU15S0G_image__human.npz
+  [human_mix] 35202 nodes x 11 maps, 20000 steps, 166s on cuda
+saved pt_1GU15S0G_image__human_mix.npz
+  dt lowered to 0.00231 for stability
+  [pt_23X6SY44_disc block/healthy] 11660 nodes x 2 maps, 13426 steps, 8s on cuda
+  [nominal] 11660 nodes x 11 maps, 13429 steps, 8s on cuda
+saved pt_23X6SY44_disc__nominal.npz
+have pt_23X6SY44_disc__nominal.npz
+  [lib_k7] 11660 nodes x 11 maps, 13429 steps, 8s on cuda
+saved pt_23X6SY44_disc__lib_k7.npz
+  [lib_k9] 11660 nodes x 11 maps, 13429 steps, 8s on cuda
+saved pt_23X6SY44_disc__lib_k9.npz
+  [lib_a13] 11660 nodes x 11 maps, 13429 steps, 8s on cuda
+saved pt_23X6SY44_disc__lib_a13.npz
+  [lib_a17] 11660 nodes x 11 maps, 13429 steps, 9s on cuda
+saved pt_23X6SY44_disc__lib_a17.npz
+  [human] 46518 nodes x 11 maps, 20000 steps, 180s on cuda
+saved pt_23X6SY44_disc__human.npz
+  [human_mix] 46518 nodes x 11 maps, 20000 steps, 180s on cuda
+saved pt_23X6SY44_disc__human_mix.npz
+  dt lowered to 0.00231 for stability
+  [pt_23X6SY44_image block/healthy] 11660 nodes x 2 maps, 13426 steps, 8s on cuda
+  [nominal] 11660 nodes x 11 maps, 10852 steps, 7s on cuda
+saved pt_23X6SY44_image__nominal.npz
+have pt_23X6SY44_image__nominal.npz
+  [lib_k7] 11660 nodes x 11 maps, 10852 steps, 7s on cuda
+saved pt_23X6SY44_image__lib_k7.npz
+  [lib_k9] 11660 nodes x 11 maps, 10852 steps, 7s on cuda
+saved pt_23X6SY44_image__lib_k9.npz
+  [lib_a13] 11660 nodes x 11 maps, 10852 steps, 7s on cuda
+saved pt_23X6SY44_image__lib_a13.npz
+  [lib_a17] 11660 nodes x 11 maps, 10852 steps, 7s on cuda
+saved pt_23X6SY44_image__lib_a17.npz
+  [human] 46518 nodes x 11 maps, 20000 steps, 180s on cuda
+saved pt_23X6SY44_image__human.npz
+  [human_mix] 46518 nodes x 11 maps, 20000 steps, 180s on cuda
+saved pt_23X6SY44_image__human_mix.npz
+  dt lowered to 0.00251 for stability
+  [pt_3C2QTUNI_disc block/healthy] 8580 nodes x 2 maps, 12346 steps, 7s on cuda
+  [nominal] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_disc__nominal.npz
+have pt_3C2QTUNI_disc__nominal.npz
+  [lib_k7] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_disc__lib_k7.npz
+  [lib_k9] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_disc__lib_k9.npz
+  [lib_a13] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_disc__lib_a13.npz
+  [lib_a17] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_disc__lib_a17.npz
+  [human] 34089 nodes x 11 maps, 20000 steps, 169s on cuda
+saved pt_3C2QTUNI_disc__human.npz
+  [human_mix] 34089 nodes x 11 maps, 20000 steps, 169s on cuda
+saved pt_3C2QTUNI_disc__human_mix.npz
+  dt lowered to 0.00251 for stability
+  [pt_3C2QTUNI_image block/healthy] 8580 nodes x 2 maps, 12346 steps, 7s on cuda
+  [nominal] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_image__nominal.npz
+have pt_3C2QTUNI_image__nominal.npz
+  [lib_k7] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_image__lib_k7.npz
+  [lib_k9] 8580 nodes x 11 maps, 12349 steps, 7s on cuda
+saved pt_3C2QTUNI_image__lib_k9.npz
+  [lib_a13] 8580 nodes x 11 maps, 12349 steps, 8s on cuda
+saved pt_3C2QTUNI_image__lib_a13.npz
+  [lib_a17] 8580 nodes x 11 maps, 12349 steps, 7s on cuda
+saved pt_3C2QTUNI_image__lib_a17.npz
+  [human] 34089 nodes x 11 maps, 20000 steps, 169s on cuda
+saved pt_3C2QTUNI_image__human.npz
+  [human_mix] 34089 nodes x 11 maps, 20000 steps, 167s on cuda
+saved pt_3C2QTUNI_image__human_mix.npz
+  dt lowered to 0.00330 for stability
+  [pt_4498CA6D_disc block/healthy] 12042 nodes x 2 maps, 9382 steps, 6s on cuda
+  [nominal] 12042 nodes x 11 maps, 9384 steps, 6s on cuda
+saved pt_4498CA6D_disc__nominal.npz
+have pt_4498CA6D_disc__nominal.npz
+  [lib_k7] 12042 nodes x 11 maps, 9384 steps, 6s on cuda
+saved pt_4498CA6D_disc__lib_k7.npz
+  [lib_k9] 12042 nodes x 11 maps, 9384 steps, 6s on cuda
+saved pt_4498CA6D_disc__lib_k9.npz
+  [lib_a13] 12042 nodes x 11 maps, 9384 steps, 6s on cuda
+saved pt_4498CA6D_disc__lib_a13.npz
+  [lib_a17] 12042 nodes x 11 maps, 9384 steps, 6s on cuda
+saved pt_4498CA6D_disc__lib_a17.npz
+  [human] 47919 nodes x 11 maps, 20000 steps, 188s on cuda
+saved pt_4498CA6D_disc__human.npz
+  [human_mix] 47919 nodes x 11 maps, 20000 steps, 188s on cuda
+saved pt_4498CA6D_disc__human_mix.npz
+  dt lowered to 0.00330 for stability
+  [pt_4498CA6D_image block/healthy] 12042 nodes x 2 maps, 9382 steps, 6s on cuda
+  [nominal] 12042 nodes x 11 maps, 7752 steps, 5s on cuda
+saved pt_4498CA6D_image__nominal.npz
+have pt_4498CA6D_image__nominal.npz
+  [lib_k7] 12042 nodes x 11 maps, 7752 steps, 5s on cuda
+saved pt_4498CA6D_image__lib_k7.npz
+  [lib_k9] 12042 nodes x 11 maps, 7752 steps, 5s on cuda
+saved pt_4498CA6D_image__lib_k9.npz
+  [lib_a13] 12042 nodes x 11 maps, 7752 steps, 5s on cuda
+saved pt_4498CA6D_image__lib_a13.npz
+  [lib_a17] 12042 nodes x 11 maps, 7752 steps, 5s on cuda
+saved pt_4498CA6D_image__lib_a17.npz
+  [human] 47919 nodes x 11 maps, 20000 steps, 188s on cuda
+saved pt_4498CA6D_image__human.npz
+  [human_mix] 47919 nodes x 11 maps, 20000 steps, 187s on cuda
+saved pt_4498CA6D_image__human_mix.npz

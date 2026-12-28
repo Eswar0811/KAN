@@ -1,0 +1,30 @@
+  [lib_k7] 8843 nodes x 11 maps, 7752 steps, 5s on cuda
+saved fibernet__lib_k7.npz
+  [lib_a13] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__lib_a13.npz
+  [dev_fibre+10] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__dev_fibre+10.npz
+  [dev_cond0.85] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__dev_cond0.85.npz
+  [dev_pace2] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__dev_pace2.npz
+  [dev_mix] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__dev_mix.npz
+  [A_fibre-20] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__A_fibre-20.npz
+  [A_cond1.4] 8843 nodes x 11 maps, 9332 steps, 5s on cuda
+saved fibernet__A_cond1.4.npz
+  [A_k6] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__A_k6.npz
+  [A_a11] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__A_a11.npz
+  [A_scar-1] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__A_scar-1.npz
+  [A_height3] 8843 nodes x 11 maps, 7752 steps, 4s on cuda
+saved fibernet__A_height3.npz
+  [A_mix2] 8843 nodes x 11 maps, 9780 steps, 6s on cuda
+saved fibernet__A_mix2.npz
+  [B_human_fibre20] 35133 nodes x 11 maps, 20000 steps, 157s on cuda
+saved fibernet__B_human_fibre20.npz
+  [dev_human_mix] 35133 nodes x 11 maps, 20000 steps, 155s on cuda
+saved fibernet__dev_human_mix.npz
